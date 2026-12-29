@@ -10,7 +10,7 @@
 
 backend:
   name: github
-  repo: OWNER/parinightspa-website # TODO: replace OWNER with the real GitHub owner
+  repo: deekshantsharma2004-wq/pari-night-spa
   branch: main
   # TODO: uncomment and set after deploying the OAuth proxy Worker:
   # base_url: https://YOUR-OAUTH-WORKER.workers.dev
