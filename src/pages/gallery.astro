@@ -22,16 +22,13 @@ const illustrative = [
     <h1>The mood of the place</h1>
     <hr class="rule" />
     <p class="lede">
-      Honest note first: the images below are illustrative, made to show
-      the calm, warm feel we aim for. They are not photographs of our
-      actual rooms. Real photos of the property will replace them here
-      as we add them.
+These images are illustrative, not photographs of our actual rooms. Real photos will replace them.
     </p>
   </div>
 
-  <section style="padding-top:24px" aria-label="Illustrative images">
+  <section class="section-tight" aria-label="Illustrative images">
     <div class="wrap">
-      <div class="gallery-grid gallery-grid--large">
+      <div class="gallery-grid">
         {illustrative.map((img) => (
           <IllustrativeFigure src={img.src} alt={img.alt} label={img.label} />
         ))}
@@ -39,7 +36,7 @@ const illustrative = [
       {
         photos.length > 0 && (
           <>
-            <h2 style="margin-top:56px">Photos from the property</h2>
+            <h2>Photos from the property</h2>
             <hr class="rule" />
             <div class="gallery-grid">
               {photos.map((photo) => (
@@ -52,7 +49,7 @@ const illustrative = [
           </>
         )
       }
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row-spaced">
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
           Ask on WhatsApp
         </a>

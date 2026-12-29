@@ -7,7 +7,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 ---
 
 <BaseLayout
-  title={`Spa in Mansarovar, Jaipur${minSpaPrice ? ` — Prices from ${inr(minSpaPrice)}` : ''}, Open 24 Hours | Pari Night Spa and Hotel`}
+  title={`Spa in Mansarovar, Jaipur${minSpaPrice ? ` | Prices from ${inr(minSpaPrice)}` : ''}, Open 24 Hours | Pari Night Spa and Hotel`}
   description={`Spa price list in Mansarovar, Jaipur: ${services.length} treatments, each 1 hour${minSpaPrice ? `, from ${inr(minSpaPrice)}` : ''}. Open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
   path="/spa/"
 >
@@ -16,15 +16,14 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
     <h1>Spa treatments &amp; prices</h1>
     <hr class="rule" />
     <p class="lede">
-      {services.length} treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour, from {minSpaPrice && inr(minSpaPrice)}. Open 24 hours —
-      full price list first, no asking at the counter.
+      {services.length} treatments, each 1 hour, from {minSpaPrice && inr(minSpaPrice)}. Open 24 hours.
     </p>
   </div>
 
-  <section aria-label="Spa price list" style="padding-top:24px">
+  <section aria-label="Spa price list" class="section-tight">
     <div class="wrap">
       <PriceMenu />
-      <p style="color:var(--muted); margin-top:24px">
+      <p class="muted-note">
         Payment by cash, UPI or card. Free parking at the property.
       </p>
     </div>
@@ -34,14 +33,14 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
     <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" />
   </div>
 
-  <section aria-labelledby="booking-heading" style="padding-top:0">
+  <section aria-labelledby="booking-heading" class="section-flush">
     <div class="wrap">
       <h2 id="booking-heading">How booking works</h2>
       <hr class="rule" />
       <ol class="steps">
         <li>
           <h3>Choose a treatment</h3>
-          <p>Tap “Book on WhatsApp” next to the treatment above, or call {SITE.phoneDisplay}.</p>
+          <p>Book on WhatsApp, or call {SITE.phoneDisplay}.</p>
         </li>
         <li>
           <h3>We confirm</h3>
@@ -52,7 +51,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
           <p>{SITE.addressLine}. Free parking is available.</p>
         </li>
       </ol>
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row-spaced">
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
           Book on WhatsApp
         </a>
@@ -60,7 +59,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
           Get directions
         </a>
         <a class="btn btn-outline" href="https://wa.me/c/917976942815" target="_blank" rel="noopener">
-          WhatsApp Catalogue dekhein
+          WhatsApp catalogue
         </a>
       </div>
     </div>
@@ -74,7 +73,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
     </div>
   </section>
 
-  <section aria-labelledby="spa-faq-heading" style="padding-top:0">
+  <section aria-labelledby="spa-faq-heading" class="section-flush">
     <div class="wrap">
       <h2 id="spa-faq-heading">Spa questions</h2>
       <hr class="rule" />

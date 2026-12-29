@@ -22,13 +22,18 @@ const { showImage = true } = Astro.props;
         )}
         <h2 id="hotel-heading">{room.roomCount} AC rooms in Mansarovar</h2>
         <p class="hotel-price">
-          {inr(room.pricePerNight)} <small>per night · {room.taxNote.toLowerCase()}</small>
+          {inr(room.pricePerNight)} <small>per night, {room.taxNote.toLowerCase()}</small>
         </p>
         <p class="lede">
-          One fixed price, stated before you come. Check-in {room.checkIn}, check-out {
-            room.checkOut
-          }. Open 24 hours — call or WhatsApp to confirm a room before you travel.
+          Check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
+          Call or WhatsApp to confirm a room before you travel.
         </p>
+        <ul class="trust-chips">
+          <li>Open 24 hours</li>
+          <li>Free parking</li>
+          <li>Free Wi-Fi</li>
+          <li>Couples welcome with valid ID</li>
+        </ul>
         <div class="btn-row">
           <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
             Book a room on WhatsApp

@@ -12,7 +12,7 @@ const roomWhatsapp = whatsappUrl(
 ---
 
 <BaseLayout
-  title={`Hotel in Mansarovar, Jaipur — AC Rooms ${inr(room.pricePerNight)}/Night | Pari Night Spa and Hotel`}
+  title={`Hotel in Mansarovar, Jaipur | AC Rooms ${inr(room.pricePerNight)}/Night | Pari Night Spa and Hotel`}
   description={`${room.roomCount} AC rooms in Mansarovar, Jaipur at ${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}. Check-in ${room.checkIn}, check-out ${room.checkOut}. Free parking and Wi-Fi. Call ${SITE.phoneDisplay}.`}
   path="/hotel/"
 >
@@ -21,8 +21,7 @@ const roomWhatsapp = whatsappUrl(
     <h1>Stay in Mansarovar, Jaipur</h1>
     <hr class="rule" />
     <p class="lede">
-      {room.roomCount} AC rooms at {SITE.name}, at one fixed price:       {inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}. Open 24 hours —
-      call or WhatsApp first to confirm a room.
+      {room.roomCount} AC rooms, {inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}. Open 24 hours.
     </p>
     <div class="btn-row">
       <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
@@ -64,7 +63,7 @@ const roomWhatsapp = whatsappUrl(
       <ol class="steps">
         <li>
           <h3>Ask on WhatsApp or call</h3>
-          <p>Tell us your arrival date and time. The WhatsApp button above writes the message for you.</p>
+          <p>Tell us your arrival date and time.</p>
         </li>
         <li>
           <h3>We confirm</h3>
@@ -75,7 +74,7 @@ const roomWhatsapp = whatsappUrl(
           <p>Valid ID is required at check-in. Couples are welcome with valid ID. Pay by cash, UPI or card.</p>
         </li>
       </ol>
-      <div class="btn-row" style="margin-top:24px">
+      <div class="btn-row btn-row-spaced">
         <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
           Get directions
         </a>
@@ -87,12 +86,12 @@ const roomWhatsapp = whatsappUrl(
   <section class="cross-sell" aria-labelledby="hotel-cross-heading">
     <div class="wrap">
       <h2 id="hotel-cross-heading">Spa in Mansarovar, from {minSpaPrice ? inr(minSpaPrice) : ''} for 1 hour</h2>
-      <p class="lede">Treatments at fixed prices, open 24 hours — book a session on WhatsApp before or during your stay.</p>
+      <p class="lede">Treatments at fixed prices, open 24 hours. Book a session on WhatsApp before or during your stay.</p>
       <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa treatments and prices in Mansarovar</a>
     </div>
   </section>
 
-  <section aria-labelledby="hotel-faq-heading" style="padding-top:0">
+  <section aria-labelledby="hotel-faq-heading" class="section-flush">
     <div class="wrap">
       <h2 id="hotel-faq-heading">Stay questions</h2>
       <hr class="rule" />

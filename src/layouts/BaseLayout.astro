@@ -21,7 +21,7 @@ interface Props {
 const { title, description, path, noindex = false } = Astro.props;
 const canonical = `${SITE.domain}${path}`;
 
-// Structured data — verified facts only. No rating, no geo coordinates:
+// Structured data: verified facts only. No rating, no geo coordinates:
 // both stay out until there is live proof (Google profile pin / reviews).
 const address = {
   '@type': 'PostalAddress',
@@ -120,22 +120,22 @@ const schema = {
     }
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} — home`}>
+        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`}>
           <img src={SITE.logoPath} alt="" width="52" height="52" />
           <span class="brand-text">
             <span class="brand-name">{SITE.name}</span>
             <span class="brand-name-short" aria-hidden="true">Pari Night Spa</span>
-            <span class="brand-sub">Mansarovar · Jaipur · Open 24 hours</span>
+            <span class="brand-sub">Mansarovar, Jaipur. Open 24 hours</span>
           </span>
         </a>
         <nav class="main-nav" aria-label="Main">
           <a href={`${import.meta.env.BASE_URL}spa/`}>Spa</a>
           <a href={`${import.meta.env.BASE_URL}hotel/`}>Hotel</a>
-          <a class="nav-secondary" href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a>
-          <a class="nav-secondary" href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a>
-          <a class="nav-secondary" href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
+          <a href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a>
+          <a href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a>
+          <a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
         </nav>
-        <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language / Bhasha badlein">हिंदी</button>
+        <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language">हिंदी</button>
         <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
         <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
         <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}>Call</a>
@@ -147,7 +147,7 @@ const schema = {
         <a href={`${import.meta.env.BASE_URL}gallery/`} aria-current={path === '/gallery/' ? 'page' : undefined} data-hi="गैलरी">Gallery</a>
         <a href={`${import.meta.env.BASE_URL}faq/`} aria-current={path === '/faq/' ? 'page' : undefined}>FAQ</a>
         <a href={`${import.meta.env.BASE_URL}contact/`} aria-current={path === '/contact/' ? 'page' : undefined} data-hi="पता">Visit</a>
-        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language / Bhasha badlein">हिंदी</button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">हिंदी</button>
       </nav>
     </header>
 
@@ -171,8 +171,8 @@ const schema = {
               <li><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></li>
               <li><a href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp us</a></li>
               <li><a href={directionsUrl} target="_blank" rel="noopener">Get directions</a></li>
-              <li><a href="https://wa.me/c/917976942815" target="_blank" rel="noopener">WhatsApp Catalogue dekhein</a></li>
-              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener">Google par review karein</a></li>
+              <li><a href="https://wa.me/c/917976942815" target="_blank" rel="noopener">WhatsApp catalogue</a></li>
+              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener">Review on Google</a></li>
             </ul>
           </div>
           <div>
@@ -198,7 +198,7 @@ const schema = {
     <nav class="mobile-bar" aria-label="Quick actions">
       <a class="bar-call" href={SITE.phoneHref}>Call</a>
       <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-      <a class="bar-dir" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
+      <a href={directionsUrl} target="_blank" rel="noopener">Directions</a>
     </nav>
     <script is:inline>
       // Hindi/English toggle for main UI strings (data-hi attributes).
@@ -208,8 +208,8 @@ const schema = {
         var KEY = 'pari-lang';
         function apply(lang) {
           document.querySelectorAll('[data-hi]').forEach(function (el) {
-            if (!el.dataset.en) el.dataset.en = el.textContent;
-            el.textContent = lang === 'hi' ? el.dataset.hi : el.dataset.en;
+            if (!el.dataset.en) el.dataset.en = el.innerHTML;
+            el.innerHTML = lang === 'hi' ? el.dataset.hi : el.dataset.en;
           });
           document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
             b.textContent = lang === 'hi' ? 'English' : 'हिंदी';
@@ -229,23 +229,15 @@ const schema = {
       })();
     </script>
     <script is:inline>
-      // Smooth reveal: below-fold blocks fade up gently once.
-      // No-JS / reduced-motion visitors see everything immediately.
+      // Refresh starts clean at the top. Back/forward keeps its place.
       (function () {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (!('IntersectionObserver' in window)) return;
-        var els = document.querySelectorAll('main > section');
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-          });
-        }, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
-        els.forEach(function (el) {
-          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
-            el.classList.add('reveal');
-            io.observe(el);
+        try {
+          var nav = performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'reload' && !location.hash) {
+            history.scrollRestoration = 'manual';
+            window.scrollTo({ top: 0, behavior: 'instant' });
           }
-        });
+        } catch (e) {}
       })();
     </script>
     <script is:inline>
@@ -253,7 +245,7 @@ const schema = {
       // Every call / WhatsApp / directions link gets a clean data-event
       // hook and, IF a GA4/GTM dataLayer exists on the page, pushes an
       // event to it. To go live: add the client's real GTM container or
-      // GA4 tag in <head> (see README "Tracking") — nothing else changes.
+      // GA4 tag in <head> (see README "Tracking") | nothing else changes.
       (function () {
         document.querySelectorAll('a[href]').forEach(function (a) {
           var href = a.getAttribute('href') || '';

@@ -6,7 +6,7 @@ import { faqs } from '../data/content';
 ---
 
 <BaseLayout
-  title="FAQ — Prices, Check-in, ID & Booking | Pari Night Spa and Hotel"
+  title="FAQ | Prices, Check-in, ID & Booking | Pari Night Spa and Hotel"
   description={`Answers about spa prices, room price, check-in, couples and ID, parking, Wi-Fi and booking at ${SITE.name}, Mansarovar, Jaipur.`}
   path="/faq/"
 >
@@ -20,7 +20,7 @@ import { faqs } from '../data/content';
     <IllustrativeFigure src={IMAGES.spaDetail} alt="Illustrative AI image of rolled spa towels, stones and frangipani flowers" label="Spa details" eager />
   </div>
 
-  <section style="padding-top:16px">
+  <section class="section-tight">
     <div class="wrap">
       <div class="faq-list">
         {
@@ -38,7 +38,7 @@ import { faqs } from '../data/content';
         <a href={`${import.meta.env.BASE_URL}contact/`}>address and directions</a> ·
         <a href={`${import.meta.env.BASE_URL}gallery/`}>gallery</a>
       </p>
-      <p class="lede" style="margin-top:24px">
+      <p class="lede">
         Something else? Ask directly on WhatsApp or call.
       </p>
       <div class="btn-row">

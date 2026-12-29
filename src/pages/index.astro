@@ -10,7 +10,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
 ---
 
 <BaseLayout
-  title="Spa and Hotel in Mansarovar, Jaipur — Open 24 Hours | Pari Night Spa and Hotel"
+  title="Spa and Hotel in Mansarovar, Jaipur | Open 24 Hours | Pari Night Spa and Hotel"
   description={`${minSpaPrice ? `Spa from ${inr(minSpaPrice)} (1 hour) and ` : ''}AC rooms at ${inr(room.pricePerNight)}/night, ${room.taxNote.toLowerCase()}, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/"
 >
@@ -27,19 +27,20 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         />
       </div>
       <div class="hero-copy">
-        <p class="hero-place" data-hi="मानसरोवर, जयपुर — 24 घंटे खुला">Mansarovar, Jaipur — open 24 hours</p>
+        <p class="hero-place" data-hi="मानसरोवर, जयपुर | 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours.</p>
         <h1 id="hero-heading" data-hi="रात के किसी भी पहर, एक शांत घंटा">A quiet hour, any hour of the night</h1>
         <p class="hero-prices">
           {minSpaPrice && <>Spa from <strong>{inr(minSpaPrice)}</strong> for 1 hour. </>}
           AC rooms <strong>{inr(room.pricePerNight)}</strong> per night, {room.taxNote.toLowerCase()}.
         </p>
-        <p class="hero-sub">
-          We are in Meet Market on Varun Path, Madhyam Marg. Prices are
-          written here before you come — no asking, no bargaining at the
-          counter. Message us and we confirm availability in the reply.
-        </p>
+        <p class="hero-sub">Meet Market, Madhyam Marg. Fixed prices, no bargaining.</p>
         {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
-        <p class="hero-trust">Couples welcome with valid ID · Free parking · Free Wi-Fi · Near Madhyam Marg</p>
+        <ul class="trust-chips">
+          <li>Open 24 hours</li>
+          <li>Free parking</li>
+          <li>Free Wi-Fi</li>
+          <li>Couples welcome with valid ID</li>
+        </ul>
       </div>
     </div>
     <div class="booking-bar" aria-label="Book or visit">
@@ -65,11 +66,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             label="Spa"
           />
           <h2 class="overlap-head" data-hi="एक घंटा, कीमत तय">One hour,<br />price fixed</h2>
-          {minSpaPrice && <p class="price-pill">From {inr(minSpaPrice)} · 1 hour</p>}
-          <p>
-            {services.length} treatments, each 1 hour, each priced on this
-            page. Pick one below and the WhatsApp message writes itself.
-          </p>
+          {minSpaPrice && <p class="price-pill">From {inr(minSpaPrice)}, 1 hour</p>}
+          <p>{services.length} treatments, each 1 hour, each priced below.</p>
           <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa prices</a>
         </article>
         <article class="path">
@@ -79,23 +77,12 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             label="Hotel"
           />
           <h2 class="overlap-head" data-hi="रात के लिए AC रूम">AC room<br />for the night</h2>
-          <p class="price-pill">{inr(room.pricePerNight)} / night · {room.taxNote.toLowerCase()}</p>
+          <p class="price-pill">{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</p>
           <p>
-            {room.roomCount} AC rooms with TV, geyser, free Wi-Fi and free
-            parking. Check-in {room.checkIn}, check-out {room.checkOut}.
-            Couples welcome with valid ID.
+            {room.roomCount} AC rooms. Check-in {room.checkIn}, check-out {room.checkOut}.
           </p>
           <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See room details</a>
         </article>
-      </div>
-      <div class="facts" aria-label="Good to know">
-        <ul>
-          <li>Open 24 hours</li>
-          <li>Free parking</li>
-          <li>Free Wi-Fi</li>
-          <li>Couples welcome with valid ID</li>
-          <li>Cash, UPI and card accepted</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -125,10 +112,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <div class="menu-side">
         <h2 id="menu-heading" data-hi="ट्रीटमेंट और कीमतें">Treatments<br />&amp; prices</h2>
         <hr class="rule" />
-        <p class="lede">
-          Every session is 1 hour. Tap “Book on WhatsApp” next to a
-          treatment — booking is confirmed only after we reply.
-        </p>
+        <p class="lede">Every session is 1 hour. Booking is confirmed after our reply.</p>
         <IllustrativeFigure
           src={IMAGES.spaDetail}
           alt="Illustrative AI image of rolled spa towels, stones and frangipani flowers"
@@ -157,10 +141,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <div>
           <h2 id="visit-heading" data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</h2>
           <hr class="rule" />
-          <p class="lede">
-            {SITE.addressLine}. Open 24 hours, free parking, and a person
-            to call at {SITE.phoneDisplay} before you leave home.
-          </p>
+          <p class="lede">{SITE.addressLine}. Open 24 hours, free parking.</p>
           <div class="btn-row">
             <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
               Get directions
@@ -175,7 +156,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
 
   {
     photos.length > 0 && (
-      <section aria-labelledby="photos-heading" style="padding-top:0">
+      <section aria-labelledby="photos-heading" class="section-flush">
         <div class="wrap">
           <h2 id="photos-heading">Photos from the property</h2>
           <hr class="rule" />
@@ -194,7 +175,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
 
   <ReviewSection />
 
-  <section aria-labelledby="faq-heading" style="padding-top:0">
+  <section aria-labelledby="faq-heading" class="section-flush">
     <div class="wrap">
       <h2 id="faq-heading" data-hi="आने से पहले">Before you come</h2>
       <hr class="rule" />

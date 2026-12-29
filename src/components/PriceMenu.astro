@@ -7,17 +7,10 @@ import { inr, whatsappUrl, SITE } from '../config/site';
   {
     services.map((service) => (
       <li>
-        <div>
-          <div class="menu-head">
-            <span class="menu-name">{service.name}</span>
-            <span class="menu-dots" aria-hidden="true" />
-          </div>
-          <p class="menu-meta">
-            {service.description} {service.durationMinutes} minutes.
-          </p>
-        </div>
-        <div>
-          <div class="menu-price">{inr(service.price)}</div>
+        <span class="menu-name">{service.name}</span>
+        <p class="menu-meta">{service.description} {service.durationMinutes} minutes.</p>
+        <span class="menu-side-col">
+          <span class="menu-price">{inr(service.price)}</span>
           <a
             class="menu-book"
             href={whatsappUrl(
@@ -28,7 +21,7 @@ import { inr, whatsappUrl, SITE } from '../config/site';
           >
             Book on WhatsApp
           </a>
-        </div>
+        </span>
       </li>
     ))
   }
