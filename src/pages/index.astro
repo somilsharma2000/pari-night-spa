@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PriceMenu from '../components/PriceMenu.astro';
+import HotelBlock from '../components/HotelBlock.astro';
+import { SITE, directionsUrl, generalWhatsappUrl, inr } from '../config/site';
+import { services, room, faqs, photos, activeOffers, settings } from '../data/content';
+
+const cheapest = Math.min(...services.map((s) => s.price));
+---
+
+<BaseLayout
+  title="Spa and Hotel in Mansarovar, Jaipur — Open 24 Hours | Pari Night Spa and Hotel"
+  description={`Spa from ${inr(cheapest)} (1 hour) and AC rooms at ${inr(room.pricePerNight)}/night, tax included, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
+  path="/"
+>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Mansarovar, Jaipur</p>
+        <h1 id="hero-heading">Spa and stay in Mansarovar, Jaipur</h1>
+        <p class="hero-sub">
+          <strong>Open 24 hours.</strong> Spa sessions from {inr(cheapest)} for 1 hour.
+          AC rooms {inr(room.pricePerNight)} per night, tax included.
+          Prices are stated here, before you come — no bargaining at the counter.
+        </p>
+        {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
+        <div class="btn-row">
+          <a class="btn btn-dark" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+          <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+            Book on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-logo-panel">
+        <img
+          src={SITE.logoPath}
+          alt={`${SITE.name} logo`}
+          width="430"
+          height="430"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Spa or stay">
+    <div class="wrap">
+      <div class="paths">
+        <div class="path">
+          <p class="eyebrow">Spa</p>
+          <h2>One hour, price fixed</h2>
+          <p class="path-price">From {inr(cheapest)}</p>
+          <p>
+            Seven treatments, each 1 hour, each priced on this page.
+            Choose one and book it on WhatsApp in one tap.
+          </p>
+          <a class="btn btn-outline" href="/spa/">See spa prices</a>
+        </div>
+        <div class="path">
+          <p class="eyebrow">Hotel</p>
+          <h2>AC room for the night</h2>
+          <p class="path-price">{inr(room.pricePerNight)} <small>/ night, tax included</small></p>
+          <p>
+            {room.roomCount} AC rooms with TV, geyser, free Wi-Fi and free parking.
+            Check-in {room.checkIn}, check-out {room.checkOut}.
+          </p>
+          <a class="btn btn-outline" href="/hotel/">See room details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="facts" aria-label="Good to know">
+      <ul>
+        <li>Open 24 hours</li>
+        <li>Free parking</li>
+        <li>Free Wi-Fi</li>
+        <li>Couples welcome with valid ID</li>
+        <li>Cash, UPI and card accepted</li>
+      </ul>
+    </div>
+  </div>
+
+  {
+    activeOffers.length > 0 && (
+      <section class="offers" aria-labelledby="offers-heading">
+        <div class="wrap">
+          <p class="eyebrow">Current offers</p>
+          <h2 id="offers-heading">Offers</h2>
+          {activeOffers.map((offer) => (
+            <div class="offer-row">
+              <span class="offer-title">{offer.title}</span>
+              <span class="offer-price">{inr(offer.price)}</span>
+              <span>
+                {offer.startDate} to {offer.endDate}
+              </span>
+              <p class="offer-terms">{offer.terms}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="menu-heading">
+    <div class="wrap">
+      <p class="eyebrow">Spa menu</p>
+      <h2 id="menu-heading">Treatments &amp; prices</h2>
+      <hr class="rule" />
+      <p class="lede">
+        Every session is 1 hour. Tap “Book on WhatsApp” next to a treatment —
+        the message is written for you. Booking is confirmed only after we reply.
+      </p>
+      <PriceMenu />
+    </div>
+  </section>
+
+  <HotelBlock />
+
+  {
+    photos.length > 0 && (
+      <section aria-labelledby="photos-heading">
+        <div class="wrap">
+          <p class="eyebrow">Gallery</p>
+          <h2 id="photos-heading">Inside Pari Night Spa and Hotel</h2>
+          <hr class="rule" />
+          <div class="gallery-grid">
+            {photos.slice(0, 6).map((photo) => (
+              <figure>
+                <img src={photo.image} alt={photo.alt} loading="lazy" />
+                <figcaption>{photo.category}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p style="margin-top:28px">
+            <a class="btn btn-outline" href="/gallery/">See all photos</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="visit-heading">
+    <div class="wrap">
+      <p class="eyebrow">Visit</p>
+      <h2 id="visit-heading">Find us in Mansarovar</h2>
+      <hr class="rule" />
+      <p class="lede">{SITE.addressLine}. Open 24 hours, with free parking.</p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href={directionsUrl} target="_blank" rel="noopener">
+          Get directions
+        </a>
+        <a class="btn btn-outline" href="/contact/">Contact details</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-heading" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-heading">Before you come</h2>
+      <hr class="rule" />
+      <dl class="faq-list">
+        {
+          faqs.slice(0, 4).map((faq) => (
+            <>
+              <dt>{faq.question}</dt>
+              <dd>{faq.answer}</dd>
+            </>
+          ))
+        }
+      </dl>
+      <a class="btn btn-outline" href="/faq/">All questions</a>
+    </div>
+  </section>
+</BaseLayout>

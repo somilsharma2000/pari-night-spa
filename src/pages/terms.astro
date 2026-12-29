@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, inr } from '../config/site';
+import { room } from '../data/content';
+---
+
+<BaseLayout
+  title="Terms of Booking | Pari Night Spa and Hotel"
+  description={`Booking terms for spa sessions and rooms at ${SITE.name}, Mansarovar, Jaipur: confirmation, ID, check-in and payment.`}
+  path="/terms/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Legal</p>
+    <h1>Terms of booking</h1>
+    <hr class="rule" />
+  </div>
+  <section style="padding-top:16px">
+    <div class="wrap prose">
+      <p>
+        These terms apply to spa sessions and rooms booked with
+        {SITE.name}, {SITE.addressLine}.
+      </p>
+
+      <h2>Booking and confirmation</h2>
+      <p>
+        Enquiries are made by phone or WhatsApp on {SITE.phoneDisplay}.
+        Sending a message is a request, not a booking. A booking is
+        confirmed only after we reply and confirm availability for your
+        chosen service, room and time.
+      </p>
+
+      <h2>Prices</h2>
+      <p>
+        Spa prices and the room price ({inr(room.pricePerNight)} per night,
+        tax included) are listed on this website. The price confirmed in
+        our reply when you book is the price that applies to that booking.
+      </p>
+
+      <h2>Check-in, check-out and ID</h2>
+      <ul>
+        <li>Check-in: {room.checkIn}. Check-out: {room.checkOut}.</li>
+        <li>Valid ID is required at check-in.</li>
+        <li>Couples are welcome with valid ID.</li>
+      </ul>
+
+      <h2>Payment</h2>
+      <p>Cash, UPI and card are accepted.</p>
+
+      <h2>Changes and cancellation</h2>
+      <p>
+        If your plans change, please call or WhatsApp {SITE.phoneDisplay}
+        as early as you can so we can release the slot or room. Ask us
+        about the current change and cancellation terms when you book —
+        the terms we confirm in our reply apply to your booking.
+      </p>
+
+      <h2>Conduct</h2>
+      <p>
+        {SITE.name} is a professional spa and hotel. Guests are expected
+        to behave respectfully towards staff and other guests. We may
+        refuse or end a service or stay in case of misconduct.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

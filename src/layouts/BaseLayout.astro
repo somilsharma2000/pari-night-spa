@@ -1,0 +1,178 @@
+---
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '../styles/global.css';
+import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
+import { services, room, settings } from '../data/content';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+const canonical = `${SITE.domain}${path}`;
+
+// Structured data — verified facts only. No rating, no geo coordinates:
+// both stay out until there is live proof (Google profile pin / reviews).
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: SITE.address.street,
+  addressLocality: SITE.address.locality,
+  addressRegion: SITE.address.region,
+  postalCode: SITE.address.postalCode,
+  addressCountry: SITE.address.country,
+};
+const openingHours = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'DaySpa',
+      '@id': `${SITE.domain}/#spa`,
+      name: SITE.name,
+      url: `${SITE.domain}/spa/`,
+      telephone: SITE.phoneDisplay,
+      address,
+      openingHoursSpecification: openingHours,
+      image: `${SITE.domain}${SITE.logoPath}`,
+      makesOffer: services.map((s) => ({
+        '@type': 'Offer',
+        name: s.name,
+        price: s.price,
+        priceCurrency: 'INR',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.name,
+          description: s.description,
+        },
+      })),
+    },
+    {
+      '@type': 'Hotel',
+      '@id': `${SITE.domain}/#hotel`,
+      name: SITE.name,
+      url: `${SITE.domain}/hotel/`,
+      telephone: SITE.phoneDisplay,
+      address,
+      openingHoursSpecification: openingHours,
+      image: `${SITE.domain}${SITE.logoPath}`,
+      checkinTime: '11:00',
+      checkoutTime: '11:00',
+      numberOfRooms: room.roomCount,
+      amenityFeature: room.amenities.map((a) => ({
+        '@type': 'LocationFeatureSpecification',
+        name: a,
+        value: true,
+      })),
+      makesOffer: {
+        '@type': 'Offer',
+        name: room.name,
+        price: room.pricePerNight,
+        priceCurrency: 'INR',
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={SITE.logoPath} type="image/jpeg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.domain}${SITE.logoPath}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    {
+      settings.announcementEnabled && settings.announcementText && (
+        <div class="announcement">{settings.announcementText}</div>
+      )
+    }
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label={`${SITE.name} — home`}>
+          <img src={SITE.logoPath} alt={`${SITE.name} logo`} width="52" height="52" />
+          <span>
+            <span class="brand-name">{SITE.name}</span><br />
+            <span class="brand-sub">Mansarovar · Jaipur · Open 24 hours</span>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="/spa/">Spa</a>
+          <a href="/hotel/">Hotel</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+        <a class="btn btn-dark header-call" href={SITE.phoneHref}>Call now</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <img src={SITE.logoPath} alt={`${SITE.name} logo`} width="150" height="150" loading="lazy" />
+            <p>{SITE.name}<br />{SITE.addressLine}</p>
+            <p>{SITE.hoursLabel}, every day.</p>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></li>
+              <li><a href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp us</a></li>
+              <li><a href={directionsUrl} target="_blank" rel="noopener">Get directions</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pages</h3>
+            <ul>
+              <li><a href="/spa/">Spa services &amp; prices</a></li>
+              <li><a href="/hotel/">Rooms &amp; price</a></li>
+              <li><a href="/gallery/">Gallery</a></li>
+              <li><a href="/faq/">FAQ</a></li>
+              <li><a href="/contact/">Contact</a></li>
+              <li><a href="/privacy-policy/">Privacy policy</a></li>
+              <li><a href="/terms/">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <span>Prices on this website are confirmed when you book on call or WhatsApp.</span>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="mobile-bar" aria-label="Quick actions">
+      <a class="bar-call" href={SITE.phoneHref}>Call</a>
+      <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="bar-dir" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
+    </nav>
+  </body>
+</html>

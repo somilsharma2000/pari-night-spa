@@ -1,0 +1,47 @@
+---
+import { room } from '../data/content';
+import { inr, whatsappUrl, SITE } from '../config/site';
+
+const roomWhatsapp = whatsappUrl(
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, tax included). Please confirm availability.`,
+);
+---
+
+<section class="hotel-block" aria-labelledby="hotel-heading">
+  <div class="wrap">
+    <div class="hotel-grid">
+      <div>
+        <p class="eyebrow">Stay</p>
+        <h2 id="hotel-heading">{room.roomCount} AC rooms in Mansarovar</h2>
+        <p class="hotel-price">
+          {inr(room.pricePerNight)} <small>per night · {room.taxNote.toLowerCase()}</small>
+        </p>
+        <p class="lede">
+          One fixed price, stated before you come. Check-in {room.checkIn}, check-out {
+            room.checkOut
+          }. Open 24 hours — call or WhatsApp to confirm a room before you travel.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
+            Book a room on WhatsApp
+          </a>
+          <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+        </div>
+      </div>
+      <div>
+        <ul class="spec-list">
+          <li><span>Rooms</span><span>{room.roomCount} AC rooms</span></li>
+          <li><span>Price</span><span>{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</span></li>
+          <li><span>Check-in</span><span>{room.checkIn}</span></li>
+          <li><span>Check-out</span><span>{room.checkOut}</span></li>
+          {room.amenities.map((item) => (
+            <li><span>Included</span><span>{item}</span></li>
+          ))}
+          {room.rules.map((item) => (
+            <li><span>Please note</span><span>{item}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

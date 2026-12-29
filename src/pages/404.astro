@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, generalWhatsappUrl } from '../config/site';
+---
+
+<BaseLayout
+  title="Page Not Found | Pari Night Spa and Hotel"
+  description="This page does not exist. See spa prices, room details or contact Pari Night Spa and Hotel in Mansarovar, Jaipur."
+  path="/404/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">404</p>
+    <h1>This page does not exist</h1>
+    <hr class="rule" />
+    <p class="lede">
+      The page you asked for is not here. Spa prices, room details and
+      contact information are one tap away — we are open 24 hours.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="/">Go to home page</a>
+      <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+        WhatsApp us
+      </a>
+      <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+    </div>
+  </div>
+  <div style="height:72px"></div>
+</BaseLayout>

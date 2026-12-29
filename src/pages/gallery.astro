@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
+import { photos } from '../data/content';
+---
+
+<BaseLayout
+  title="Gallery | Pari Night Spa and Hotel, Mansarovar, Jaipur"
+  description={`Photos of ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
+  path="/gallery/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Gallery</p>
+    <h1>Gallery</h1>
+    <hr class="rule" />
+  </div>
+
+  <section style="padding-top:24px" aria-label="Photos">
+    <div class="wrap">
+      {
+        photos.length > 0 ? (
+          <div class="gallery-grid">
+            {photos.map((photo) => (
+              <figure>
+                <img src={photo.image} alt={photo.alt} loading="lazy" />
+                <figcaption>{photo.category}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-state">
+            <h2>Photos coming soon</h2>
+            <p>
+              We are adding real photos of the spa, rooms and reception here.
+              We would rather show you the actual place than stock pictures —
+              so this page stays empty until our own photos are ready.
+            </p>
+            <p>
+              In the meantime, visit us in Mansarovar or message us on WhatsApp
+              and we will answer your questions before you come.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+                Ask on WhatsApp
+              </a>
+              <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
+                Get directions
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

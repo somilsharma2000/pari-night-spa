@@ -1,0 +1,186 @@
+# Decap CMS configuration — Pari Night Spa and Hotel
+#
+# TODO (required before admin login works):
+#   1. Replace OWNER/parinightspa-website below with the real GitHub
+#      repository (owner/repo) once the user has created it.
+#   2. Set base_url / auth_endpoint to the deployed OAuth proxy
+#      (Cloudflare Worker). See README.md, "Admin login reality".
+# Until both are done, /admin loads but GitHub login will not complete.
+# That is expected at this stage — no account or password is stored here.
+
+backend:
+  name: github
+  repo: OWNER/parinightspa-website # TODO: replace OWNER with the real GitHub owner
+  branch: main
+  # TODO: uncomment and set after deploying the OAuth proxy Worker:
+  # base_url: https://YOUR-OAUTH-WORKER.workers.dev
+  # auth_endpoint: auth
+
+# Uploaded photos land in the repo and are served from the site.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# Show the live site link in the admin.
+site_url: https://parinightspa.online
+display_url: https://parinightspa.online
+
+# NOTE: Business name, address, phone, logo and schema are intentionally
+# NOT editable here. They are locked in src/config/site.ts so an admin
+# edit can never break name/address/phone consistency with Google.
+
+collections:
+  - name: services
+    label: Spa Services
+    files:
+      - name: services
+        label: Spa price list
+        file: src/data/services.json
+        fields:
+          - name: services
+            label: Services
+            label_singular: Service
+            widget: list
+            summary: '{{name}} — ₹{{price}}'
+            fields:
+              - { name: name, label: Service name, widget: string }
+              - name: price
+                label: Price (₹, for 1 hour)
+                widget: number
+                value_type: int
+                min: 1
+                hint: Whole rupees only. This price appears on the website and in WhatsApp booking messages.
+              - name: durationMinutes
+                label: Duration (minutes)
+                widget: number
+                value_type: int
+                default: 60
+                min: 1
+              - { name: description, label: One-line description, widget: string }
+              - { name: active, label: Show on website, widget: boolean, default: true }
+              - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
+
+  - name: rooms
+    label: Hotel Rooms
+    files:
+      - name: rooms
+        label: Room details
+        file: src/data/rooms.json
+        fields:
+          - name: rooms
+            label: Room types
+            label_singular: Room type
+            widget: list
+            summary: '{{name}} — ₹{{pricePerNight}}/night'
+            fields:
+              - { name: name, label: Room name, widget: string }
+              - name: pricePerNight
+                label: Price per night (₹)
+                widget: number
+                value_type: int
+                min: 1
+              - { name: taxNote, label: Tax note, widget: string, default: Tax included }
+              - { name: roomCount, label: Number of rooms, widget: number, value_type: int, min: 1 }
+              - { name: checkIn, label: Check-in time, widget: string, default: '11 AM' }
+              - { name: checkOut, label: Check-out time, widget: string, default: '11 AM' }
+              - name: amenities
+                label: Amenities
+                widget: list
+                field: { name: amenity, label: Amenity, widget: string }
+              - name: rules
+                label: Rules / please note
+                widget: list
+                field: { name: rule, label: Rule, widget: string }
+              - { name: active, label: Show on website, widget: boolean, default: true }
+              - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
+
+  - name: gallery
+    label: Gallery
+    files:
+      - name: gallery
+        label: Gallery photos
+        file: src/data/gallery.json
+        fields:
+          - name: photos
+            label: Photos
+            label_singular: Photo
+            widget: list
+            summary: '{{alt}} ({{category}})'
+            fields:
+              - name: image
+                label: Photo
+                widget: image
+                hint: Real photos of the property only. No stock or AI images.
+              - name: alt
+                label: Photo description (alt text)
+                widget: string
+                hint: Short factual description, e.g. "AC room with double bed at Pari Night Spa and Hotel".
+              - name: category
+                label: Category
+                widget: select
+                options: [Spa, Rooms, Reception, Exterior]
+              - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
+              - name: consentConfirmed
+                label: I confirm this photo is ours and anyone visible has consented
+                widget: boolean
+                default: false
+
+  - name: faq
+    label: FAQ
+    files:
+      - name: faq
+        label: Frequently asked questions
+        file: src/data/faq.json
+        fields:
+          - name: faqs
+            label: Questions
+            label_singular: Question
+            widget: list
+            summary: '{{question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+              - { name: active, label: Show on website, widget: boolean, default: true }
+              - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
+
+  - name: offers
+    label: Offers
+    files:
+      - name: offers
+        label: Offers
+        file: src/data/offers.json
+        fields:
+          - name: offers
+            label: Offers
+            label_singular: Offer
+            widget: list
+            summary: '{{title}} — ₹{{price}} ({{startDate}} to {{endDate}})'
+            hint: Genuine offers only, with real dates and terms. No inflated "MRP" or fake discounts. Expired offers hide automatically.
+            fields:
+              - { name: title, label: Offer title, widget: string }
+              - name: price
+                label: Offer price (₹)
+                widget: number
+                value_type: int
+                min: 1
+              - { name: startDate, label: Start date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+              - { name: endDate, label: End date (required), widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+              - { name: terms, label: Terms, widget: text }
+              - { name: active, label: Show on website, widget: boolean, default: true }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: settings
+        label: Announcement & notes
+        file: src/data/settings.json
+        fields:
+          - { name: announcementEnabled, label: Show announcement bar, widget: boolean, default: false }
+          - name: announcementText
+            label: Announcement text
+            widget: string
+            required: false
+            hint: Short factual note only, e.g. a genuine change in hours. Leave off when not needed.
+          - name: todayNote
+            label: Note under home-page headline
+            widget: string
+            required: false

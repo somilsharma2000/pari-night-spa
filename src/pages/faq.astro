@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, generalWhatsappUrl } from '../config/site';
+import { faqs } from '../data/content';
+---
+
+<BaseLayout
+  title="FAQ — Prices, Check-in, ID & Booking | Pari Night Spa and Hotel"
+  description={`Answers about spa prices, room price, check-in ${'11 AM'}, couples and ID, parking, Wi-Fi and booking at ${SITE.name}, Mansarovar, Jaipur.`}
+  path="/faq/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">FAQ</p>
+    <h1>Questions, answered plainly</h1>
+    <hr class="rule" />
+  </div>
+
+  <section style="padding-top:16px">
+    <div class="wrap">
+      <dl class="faq-list">
+        {
+          faqs.map((faq) => (
+            <>
+              <dt>{faq.question}</dt>
+              <dd>{faq.answer}</dd>
+            </>
+          ))
+        }
+      </dl>
+      <p class="lede" style="margin-top:40px">
+        Something else? Ask us directly — we reply on WhatsApp.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+          Ask on WhatsApp
+        </a>
+        <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

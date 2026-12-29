@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HotelBlock from '../components/HotelBlock.astro';
+import { SITE, directionsUrl, inr, whatsappUrl } from '../config/site';
+import { room, faqs, photos } from '../data/content';
+
+const roomPhotos = photos.filter((p) => /room|hotel|stay/i.test(p.category));
+const roomWhatsapp = whatsappUrl(
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, tax included). Please confirm availability.`,
+);
+---
+
+<BaseLayout
+  title={`Hotel in Mansarovar, Jaipur — AC Rooms ${inr(room.pricePerNight)}/Night | Pari Night Spa and Hotel`}
+  description={`${room.roomCount} AC rooms in Mansarovar, Jaipur at ${inr(room.pricePerNight)} per night, tax included. Check-in ${room.checkIn}, check-out ${room.checkOut}. Free parking and Wi-Fi. Call ${SITE.phoneDisplay}.`}
+  path="/hotel/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Hotel</p>
+    <h1>Stay in Mansarovar, Jaipur</h1>
+    <hr class="rule" />
+    <p class="lede">
+      {room.roomCount} AC rooms at {SITE.name}, at one fixed price:
+      {inr(room.pricePerNight)} per night, tax included. Open 24 hours for arrivals —
+      call or WhatsApp first so we can confirm a room.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
+        Book a room on WhatsApp
+      </a>
+      <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+    </div>
+  </div>
+
+  <div style="height:56px"></div>
+  <HotelBlock />
+
+  {
+    roomPhotos.length > 0 && (
+      <section aria-labelledby="room-photos-heading">
+        <div class="wrap">
+          <p class="eyebrow">Gallery</p>
+          <h2 id="room-photos-heading">Room photos</h2>
+          <hr class="rule" />
+          <div class="gallery-grid">
+            {roomPhotos.map((photo) => (
+              <figure>
+                <img src={photo.image} alt={photo.alt} loading="lazy" />
+                <figcaption>{photo.category}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section aria-labelledby="stay-booking-heading">
+    <div class="wrap">
+      <p class="eyebrow">Booking</p>
+      <h2 id="stay-booking-heading">How booking works</h2>
+      <hr class="rule" />
+      <ol class="steps">
+        <li>
+          <h3>Ask on WhatsApp or call</h3>
+          <p>Tell us your arrival date and time. The WhatsApp button above writes the message for you.</p>
+        </li>
+        <li>
+          <h3>We confirm</h3>
+          <p>Your room is booked only after we reply and confirm. Check-in is {room.checkIn}.</p>
+        </li>
+        <li>
+          <h3>Check in with ID</h3>
+          <p>Valid ID is required at check-in. Couples are welcome with valid ID. Pay by cash, UPI or card.</p>
+        </li>
+      </ol>
+      <div class="btn-row" style="margin-top:40px">
+        <a class="btn btn-dark" href={directionsUrl} target="_blank" rel="noopener">
+          Get directions
+        </a>
+        <a class="btn btn-outline" href="/contact/">Contact details</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hotel-faq-heading" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="hotel-faq-heading">Stay questions</h2>
+      <hr class="rule" />
+      <dl class="faq-list">
+        {
+          faqs.slice(2, 6).map((faq) => (
+            <>
+              <dt>{faq.question}</dt>
+              <dd>{faq.answer}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

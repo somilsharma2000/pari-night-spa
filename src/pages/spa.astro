@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PriceMenu from '../components/PriceMenu.astro';
+import { SITE, generalWhatsappUrl, inr, directionsUrl } from '../config/site';
+import { services, faqs } from '../data/content';
+
+const cheapest = Math.min(...services.map((s) => s.price));
+---
+
+<BaseLayout
+  title="Spa in Mansarovar, Jaipur — Prices from ₹999, Open 24 Hours | Pari Night Spa and Hotel"
+  description={`Spa price list in Mansarovar, Jaipur: 1-hour sessions from ${inr(cheapest)}. Normal, Deep Tissue, Aroma Therapy, Thai and more. Open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
+  path="/spa/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Spa</p>
+    <h1>Spa treatments &amp; prices</h1>
+    <hr class="rule" />
+    <p class="lede">
+      Seven treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour
+      and every price is listed below. We are open 24 hours.
+    </p>
+  </div>
+
+  <section aria-label="Spa price list" style="padding-top:24px">
+    <div class="wrap">
+      <PriceMenu />
+      <p style="color:var(--muted); margin-top:24px">
+        Payment by cash, UPI or card. Free parking at the property.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="booking-heading" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Booking</p>
+      <h2 id="booking-heading">How booking works</h2>
+      <hr class="rule" />
+      <ol class="steps">
+        <li>
+          <h3>Choose a treatment</h3>
+          <p>Tap “Book on WhatsApp” next to the treatment above, or call {SITE.phoneDisplay}.</p>
+        </li>
+        <li>
+          <h3>We confirm</h3>
+          <p>We reply with availability. Your booking is confirmed only after our reply.</p>
+        </li>
+        <li>
+          <h3>Come in</h3>
+          <p>{SITE.addressLine}. Free parking is available.</p>
+        </li>
+      </ol>
+      <div class="btn-row" style="margin-top:40px">
+        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+          Book on WhatsApp
+        </a>
+        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
+          Get directions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="spa-faq-heading" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="spa-faq-heading">Spa questions</h2>
+      <hr class="rule" />
+      <dl class="faq-list">
+        {
+          faqs.slice(0, 3).map((faq) => (
+            <>
+              <dt>{faq.question}</dt>
+              <dd>{faq.answer}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, directionsUrl, mapsSearchUrl, generalWhatsappUrl } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact & Directions | Pari Night Spa and Hotel, Mansarovar, Jaipur"
+  description={`${SITE.name}, ${SITE.addressLine}. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay} for spa and room booking.`}
+  path="/contact/"
+>
+  <div class="wrap page-head">
+    <p class="eyebrow">Contact</p>
+    <h1>Contact &amp; directions</h1>
+    <hr class="rule" />
+    <p class="lede">
+      Call or WhatsApp to book a spa session or a room. Booking is confirmed
+      only after we reply.
+    </p>
+  </div>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <ul class="contact-list">
+            <li>
+              <span class="label">Address</span>
+              {SITE.name}<br />{SITE.addressLine}
+            </li>
+            <li>
+              <span class="label">Phone</span>
+              <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+            </li>
+            <li>
+              <span class="label">WhatsApp</span>
+              <a href={generalWhatsappUrl} target="_blank" rel="noopener">
+                Message us on WhatsApp
+              </a>
+            </li>
+            <li>
+              <span class="label">Hours</span>
+              Open 24 hours, every day
+            </li>
+            <li>
+              <span class="label">Parking</span>
+              Free parking at the property
+            </li>
+            <li>
+              <span class="label">Payment</span>
+              Cash, UPI and card
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2>Getting here</h2>
+          <p class="lede">
+            We are in Meet Market on Varun Path, Madhyam Marg, Sector 4,
+            Mansarovar. Use the buttons below for the route in Google Maps.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-dark" href={directionsUrl} target="_blank" rel="noopener">
+              Get directions
+            </a>
+            <a class="btn btn-outline" href={mapsSearchUrl} target="_blank" rel="noopener">
+              Open in Google Maps
+            </a>
+          </div>
+          <p style="color:var(--muted); margin-top:28px">
+            Arriving late at night? Call {SITE.phoneDisplay} before you leave
+            so we can confirm availability and guide you in.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
