@@ -25,18 +25,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           height="1254"
           fetchpriority="high"
         />
-        <video
-          class="hero-video"
-          poster={`${import.meta.env.BASE_URL}images/pari-night-spa-logo-final.jpg`}
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-hidden="true"
-          tabindex="-1"
-          data-src-mobile={SITE.heroVideoMobile}
-          data-src-desktop={SITE.heroVideoDesktop}
-        ></video>
       </div>
       <div class="hero-copy">
         <p class="eyebrow" data-hi="मानसरोवर, जयपुर · 24 घंटे खुला">Mansarovar, Jaipur · Open 24 hours</p>
@@ -58,84 +46,13 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <div class="booking-bar-prices">
         {minSpaPrice && <span>Spa from <strong>{inr(minSpaPrice)}</strong></span>}
         <span>Room <strong>{inr(room.pricePerNight)}</strong>/night</span>
-        <span class="booking-bar-open">⭐ Open 24 hours</span>
+        <span class="booking-bar-open">Open 24 hours</span>
       </div>
       <div class="booking-bar-actions">
-        <a class="btn btn-gold" href={SITE.phoneHref}><span aria-hidden="true">📞</span> Call</a>
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Directions</a>
+        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
       </div>
     </div>
-    <script is:inline>
-      // Logo animation: never blocks the headline, prices or buttons.
-      // The exact logo image is already visible; the video fades in
-      // only after play() succeeds. Reduced-motion, Save-Data and
-      // 2G visitors keep the static exact logo and download no video.
-      // The video file itself is not downloaded until the hero is
-      // actually in view: preload="none", no src in the markup, and
-      // src is set only on the first IntersectionObserver hit (with
-      // a timeout fallback for browsers without IntersectionObserver).
-      (function () {
-        var v = document.querySelector('.hero-video');
-        if (!v) return;
-        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var conn = navigator.connection || {};
-        if (mq.matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
-        var inView = false;
-        var loaded = false;
-        function loadVideo() {
-          if (loaded) return;
-          loaded = true;
-          v.src = window.matchMedia('(max-width: 860px)').matches
-            ? v.dataset.srcMobile
-            : v.dataset.srcDesktop;
-        }
-        function tryPlay() {
-          if (!inView || !loaded || document.hidden) return;
-          v.muted = true;
-          var p = v.play();
-          if (p && p.catch) p.catch(function () {});
-        }
-        v.addEventListener('playing', function () {
-          v.classList.add('is-playing');
-        });
-        if ('IntersectionObserver' in window) {
-          new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (e) {
-                inView = e.isIntersecting;
-                if (inView) {
-                  loadVideo();
-                  tryPlay();
-                } else v.pause();
-              });
-            },
-            { threshold: 0.15 },
-          ).observe(v);
-        } else {
-          // No IntersectionObserver: cannot tell if the hero is in
-          // view, so fall back to loading after a short timeout
-          // (the static exact logo shows until then either way).
-          window.setTimeout(function () {
-            inView = true;
-            loadVideo();
-            tryPlay();
-          }, 1000);
-        }
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) v.pause();
-          else tryPlay();
-        });
-        if (mq.addEventListener) {
-          mq.addEventListener('change', function (e) {
-            if (e.matches) {
-              v.pause();
-              v.classList.remove('is-playing');
-            }
-          });
-        }
-      })();
-    </script>
   </section>
 
   <section class="paths-band" aria-label="Spa or stay">

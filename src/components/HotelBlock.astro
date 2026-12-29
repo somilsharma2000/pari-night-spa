@@ -43,11 +43,11 @@ const { showImage = true } = Astro.props;
           <li><span>Price</span><span>{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</span></li>
           <li><span>Check-in</span><span>{room.checkIn}</span></li>
           <li><span>Check-out</span><span>{room.checkOut}</span></li>
-          {room.amenities.map((item) => (
-            <li><span>Included</span><span>{item}</span></li>
+          {room.amenities.map((item, i) => (
+            <li><span>{i === 0 ? 'Included' : ''}</span><span>{item}</span></li>
           ))}
-          {room.rules.map((item) => (
-            <li><span>Please note</span><span>{item}</span></li>
+          {room.rules.map((item, i) => (
+            <li><span>{i === 0 ? 'Please note' : ''}</span><span>{item}</span></li>
           ))}
         </ul>
       </div>

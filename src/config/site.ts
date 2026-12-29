@@ -16,8 +16,6 @@ export const SITE = {
   // the 960px file is a compressed copy for phones. The exact logo
   // image above is shown as the static fallback <img> and is also the
   // <video> poster (literal poster path in src/pages/index.astro).
-  heroVideoDesktop: `${import.meta.env.BASE_URL}videos/pari-night-spa-hero-loop-1600.mp4`,
-  heroVideoMobile: `${import.meta.env.BASE_URL}videos/pari-night-spa-hero-loop-960.mp4`,
   address: {
     street: 'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector 4, Mansarovar',
     locality: 'Jaipur',

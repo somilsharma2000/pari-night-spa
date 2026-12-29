@@ -588,3 +588,273 @@ h3 { font-size: 25px; }
 .review-qr figcaption { color: var(--muted); font-size: 14px; padding-top: 10px; }
 .review-note { color: var(--muted); font-size: 15px; margin-top: 18px; }
 @media (min-width: 861px) { .review-layout { grid-template-columns: 1.2fr 0.8fr; gap: 64px; } }
+
+/* ===== v3 compact professional redesign (30 Dec 2026) =====
+   User verdict on v2: photos too big, sections too big, footer
+   huge, logo grow/shrink animation disgusting. v3 rules:
+   - Logo NEVER scales. Static exact logo, one gentle fade-in.
+   - Photos are supporting, never dominating: capped heights.
+   - Tight section rhythm, compact footer, slim header.
+   - Smooth = subtle fade/translate reveal + soft hovers only. */
+:root { --max: 1120px; --radius: 18px; }
+body { font-size: 16px; line-height: 1.6; }
+.wrap { padding: 0 20px; }
+section { padding: 36px 0; }
+@media (min-width: 761px) { section { padding: 54px 0; } }
+h1 { font-size: 36px; }
+h2 { font-size: 29px; margin-bottom: 12px; }
+h3 { font-size: 22px; }
+@media (min-width: 761px) {
+  h1 { font-size: clamp(42px, 4.6vw, 58px); }
+  h2 { font-size: clamp(32px, 3.4vw, 40px); }
+}
+.eyebrow { margin-bottom: 8px; font-size: 11px; }
+.lede { font-size: 16px; margin-bottom: 18px; }
+.rule { margin-bottom: 18px; width: 48px; }
+.btn { min-height: 48px; padding: 11px 22px; border-radius: 999px; font-size: 14.5px;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+/* Slim header */
+.header-inner { padding: 6px 12px; }
+.brand { min-height: 44px; }
+.brand img { width: 38px; height: 38px; border-radius: 10px; }
+.main-nav a, .header-call { min-height: 44px; }
+.mobile-page-nav a { min-height: 44px; padding: 9px 10px; font-size: 13.5px; }
+@media (min-width: 701px) {
+  .header-inner { padding: 8px 20px; }
+  .brand img { width: 46px; height: 46px; }
+}
+
+/* Hero: copy first on phone, logo panel modest and STILL.
+   No video, no scale, no breathing — one fade-in only. */
+.hero-stage { display: grid; grid-template-columns: 1fr; }
+.hero .hero-copy { order: 1; margin-top: 0; padding: 30px 20px 20px; animation: heroFade .7s ease both; }
+.hero .hero-copy h1 { font-size: 38px; text-shadow: none; margin-bottom: 12px; }
+.hero .hero-media {
+  order: 2; height: 248px; min-height: 0; max-height: none;
+  margin: 0 20px 22px; border: 1px solid var(--hairline); border-radius: var(--radius);
+  overflow: hidden; animation: heroFade .7s ease .08s both;
+}
+.hero-logo-static { object-fit: contain; padding: 10px; }
+.hero-prices { font-size: 16px; margin-bottom: 8px; }
+.hero-sub { font-size: 15px; }
+.hero-trust { margin-top: 12px; font-size: 13.5px; }
+@keyframes heroFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (min-width: 861px) {
+  .hero-stage { grid-template-columns: 1.05fr .95fr; min-height: 0; align-items: center; }
+  .hero .hero-copy { order: 1; padding: 56px 28px 56px max(20px, calc((100vw - var(--max)) / 2 + 20px)); }
+  .hero .hero-copy h1 { font-size: clamp(46px, 5vw, 64px); margin-right: 0; }
+  .hero .hero-media { order: 2; height: 420px; margin: 40px max(20px, calc((100vw - var(--max)) / 2 + 20px)) 40px 0; }
+}
+
+/* Booking bar compact */
+.booking-bar { padding: 14px 20px 16px; gap: 12px; }
+.booking-bar-prices { font-size: 14.5px; }
+@media (min-width: 861px) { .booking-bar { padding: 14px max(20px, calc((100vw - var(--max)) / 2 + 20px)); } }
+
+/* Photos: capped, rounded, never giant */
+.illus-figure img {
+  aspect-ratio: 16 / 10; height: auto; max-height: 236px; width: 100%;
+  object-fit: cover; border-radius: var(--radius);
+  transition: transform .45s ease;
+}
+.illus-figure { overflow: visible; }
+.illus-figure figcaption { padding-top: 7px; font-size: 12px; gap: 2px 10px; }
+.illus-label { font-size: 11px; letter-spacing: .18em; }
+@media (min-width: 761px) { .illus-figure img { max-height: 300px; } }
+.page-banner { padding-top: 18px; }
+.page-banner .illus-figure img { aspect-ratio: 16 / 7; max-height: 210px; }
+@media (min-width: 761px) { .page-banner .illus-figure img { max-height: 280px; } }
+.page-head { padding: 28px 20px 4px; }
+@media (min-width: 761px) { .page-head { padding: 44px 20px 6px; } }
+.breadcrumb { margin-bottom: 12px; }
+.breadcrumb a { min-height: 36px; padding: 6px 4px; }
+
+/* Paths: two neat columns, modest photos */
+.paths { gap: 30px; }
+.path .illus-figure img { max-height: 210px; }
+.path .overlap-head { font-size: 30px; margin: 16px 0 8px; text-shadow: none; }
+.price-pill { margin: 0 0 12px; padding: 5px 14px; font-size: 14px; }
+.path > p:not(.price-pill), .path .btn { margin-left: 0; }
+.path p { margin-bottom: 16px; }
+.path .illus-figure figcaption { position: static; background: none; padding: 7px 0 0; }
+@media (min-width: 761px) {
+  .paths { gap: 44px; }
+  .path .illus-figure img { max-height: 250px; }
+  .path .overlap-head { font-size: 34px; margin-top: 18px; }
+}
+.facts { padding: 16px 0; margin-top: 28px; }
+.facts ul { gap: 8px 26px; font-size: 14px; }
+
+/* Menu denser */
+.menu li { padding: 14px 0; }
+.menu-name { font-size: 21px; }
+.menu-price { font-size: 22px; }
+.menu-meta { font-size: 14px; }
+.menu-book { min-height: 40px; font-size: 14px; }
+.menu-layout { gap: 28px; }
+.menu-side .illus-figure img { max-height: 200px; }
+@media (min-width: 961px) { .menu-layout { gap: 52px; } .menu-side { top: 96px; } }
+
+/* Hotel compact */
+.hotel-grid { gap: 28px; }
+.hotel-price { font-size: 42px; }
+.spec-list li { padding: 9px 0; font-size: 15px; }
+.hotel-block .illus-figure { margin-bottom: 18px; }
+.hotel-block .illus-figure img { max-height: 220px; }
+@media (min-width: 861px) { .hotel-grid { gap: 52px; } .hotel-price { font-size: 50px; } }
+
+/* Visit / directions compact */
+.visit-layout { gap: 24px; margin-bottom: 30px; }
+.visit-layout .illus-figure img { max-height: 230px; }
+.directions-panel { padding: 22px 20px; margin-top: 26px; gap: 22px; border-radius: var(--radius); }
+.directions-panel h2 { font-size: 27px; }
+.map-frame, .map-frame iframe { min-height: 240px; }
+.map-frame { border-radius: 14px; overflow: hidden; }
+@media (min-width: 961px) {
+  .visit-layout { gap: 44px; }
+  .directions-panel { padding: 32px; }
+  .map-frame, .map-frame iframe { min-height: 300px; }
+}
+
+/* Gallery: neat thumbnail grid, 2-up even on phone */
+.gallery-grid, .gallery-grid--large { grid-template-columns: 1fr 1fr; gap: 16px; }
+.gallery-grid img, .gallery-grid--large .illus-figure img {
+  aspect-ratio: 4 / 3; max-height: 170px; border-radius: 14px;
+}
+@media (min-width: 861px) {
+  .gallery-grid, .gallery-grid--large { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .gallery-grid img, .gallery-grid--large .illus-figure img { max-height: 200px; }
+}
+
+/* FAQ / steps / contact tighter */
+.faq-item { padding: 16px 0; }
+.faq-item h3 { font-size: 21px; }
+.steps { gap: 20px; }
+.steps li { padding-top: 14px; }
+.steps li::before { font-size: 24px; margin-bottom: 4px; }
+.contact-grid { gap: 26px; }
+.contact-list li { padding: 11px 0; }
+.contact-list a { min-height: 40px; }
+.related-links { margin-top: 22px; }
+.related-links a { min-height: 40px; padding: 8px 2px; }
+
+/* Review compact */
+.review-layout { gap: 24px; }
+.review-qr img { width: 150px; height: 150px; padding: 9px; border-radius: 14px; }
+.review-note { margin-top: 12px; }
+
+/* Footer: slim, essential only */
+.site-footer { padding: 30px 0 20px; }
+.footer-grid { gap: 22px; }
+.site-footer img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.site-footer h3 { font-size: 18px; margin-bottom: 6px; }
+.site-footer p, .site-footer li { font-size: 14px; margin: 0 0 4px; }
+.site-footer a { min-height: 36px; padding: 5px 2px; }
+.footer-base { margin-top: 22px; padding-top: 14px; font-size: 13px; }
+@media (min-width: 861px) {
+  .site-footer { padding: 38px 0 24px; }
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+}
+
+/* Sticky bar: 56px, content never hidden behind it */
+.mobile-bar { height: calc(56px + env(safe-area-inset-bottom, 0px)); }
+.mobile-bar a { min-height: 56px; font-size: 13.5px; }
+body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 761px) { body { padding-bottom: 0; } }
+
+/* Smooth scroll reveal (JS adds .reveal/.in; no-JS = fully visible) */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero .hero-copy, .hero .hero-media { animation: none; }
+  .btn:hover { transform: none; }
+}
+
+/* v3.1 visual-audit fixes: lining numerals, one CTA set per
+   viewport, caption contrast, logo edges, map softening */
+body, h1, h2, h3, .menu-price, .hotel-price, .path-price, .price-pill {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+:root { --max: 1200px; }
+.brand img, .site-footer img, .hero-logo-static { mix-blend-mode: lighten; }
+.brand img { object-fit: contain; width: 44px; height: 44px; padding: 2px; }
+.hero .hero-media { height: 224px; }
+@media (min-width: 861px) { .hero .hero-media { height: 368px; } }
+/* One CTA set per viewport: booking bar = prices strip only;
+   sticky bar (phone) / header (desktop) carries the actions */
+.booking-bar-actions { display: none !important; }
+.booking-bar { grid-template-columns: 1fr; }
+.hero-trust { font-size: 14.5px; color: var(--cream-soft); }
+.illus-figure figcaption { color: #d9cbae; }
+.illus-note { color: #d9cbae; }
+.section-light .illus-figure figcaption, .section-light .illus-note { color: #4d4230; }
+.menu-book {
+  border: 1px solid currentColor; border-radius: 999px;
+  padding: 6px 16px; min-height: 40px;
+}
+.map-frame iframe { filter: grayscale(0.55) sepia(0.22) brightness(0.92) contrast(1.02); }
+.review-qr img { background: #f3ead8; }
+.btn-row { flex-wrap: wrap; }
+.directions-panel .btn-row .btn { flex: 1 1 150px; }
+@media (min-width: 761px) { .directions-panel .btn-row .btn { flex: 0 1 auto; } }
+/* CTA ownership: phone = sticky bar; desktop = booking bar.
+   Header keeps brand/nav/Call/language only — no duplication. */
+@media (min-width: 761px) {
+  .booking-bar { grid-template-columns: 1fr auto; }
+  .booking-bar-actions { display: flex !important; }
+}
+a.header-extra { display: none !important; }
+@media (min-width: 701px) { .lang-toggle.header-extra { display: inline-flex !important; } }
+
+/* v3.2 design-system pass (frontend deconstruction doc):
+   type scale fixed, 60-30-10 colour, 8pt spacing, one shape
+   language (18px radius / pill buttons), graded photos,
+   motion 200-400ms, icon-not-emoji (emoji removed in markup) */
+.illus-figure img, .gallery-grid img {
+  filter: saturate(0.92) contrast(1.03) brightness(0.98);
+}
+.hero .hero-copy { animation-duration: 400ms; }
+.hero .hero-media { animation-duration: 400ms; }
+.reveal { transition-duration: 350ms; }
+.btn, .menu-book, .main-nav a, .mobile-page-nav a { transition-duration: 220ms; }
+.eyebrow, .illus-label, .breadcrumb, .contact-list .label { letter-spacing: 0.18em; }
+.lede, .prose p { max-width: 42em; }
+
+/* v3.3 QA-fail fixes: footer/hero/header density, tap targets */
+@media (max-width: 760px) {
+  .header-call { display: none; } /* sticky bar owns Call on phone */
+  .brand img { width: 40px; height: 40px; }
+  .mobile-page-nav { padding: 0 4px; overflow-x: visible; }
+  .mobile-page-nav a, .mobile-page-nav .lang-toggle {
+    flex: 1 1 0; min-width: 0; padding: 9px 2px; font-size: 13px; white-space: nowrap;
+  }
+  .hero .hero-media { height: 184px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; display: flex; gap: 16px; align-items: center; }
+  .site-footer img { width: 56px; height: 56px; margin-bottom: 0; flex: none; }
+}
+@media (min-width: 861px) { .hero .hero-media { height: 330px; } }
+.hero-logo-static { padding: 14px; }
+.site-footer a, .breadcrumb a, .menu-book, .contact-list a, .related-links a { min-height: 44px; }
+.hero .hero-media { animation-delay: 0s; }
+.illus-figure img { transition: none; }
+.lede, .prose p { max-width: 36em; }
+
+/* v3.4 re-QA fixes: header <=88px phone, footer <500px phone */
+@media (max-width: 700px) {
+  .main-nav { display: none; } /* mobile page-nav row owns navigation */
+  .header-inner { padding: 2px 12px; }
+  .brand { min-height: 40px; }
+  .brand img { width: 36px; height: 36px; }
+  .mobile-page-nav a, .mobile-page-nav .lang-toggle { min-height: 42px; padding: 8px 2px; }
+  .footer-grid > div:first-child { align-items: flex-start; }
+  .site-footer ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .site-footer li { min-width: 0; }
+  .site-footer a { min-width: 44px; }
+}
+.hero .hero-copy, .hero .hero-media { animation: none; }

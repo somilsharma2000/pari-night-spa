@@ -17,13 +17,9 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
     <h1>Spa treatments &amp; prices</h1>
     <hr class="rule" />
     <p class="lede">
-      {services.length} treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour
-      and every price is listed below. Open 24 hours.
+      {services.length} treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour, from {minSpaPrice && inr(minSpaPrice)}. Open 24 hours —
+      full price list first, no asking at the counter.
     </p>
-  </div>
-
-  <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" eager />
   </div>
 
   <section aria-label="Spa price list" style="padding-top:24px">
@@ -34,6 +30,10 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
       </p>
     </div>
   </section>
+
+  <div class="wrap page-banner">
+    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" />
+  </div>
 
   <section aria-labelledby="booking-heading" style="padding-top:0">
     <div class="wrap">
@@ -54,7 +54,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
           <p>{SITE.addressLine}. Free parking is available.</p>
         </li>
       </ol>
-      <div class="btn-row" style="margin-top:40px">
+      <div class="btn-row" style="margin-top:24px">
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
           Book on WhatsApp
         </a>

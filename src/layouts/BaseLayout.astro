@@ -136,9 +136,9 @@ const schema = {
           <a class="nav-secondary" href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
         </nav>
         <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language / Bhasha badlein">हिंदी</button>
-        <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Directions</a>
+        <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
         <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}><span aria-hidden="true">📞</span> Call</a>
+        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}>Call</a>
       </div>
       <nav class="mobile-page-nav" aria-label="Pages">
         <a href={import.meta.env.BASE_URL} aria-current={path === '/' ? 'page' : undefined} data-hi="होम">Home</a>
@@ -159,9 +159,11 @@ const schema = {
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <img src={SITE.logoPath} alt="" width="150" height="150" loading="lazy" />
-            <p>{SITE.name}<br />{SITE.addressLine}</p>
-            <p>{SITE.hoursLabel}, every day.</p>
+            <img src={SITE.logoPath} alt="" width="76" height="76" loading="lazy" />
+            <div>
+              <p><strong>{SITE.name}</strong><br />{SITE.addressLine}</p>
+              <p>{SITE.hoursLabel}, every day.</p>
+            </div>
           </div>
           <div>
             <h3>Contact</h3>
@@ -194,9 +196,9 @@ const schema = {
     </footer>
 
     <nav class="mobile-bar" aria-label="Quick actions">
-      <a class="bar-call" href={SITE.phoneHref}><span aria-hidden="true">📞</span> Call</a>
+      <a class="bar-call" href={SITE.phoneHref}>Call</a>
       <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-      <a class="bar-dir" href={directionsUrl} target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Directions</a>
+      <a class="bar-dir" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
     </nav>
     <script is:inline>
       // Hindi/English toggle for main UI strings (data-hi attributes).
@@ -223,6 +225,26 @@ const schema = {
             try { localStorage.setItem(KEY, next); } catch (e) {}
             apply(next);
           });
+        });
+      })();
+    </script>
+    <script is:inline>
+      // Smooth reveal: below-fold blocks fade up gently once.
+      // No-JS / reduced-motion visitors see everything immediately.
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+        var els = document.querySelectorAll('main > section');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0, rootMargin: '0px 0px 40px 0px' });
+        els.forEach(function (el) {
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+            el.classList.add('reveal');
+            io.observe(el);
+          }
         });
       })();
     </script>

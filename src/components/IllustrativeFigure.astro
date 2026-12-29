@@ -7,8 +7,9 @@ interface Props {
   label?: string;
   class?: string;
   eager?: boolean;
+  shortCaption?: boolean;
 }
-const { src, alt, label, class: className = '', eager = false } = Astro.props;
+const { src, alt, label, class: className = '', eager = false, shortCaption = false } = Astro.props;
 ---
 
 <figure class={`illus-figure ${className}`}>
@@ -23,6 +24,6 @@ const { src, alt, label, class: className = '', eager = false } = Astro.props;
   />
   <figcaption>
     {label && <span class="illus-label">{label}</span>}
-    <span class="illus-note">{ILLUSTRATIVE_CAPTION}</span>
+    <span class="illus-note">{shortCaption ? 'Illustrative image' : ILLUSTRATIVE_CAPTION}</span>
   </figcaption>
 </figure>
