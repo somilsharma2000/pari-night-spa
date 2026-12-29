@@ -84,11 +84,23 @@ never blocks them and there is no splash screen.
   `public/videos/pari-night-spa-hero-loop-960.mp4` (960×540, 5s,
   200 KB, phones). Paths are locked in `src/config/site.ts`.
 - Behaviour (small inline script in `src/pages/index.astro`): muted,
-  loop, playsinline; the exact logo image is the poster/fallback and
-  is shown whole and uncropped; the video fades in only after
-  `play()` succeeds; it pauses when scrolled off-screen or the tab is
-  hidden; visitors with `prefers-reduced-motion`, Save-Data or a 2G
-  connection keep the static exact logo and download no video at all.
+  loop, playsinline. Two separate things use the exact logo file:
+  (1) a static `<img>` fallback that is visible from the first second
+  and shown whole and uncropped (`object-fit: contain`), and (2) the
+  `<video>` element's own poster, written literally in the markup as
+  `poster="/images/pari-night-spa-logo-final.jpg"` — the same exact
+  file. The video itself is also `object-fit: contain` on a black
+  background (mobile and desktop), so the whole 16:9 animation shows
+  with black bars instead of any side crop. The video file is not
+  downloaded until the hero is in view (`preload="none"`, no `src` in
+  the markup; the script sets `src` on the first
+  IntersectionObserver hit, with a 1-second timeout fallback if
+  IntersectionObserver is unsupported); the script sets
+  `v.muted = true` before every `play()`; the video fades in only
+  after `play()` succeeds; it pauses when scrolled off-screen or the
+  tab is hidden; visitors with `prefers-reduced-motion`, Save-Data or
+  a 2G connection keep the static exact logo and download no video at
+  all.
 - Do not replace the animation with a recoloured/redrawn logo, and do
   not make the hero wait for the video.
 
@@ -151,8 +163,15 @@ No account, password or recovery code is created or held by anyone else.
    Leave it completely empty (no README, no .gitignore) so this local repo
    pushes cleanly.
 4. In `public/admin/config.yml`, replace `OWNER/parinightspa-website`
-   with your real `owner/repo`.
-5. Push this local repo (run inside this folder):
+   with your real `owner/repo` (your GitHub username, a slash, then
+   the repo name).
+5. Push this local repo (run inside this folder). **First replace
+   `OWNER` in the push URL below with your real GitHub username** —
+   the same owner you put in `config.yml` in step 4. `OWNER` is only
+   a placeholder: do not run the command with the literal word
+   `OWNER` in it, the push will fail. For example, if your GitHub
+   username is `yourname`, the first line becomes
+   `git remote add origin https://github.com/yourname/parinightspa-website.git`.
 
    ```bash
    git remote add origin https://github.com/OWNER/parinightspa-website.git
@@ -253,10 +272,13 @@ were the real property.
    photos in the **Rooms** category. Spa/Reception/Exterior photos do not
    appear on the hotel page.
 4. Until the first consented photo exists, **Gallery is hidden from the
-   header/footer navigation and excluded from the sitemap** (the
-   `/gallery/` page itself still exists). Adding a consented photo and
-   rebuilding re-enables the nav link and sitemap entry automatically —
-   no code change needed.
+   header/footer navigation, excluded from the sitemap, and served
+   `noindex` with no canonical URL and no structured data** (the
+   `/gallery/` page itself still exists for anyone who opens it
+   directly). Adding a consented photo and rebuilding re-enables the
+   nav link and sitemap entry and makes the page indexable again
+   (canonical + structured data return) automatically — no code
+   change needed.
 5. Keep each photo reasonably small (aim under ~300 KB, landscape) so the
    site stays fast on mobile data.
 

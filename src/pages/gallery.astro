@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
-import { photos } from '../data/content';
+import { photos, hasPhotos } from '../data/content';
 ---
 
+{/* Empty gallery is noindex (and, via BaseLayout, has no canonical,
+    schema or og:url) and is already out of the sitemap and nav.
+    Adding the first consented photo in /admin and rebuilding makes
+    it indexable again automatically — same hasPhotos condition
+    everywhere, no code change needed. */}
 <BaseLayout
   title="Gallery | Pari Night Spa and Hotel, Mansarovar, Jaipur"
   description={`Photos of ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/gallery/"
+  noindex={!hasPhotos}
 >
   <div class="wrap page-head">
     <p class="eyebrow">Gallery</p>

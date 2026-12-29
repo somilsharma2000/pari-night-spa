@@ -101,54 +101,66 @@ h3 { font-size: 25px; }
   font-size: 14px; font-weight: 600; padding: 10px 16px; letter-spacing: 0.02em;
 }
 
-/* Header — black, exact logo, gold Call. One row at 390px:
-   12+44 logo +10 +~112 short name + nav Spa/Hotel ~86 +10 + Call ~72 +12
-   ≈ 358px, inside 390px with ellipsis safeguard on the name. */
+/* Header — black, exact logo, gold Call. One row, no truncation,
+   down to 360px: 10 pad + 40 logo + 7 + ~100 short name (17px serif)
+   + 6 gap + Spa 44 + Hotel ~46 + 6 gap + Call ~54 + 10 pad ≈ 323px,
+   inside 360px with slack even in a fallback serif. No ellipsis.
+   Tap targets: brand/nav/Call all 48px tall, nav links >= 44px wide. */
 .site-header {
   background: var(--black); border-bottom: 1px solid var(--hairline);
   position: sticky; top: 0; z-index: 40;
 }
 .header-inner {
-  max-width: var(--max); margin: 0 auto; padding: 8px 12px;
-  display: flex; align-items: center; gap: 10px;
+  max-width: var(--max); margin: 0 auto; padding: 8px 10px;
+  display: flex; align-items: center; gap: 6px;
 }
 .brand {
-  display: flex; align-items: center; gap: 10px; text-decoration: none;
-  margin-right: auto; min-width: 0; min-height: 48px;
+  display: flex; align-items: center; gap: 7px; text-decoration: none;
+  margin-right: auto; min-width: 0; min-height: 48px; flex: none;
 }
-.brand img { width: 44px; height: 44px; object-fit: cover; background: var(--black); flex: none; }
+.brand img { width: 40px; height: 40px; object-fit: cover; background: var(--black); flex: none; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-name, .brand-name-short {
-  font-family: var(--serif); font-size: 19px; line-height: 1.15; color: var(--gold);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--serif); font-size: 17px; line-height: 1.15; color: var(--gold);
+  white-space: nowrap;
 }
 .brand-name { display: none; }
 .brand-name-short { display: block; }
 .brand-sub { display: none; }
-.main-nav { display: flex; gap: 0; }
+.main-nav { display: flex; gap: 0; flex: none; }
 .main-nav .nav-secondary { display: none; }
 .main-nav a {
   text-decoration: none; font-size: 14px; color: var(--cream-soft);
-  display: inline-flex; align-items: center; min-height: 48px; padding: 0 7px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 44px; padding: 0 6px;
 }
 .main-nav a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--gold-deep); }
-.header-call { padding: 10px 16px; font-size: 14px; white-space: nowrap; min-height: 48px; flex: none; }
-@media (max-width: 360px) {
-  .brand-name-short { font-size: 17px; }
-  .header-call { padding: 10px 12px; }
+.header-call { padding: 10px 12px; font-size: 14px; white-space: nowrap; min-height: 48px; flex: none; }
+@media (max-width: 380px) {
+  .header-inner { padding: 8px; gap: 5px; }
+  .brand { gap: 6px; }
+  .brand-name-short { font-size: 16px; }
+  .header-call { padding: 10px; }
 }
 @media (min-width: 701px) {
-  .header-inner { gap: 28px; padding: 10px 24px; }
+  /* Short name stays until 981px: full name + all nav links + Call
+     do not fit one row at tablet width without truncating the name. */
+  .header-inner { gap: 20px; padding: 10px 20px; }
   .brand { gap: 14px; }
   .brand img { width: 54px; height: 54px; }
+  .brand-name-short { font-size: 21px; }
+  .main-nav { gap: 4px; }
+  .main-nav .nav-secondary { display: inline-flex; }
+  .main-nav a { font-size: 15px; padding: 0 8px; }
+  .header-call { padding: 12px 20px; }
+}
+@media (min-width: 981px) {
+  .header-inner { gap: 28px; padding: 10px 24px; }
   .brand-name { display: block; font-size: 23px; }
   .brand-name-short { display: none; }
   .main-nav { gap: 8px; }
-  .main-nav .nav-secondary { display: inline-flex; }
-  .main-nav a { font-size: 15px; padding: 0 9px; }
+  .main-nav a { padding: 0 9px; }
   .header-call { padding: 12px 24px; }
-}
-@media (min-width: 981px) {
   .brand-sub {
     display: block; font-size: 11px; letter-spacing: 0.2em;
     text-transform: uppercase; color: var(--muted); white-space: nowrap;
@@ -170,22 +182,33 @@ h3 { font-size: 25px; }
 .hero-prices strong { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero-sub { font-size: 16px; color: var(--muted); margin: 0 0 26px; max-width: 30em; }
 .hero-ctas { margin-bottom: 14px; }
+/* Call now | WhatsApp stay on one line, labels never wrap, at 360px:
+   360 - 48 hero padding - 12 gap = 300, so 150px per button. */
+@media (max-width: 760px) {
+  .hero-ctas { flex-wrap: nowrap; }
+  .hero-ctas .btn { flex: 1 1 0; min-width: 0; padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+}
 .hero-phone { font-size: 15px; color: var(--muted); margin: 0 0 34px; }
 .hero-phone a { color: var(--cream); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .hero-media {
   position: relative; background: var(--black); overflow: hidden;
   aspect-ratio: 4 / 3; border-top: 1px solid var(--hairline);
 }
-/* Exact logo, whole and uncropped — poster / reduced-motion /
-   Save-Data / no-JS fallback. The animation fades in over it only
-   after play() actually succeeds (see script in index.astro). */
+/* Exact logo, whole and uncropped — the static <img> fallback for
+   reduced-motion / Save-Data / 2G / no-JS visitors (the <video> also
+   carries this same file as its poster). The animation fades in over
+   it only after play() actually succeeds (see script in index.astro).
+   Video is object-fit: contain on black, mobile and desktop, so the
+   whole 16:9 animation shows with no side crop — black bars fill the
+   rest of the panel instead. */
 .hero-logo-static {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: contain; background: var(--black);
+  object-fit: contain; background: #000;
 }
 .hero-video {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; opacity: 0; transition: opacity 900ms ease;
+  object-fit: contain; background: #000;
+  opacity: 0; transition: opacity 900ms ease;
   pointer-events: none;
 }
 .hero-video.is-playing { opacity: 1; }

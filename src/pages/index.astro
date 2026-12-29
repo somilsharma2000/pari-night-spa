@@ -27,8 +27,14 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
         <div class="btn-row hero-ctas">
           <a class="btn btn-gold" href={SITE.phoneHref}>Call now</a>
-          <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
-            Book on WhatsApp
+          <a
+            class="btn btn-wa"
+            href={generalWhatsappUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label="Book on WhatsApp"
+          >
+            WhatsApp
           </a>
         </div>
         <p class="hero-phone">
@@ -46,6 +52,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         />
         <video
           class="hero-video"
+          poster="/images/pari-night-spa-logo-final.jpg"
           muted
           loop
           playsinline
@@ -62,18 +69,28 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       // The exact logo image is already visible; the video fades in
       // only after play() succeeds. Reduced-motion, Save-Data and
       // 2G visitors keep the static exact logo and download no video.
+      // The video file itself is not downloaded until the hero is
+      // actually in view: preload="none", no src in the markup, and
+      // src is set only on the first IntersectionObserver hit (with
+      // a timeout fallback for browsers without IntersectionObserver).
       (function () {
         var v = document.querySelector('.hero-video');
         if (!v) return;
         var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
         var conn = navigator.connection || {};
         if (mq.matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
-        v.src = window.matchMedia('(max-width: 860px)').matches
-          ? v.dataset.srcMobile
-          : v.dataset.srcDesktop;
-        var inView = true;
+        var inView = false;
+        var loaded = false;
+        function loadVideo() {
+          if (loaded) return;
+          loaded = true;
+          v.src = window.matchMedia('(max-width: 860px)').matches
+            ? v.dataset.srcMobile
+            : v.dataset.srcDesktop;
+        }
         function tryPlay() {
-          if (!inView || document.hidden) return;
+          if (!inView || !loaded || document.hidden) return;
+          v.muted = true;
           var p = v.play();
           if (p && p.catch) p.catch(function () {});
         }
@@ -85,12 +102,23 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             function (entries) {
               entries.forEach(function (e) {
                 inView = e.isIntersecting;
-                if (inView) tryPlay();
-                else v.pause();
+                if (inView) {
+                  loadVideo();
+                  tryPlay();
+                } else v.pause();
               });
             },
             { threshold: 0.15 },
           ).observe(v);
+        } else {
+          // No IntersectionObserver: cannot tell if the hero is in
+          // view, so fall back to loading after a short timeout
+          // (the static exact logo shows until then either way).
+          window.setTimeout(function () {
+            inView = true;
+            loadVideo();
+            tryPlay();
+          }, 1000);
         }
         document.addEventListener('visibilitychange', function () {
           if (document.hidden) v.pause();
@@ -104,7 +132,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             }
           });
         }
-        tryPlay();
       })();
     </script>
   </section>

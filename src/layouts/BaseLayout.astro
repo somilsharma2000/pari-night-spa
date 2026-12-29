@@ -11,7 +11,11 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  /** 404 only: noindex, and no canonical / schema / og:url. */
+  /**
+   * noindex pages (404, and /gallery/ while it has no consented
+   * photos): robots noindex, and consistently no canonical, no
+   * schema and no og:url. Dropping the prop restores all of them.
+   */
   noindex?: boolean;
 }
 const { title, description, path, noindex = false } = Astro.props;
@@ -131,7 +135,7 @@ const schema = {
           <a class="nav-secondary" href="/faq/">FAQ</a>
           <a class="nav-secondary" href="/contact/">Contact</a>
         </nav>
-        <a class="btn btn-gold header-call" href={SITE.phoneHref}>Call now</a>
+        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}>Call</a>
       </div>
     </header>
 

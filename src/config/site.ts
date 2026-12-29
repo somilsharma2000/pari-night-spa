@@ -14,7 +14,8 @@ export const SITE = {
   logoPath: '/images/pari-night-spa-logo-final.jpg',
   // Logo animation (hero). Desktop file is the original 1600x900 loop;
   // the 960px file is a compressed copy for phones. The exact logo
-  // image above is the poster / reduced-motion / Save-Data fallback.
+  // image above is shown as the static fallback <img> and is also the
+  // <video> poster (literal poster path in src/pages/index.astro).
   heroVideoDesktop: '/videos/pari-night-spa-hero-loop-1600.mp4',
   heroVideoMobile: '/videos/pari-night-spa-hero-loop-960.mp4',
   address: {
