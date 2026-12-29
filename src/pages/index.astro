@@ -52,7 +52,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         />
         <video
           class="hero-video"
-          poster="/images/pari-night-spa-logo-final.jpg"
+          poster={`${import.meta.env.BASE_URL}images/pari-night-spa-logo-final.jpg`}
           muted
           loop
           playsinline
@@ -147,7 +147,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             {services.length} treatments, each 1 hour, each priced on this page.
             Choose one and book it on WhatsApp in one tap.
           </p>
-          <a class="btn btn-outline" href="/spa/">See spa prices</a>
+          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa prices</a>
         </div>
         <div class="path">
           <p class="eyebrow">Hotel</p>
@@ -157,7 +157,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             {room.roomCount} AC rooms with TV, geyser, free Wi-Fi and free parking.
             Check-in {room.checkIn}, check-out {room.checkOut}.
           </p>
-          <a class="btn btn-outline" href="/hotel/">See room details</a>
+          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See room details</a>
         </div>
       </div>
     </div>
@@ -227,7 +227,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             ))}
           </div>
           <p style="margin-top:28px">
-            <a class="btn btn-outline" href="/gallery/">See all photos</a>
+            <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}gallery/`}>See all photos</a>
           </p>
         </div>
       </section>
@@ -244,7 +244,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
           Get directions
         </a>
-        <a class="btn btn-outline" href="/contact/">Contact details</a>
+        <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`}>Contact details</a>
       </div>
     </div>
   </section>
@@ -264,7 +264,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           ))
         }
       </div>
-      <a class="btn btn-outline" href="/faq/">All questions</a>
+      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}faq/`}>All questions</a>
     </div>
   </section>
 </BaseLayout>

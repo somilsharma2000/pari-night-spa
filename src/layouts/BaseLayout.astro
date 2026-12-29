@@ -120,7 +120,7 @@ const schema = {
     }
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="/" aria-label={`${SITE.name} — home`}>
+        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} — home`}>
           <img src={SITE.logoPath} alt="" width="52" height="52" />
           <span class="brand-text">
             <span class="brand-name">{SITE.name}</span>
@@ -129,11 +129,11 @@ const schema = {
           </span>
         </a>
         <nav class="main-nav" aria-label="Main">
-          <a href="/spa/">Spa</a>
-          <a href="/hotel/">Hotel</a>
-          {hasPhotos && <a class="nav-secondary" href="/gallery/">Gallery</a>}
-          <a class="nav-secondary" href="/faq/">FAQ</a>
-          <a class="nav-secondary" href="/contact/">Contact</a>
+          <a href={`${import.meta.env.BASE_URL}spa/`}>Spa</a>
+          <a href={`${import.meta.env.BASE_URL}hotel/`}>Hotel</a>
+          {hasPhotos && <a class="nav-secondary" href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a>}
+          <a class="nav-secondary" href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a>
+          <a class="nav-secondary" href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
         </nav>
         <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}>Call</a>
       </div>
@@ -162,13 +162,13 @@ const schema = {
           <div>
             <h3>Pages</h3>
             <ul>
-              <li><a href="/spa/">Spa services &amp; prices</a></li>
-              <li><a href="/hotel/">Rooms &amp; price</a></li>
-              {hasPhotos && <li><a href="/gallery/">Gallery</a></li>}
-              <li><a href="/faq/">FAQ</a></li>
-              <li><a href="/contact/">Contact</a></li>
-              <li><a href="/privacy-policy/">Privacy policy</a></li>
-              <li><a href="/terms/">Terms</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}spa/`}>Spa services &amp; prices</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}hotel/`}>Rooms &amp; price</a></li>
+              {hasPhotos && <li><a href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a></li>}
+              <li><a href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}privacy-policy/`}>Privacy policy</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}terms/`}>Terms</a></li>
             </ul>
           </div>
         </div>

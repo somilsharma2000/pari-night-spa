@@ -13,6 +13,9 @@ const hasConsentedPhotos = (galleryData.photos ?? []).some(
 // https://astro.build/config
 export default defineConfig({
   site: 'https://parinightspa.online',
+  // GitHub Pages preview serves under /pari-night-spa/ (BASE_PATH set in CI);
+  // the real domain serves at root, so default stays '/'.
+  base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   integrations: [
     sitemap({
