@@ -14,35 +14,102 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Mansarovar, Jaipur</p>
-        <h1 id="hero-heading">Spa and stay in Mansarovar, Jaipur</h1>
+        <p class="eyebrow">Mansarovar, Jaipur · Open 24 hours</p>
+        <h1 id="hero-heading">Spa and stay in <em>Mansarovar, Jaipur</em></h1>
+        <p class="hero-prices">
+          {minSpaPrice && <>Spa from <strong>{inr(minSpaPrice)}</strong> for 1 hour. </>}
+          AC rooms <strong>{inr(room.pricePerNight)}</strong> per night, {room.taxNote.toLowerCase()}.
+        </p>
         <p class="hero-sub">
-          <strong>Open 24 hours.</strong>
-          {minSpaPrice && <> Spa sessions from {inr(minSpaPrice)} for 1 hour.</>}
-          AC rooms {inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}.
-          Prices are stated here, before you come.
+          Every price is stated here, before you come. Call or WhatsApp to
+          confirm availability — booking is confirmed only after we reply.
         </p>
         {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
-        <div class="btn-row">
-          <a class="btn btn-dark" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+        <div class="btn-row hero-ctas">
+          <a class="btn btn-gold" href={SITE.phoneHref}>Call now</a>
           <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
             Book on WhatsApp
           </a>
         </div>
+        <p class="hero-phone">
+          <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> · Open 24 hours, every day
+        </p>
       </div>
-      <div class="hero-logo-panel">
+      <div class="hero-media">
         <img
+          class="hero-logo-static"
           src={SITE.logoPath}
           alt={`${SITE.name} logo`}
-          width="430"
-          height="430"
+          width="1254"
+          height="1254"
           fetchpriority="high"
         />
+        <video
+          class="hero-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+          data-src-mobile={SITE.heroVideoMobile}
+          data-src-desktop={SITE.heroVideoDesktop}
+        ></video>
       </div>
     </div>
+    <script is:inline>
+      // Logo animation: never blocks the headline, prices or buttons.
+      // The exact logo image is already visible; the video fades in
+      // only after play() succeeds. Reduced-motion, Save-Data and
+      // 2G visitors keep the static exact logo and download no video.
+      (function () {
+        var v = document.querySelector('.hero-video');
+        if (!v) return;
+        var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var conn = navigator.connection || {};
+        if (mq.matches || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+        v.src = window.matchMedia('(max-width: 860px)').matches
+          ? v.dataset.srcMobile
+          : v.dataset.srcDesktop;
+        var inView = true;
+        function tryPlay() {
+          if (!inView || document.hidden) return;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        v.addEventListener('playing', function () {
+          v.classList.add('is-playing');
+        });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                inView = e.isIntersecting;
+                if (inView) tryPlay();
+                else v.pause();
+              });
+            },
+            { threshold: 0.15 },
+          ).observe(v);
+        }
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) v.pause();
+          else tryPlay();
+        });
+        if (mq.addEventListener) {
+          mq.addEventListener('change', function (e) {
+            if (e.matches) {
+              v.pause();
+              v.classList.remove('is-playing');
+            }
+          });
+        }
+        tryPlay();
+      })();
+    </script>
   </section>
 
-  <section aria-label="Spa or stay">
+  <section class="paths-band" aria-label="Spa or stay">
     <div class="wrap">
       <div class="paths">
         <div class="path">
@@ -147,7 +214,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <hr class="rule" />
       <p class="lede">{SITE.addressLine}. Open 24 hours, with free parking.</p>
       <div class="btn-row">
-        <a class="btn btn-dark" href={directionsUrl} target="_blank" rel="noopener">
+        <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
           Get directions
         </a>
         <a class="btn btn-outline" href="/contact/">Contact details</a>

@@ -13,7 +13,7 @@ done by the account owner himself.
 
 | Part | Choice | Version |
 |---|---|---|
-| Framework | Astro (static output, zero JS on public pages) | 7.5.4 |
+| Framework | Astro (static output; only JS is the small hero-animation script on the home page) | 7.5.4 |
 | Sitemap | @astrojs/sitemap | 3.7.8 |
 | Admin / CMS | Decap CMS at `/admin` (git-based, no database) | 3.20.0 (pinned in `public/admin/index.html`) |
 | Fonts | Cormorant Garamond (headlines) + Inter (body), self-hosted via Fontsource | 6.0.1 |
@@ -55,6 +55,42 @@ these ever change, change the code and the Google profile on the same day.
 logo file, copied byte-identical (sha256
 `d640be3e420ef2f28f09b4a326cfc2e732688d3f1ffc915dc24ab5a0ae4aae59`).
 Do not recolour, redraw or crop it.
+
+## Design — rich black + gold, mobile-first
+
+The design identity comes from the exact logo: deep black ground
+(`#050505`), charcoal sections (`#12100d`), gold serif typography
+(Cormorant Garamond headlines, gold `#e9c46a`), cream body text
+(`#f3ead8`), hairline gold rules, generous spacing. No pill badges, no
+generic cards, no gradient spam, no emoji icons, no fluff copy.
+`src/styles/global.css` is written mobile-first: base styles are the
+390px phone design, `min-width` queries widen it for laptop. Sticky
+mobile bar = Call (gold) | WhatsApp (green) | Directions, with
+safe-area padding for iPhone.
+
+Contrast (computed, all body/small text ≥ 4.5:1): gold text on black
+12.2:1, cream on black 17.1:1, muted taupe on black 9.9:1, black text
+on the gold button 10.2:1, white on WhatsApp green 6.5:1, light-green
+WhatsApp link text on black 9.6:1. If colours ever change, recompute
+before shipping — gold on black must stay light enough.
+
+**Hero logo animation:** the home-page hero shows the logo animation
+loop in a black panel. Headline, starting prices and Call/WhatsApp
+buttons are visible and tappable from the first second — the animation
+never blocks them and there is no splash screen.
+
+- Files: `public/videos/pari-night-spa-hero-loop-1600.mp4` (original
+  1600×900, 5s, 521 KB, desktop) and
+  `public/videos/pari-night-spa-hero-loop-960.mp4` (960×540, 5s,
+  200 KB, phones). Paths are locked in `src/config/site.ts`.
+- Behaviour (small inline script in `src/pages/index.astro`): muted,
+  loop, playsinline; the exact logo image is the poster/fallback and
+  is shown whole and uncropped; the video fades in only after
+  `play()` succeeds; it pauses when scrolled off-screen or the tab is
+  hidden; visitors with `prefers-reduced-motion`, Save-Data or a 2G
+  connection keep the static exact logo and download no video at all.
+- Do not replace the animation with a recoloured/redrawn logo, and do
+  not make the hero wait for the video.
 
 ## Admin login reality (read before promising anything)
 
@@ -101,6 +137,12 @@ Do not recolour, redraw or crop it.
 
 No account, password or recovery code is created or held by anyone else.
 
+**2-minute version** (details below): 1) Log in to GitHub, turn on
+2FA. 2) Create a **private**, completely empty repo named
+`parinightspa-website`. 3) Tell the manager your GitHub username so
+`public/admin/config.yml` and the push commands can use the real
+`owner/repo`. That is all — no password is ever shared.
+
 1. Create / log in to a GitHub account with an email you control long-term.
    Use a strong, unique password stored in a password manager.
 2. Turn on two-factor authentication (authenticator app). Save the
@@ -128,6 +170,28 @@ No account, password or recovery code is created or held by anyone else.
 > set in this repo's **local** git config only. Change it to your own
 > identity if you wish:
 > `git config user.name "Your Name"` and `git config user.email "you@example.com"`.
+
+## Preview deploy — check the site before the domain (optional)
+
+The domain comes later; canonical URLs already point to
+`https://parinightspa.online` and stay that way. To see the site on a
+real phone before DNS work, use a preview deploy — for checking only,
+never share the preview URL as the official website:
+
+- **Netlify (easiest preview):** run `npm run build`, then drag the
+  `dist` folder onto Netlify Drop, or connect the GitHub repo with
+  build command `npm run build` and publish directory `dist`. You get
+  a `*.netlify.app` URL in about a minute.
+- **Cloudflare Pages preview:** the `*.pages.dev` URL from the deploy
+  steps below serves the same purpose.
+- **GitHub Pages:** possible, but a project site lives under a
+  `/repo-name/` sub-path, which breaks this site's absolute asset
+  paths unless Astro `base` is reconfigured. Prefer Netlify/Cloudflare
+  preview; do not reconfigure `base` just for a preview.
+- On any preview, `/admin` login will not complete until the repo name
+  and OAuth proxy are set up (see "Admin login reality"). Prices,
+  Call/WhatsApp/Directions links and the hero animation can all be
+  checked on preview.
 
 ## Deploy on Cloudflare Pages
 
@@ -252,6 +316,7 @@ check. The same validation runs locally before every `npm run build`.
 public/
   admin/            Decap CMS (index.html + config.yml)
   images/           Exact logo + uploads/ for gallery photos
+  videos/           Hero logo animation (1600px desktop + 960px phone)
   robots.txt        Disallows /admin/, points to sitemap
 src/
   config/site.ts    LOCKED name/address/phone/logo (not CMS-editable)
@@ -260,5 +325,5 @@ src/
   layouts/          BaseLayout (header, footer, mobile bar, schema)
   pages/            /, /spa/, /hotel/, /gallery/, /contact/, /faq/,
                     /privacy-policy/, /terms/, /404
-  styles/global.css Editorial design system
+  styles/global.css Black + gold design system, mobile-first
 ```

@@ -1,19 +1,29 @@
-/* Pari Night Spa and Hotel — editorial premium.
-   Cream/ivory, near-black text, muted gold accent only (~5%).
-   No gradients, no pill badges, no uniform cards, no animation. */
+/* Pari Night Spa and Hotel — rich premium black + gold, mobile-first.
+   Identity taken from the exact logo: deep black ground, gold serif
+   typography, hairline gold rules, generous spacing. No pill badges,
+   no generic cards, no gradient spam, no emoji icons.
+   Base styles are the 390px phone design; min-width queries widen it.
+   Contrast (computed): gold #e9c46a on black 12.2:1, cream #f3ead8
+   17.1:1, muted #c4b299 9.9:1, black text on gold button #e3b959
+   10.2:1, white on WhatsApp green #146c36 6.5:1, light green link
+   #57c785 on black 9.6:1. All body/small text >= 4.5:1. */
 
 :root {
-  --cream: #f7f3ea;
-  --cream-deep: #efe8d8;
-  --ink: #141110;
-  --ink-soft: #3d3833;
-  --muted: #6b6459;
-  --gold: #b8935a; /* decorative lines/rules only — not small text */
-  --gold-text: #7d5f27; /* gold for small text: 5.36:1 on cream */
-  --hairline: #ddd3bf;
-  --black: #0b0b0b;
-  --whatsapp: #146c36; /* white text 6.51:1; as text on cream 5.87:1 */
+  --black: #050505;
+  --charcoal: #12100d;
+  --panel: #171410;
+  --cream: #f3ead8;
+  --cream-soft: #e6dbc4;
+  --muted: #c4b299;
+  --gold: #e9c46a;        /* gold text on black: 12.2:1 */
+  --gold-bright: #ffd880; /* logo highlight, large display only */
+  --gold-btn: #e3b959;    /* button ground, black text 10.2:1 */
+  --gold-btn-hover: #eec97c;
+  --gold-deep: #a97e2f;   /* decorative hairlines/dots only */
+  --hairline: #33291a;
+  --whatsapp: #146c36;
   --whatsapp-hover: #0f6330;
+  --whatsapp-text: #57c785; /* green link text on black: 9.6:1 */
   --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --max: 1180px;
@@ -27,264 +37,344 @@ html { scroll-behavior: smooth; }
 }
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--black);
+  color: var(--cream);
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* room for the sticky mobile action bar + iPhone home indicator */
+  padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px));
 }
+@media (min-width: 761px) { body { padding-bottom: 0; } }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+::selection { background: var(--gold-btn); color: #14100a; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-section { padding: 72px 0; }
-@media (max-width: 760px) { section { padding: 48px 0; } }
+section { padding: 56px 0; }
+@media (min-width: 761px) { section { padding: 88px 0; } }
 
 .eyebrow {
-  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--gold-text); font-weight: 600; margin: 0 0 14px;
+  font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin: 0 0 14px;
 }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0 0 18px; }
-h1 { font-size: clamp(40px, 6vw, 68px); }
-h2 { font-size: clamp(32px, 4.4vw, 48px); }
-h3 { font-size: 26px; }
-.lede { font-size: 19px; color: var(--ink-soft); max-width: 38em; margin: 0 0 28px; }
-.rule { border: 0; border-top: 1px solid var(--gold); width: 56px; margin: 0 0 26px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0 0 18px; color: var(--cream); }
+h1 { font-size: 42px; }
+h2 { font-size: 34px; }
+h3 { font-size: 25px; }
+@media (min-width: 761px) {
+  h1 { font-size: clamp(48px, 5.6vw, 70px); }
+  h2 { font-size: clamp(36px, 4.2vw, 50px); }
+  h3 { font-size: 27px; }
+}
+.lede { font-size: 18px; color: var(--cream-soft); max-width: 38em; margin: 0 0 28px; }
+.rule { border: 0; border-top: 1px solid var(--gold-deep); width: 64px; margin: 0 0 26px; }
 .hairline { border: 0; border-top: 1px solid var(--hairline); margin: 0; }
 
-/* Buttons — rectangular, quiet. */
+/* Buttons — rectangular, thumb-size (min 54px tall on phone). */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; padding: 14px 28px; font-size: 15px; font-weight: 600;
-  letter-spacing: 0.04em; text-decoration: none; border: 1px solid var(--ink);
+  min-height: 54px; padding: 14px 24px; font-size: 15px; font-weight: 600;
+  letter-spacing: 0.04em; text-decoration: none; border: 1px solid transparent;
   text-align: center;
 }
-.btn-dark { background: var(--ink); color: var(--cream); }
-.btn-dark:hover { background: var(--black); }
+.btn-gold { background: var(--gold-btn); border-color: var(--gold-btn); color: #14100a; }
+.btn-gold:hover { background: var(--gold-btn-hover); border-color: var(--gold-btn-hover); }
 .btn-wa { background: var(--whatsapp); border-color: var(--whatsapp); color: #fff; }
-.btn-wa:hover { background: var(--whatsapp-hover); }
-.btn-outline { background: transparent; color: var(--ink); }
-.btn-outline:hover { border-color: var(--gold); color: var(--ink); }
-.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-wa:hover { background: var(--whatsapp-hover); border-color: var(--whatsapp-hover); }
+.btn-outline { background: transparent; color: var(--cream); border-color: var(--gold-deep); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-row .btn { flex: 1 1 150px; }
+@media (min-width: 761px) {
+  .btn { min-height: 52px; padding: 14px 30px; }
+  .btn-row { gap: 14px; }
+  .btn-row .btn { flex: 0 0 auto; }
+}
 
 /* Announcement (CMS-controlled, off by default) */
 .announcement {
-  background: var(--ink); color: var(--cream); text-align: center;
-  font-size: 14px; padding: 10px 16px; letter-spacing: 0.02em;
+  background: var(--gold-btn); color: #14100a; text-align: center;
+  font-size: 14px; font-weight: 600; padding: 10px 16px; letter-spacing: 0.02em;
 }
 
-/* Header */
+/* Header — black, exact logo, gold Call. One row at 390px:
+   12+44 logo +10 +~112 short name + nav Spa/Hotel ~86 +10 + Call ~72 +12
+   ≈ 358px, inside 390px with ellipsis safeguard on the name. */
 .site-header {
-  border-bottom: 1px solid var(--hairline); background: var(--cream);
+  background: var(--black); border-bottom: 1px solid var(--hairline);
   position: sticky; top: 0; z-index: 40;
 }
 .header-inner {
-  max-width: var(--max); margin: 0 auto; padding: 10px 24px;
-  display: flex; align-items: center; gap: 28px;
+  max-width: var(--max); margin: 0 auto; padding: 8px 12px;
+  display: flex; align-items: center; gap: 10px;
 }
 .brand {
-  display: flex; align-items: center; gap: 14px; text-decoration: none;
-  margin-right: auto; min-width: 0; min-height: 44px;
+  display: flex; align-items: center; gap: 10px; text-decoration: none;
+  margin-right: auto; min-width: 0; min-height: 48px;
 }
-.brand img { width: 52px; height: 52px; object-fit: cover; background: var(--black); flex: none; }
+.brand img { width: 44px; height: 44px; object-fit: cover; background: var(--black); flex: none; }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-name, .brand-name-short {
-  font-family: var(--serif); font-size: 22px; line-height: 1.15;
+  font-family: var(--serif); font-size: 19px; line-height: 1.15; color: var(--gold);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.brand-name-short { display: none; }
-.brand-sub { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.main-nav { display: flex; gap: 8px; }
+.brand-name { display: none; }
+.brand-name-short { display: block; }
+.brand-sub { display: none; }
+.main-nav { display: flex; gap: 0; }
+.main-nav .nav-secondary { display: none; }
 .main-nav a {
-  text-decoration: none; font-size: 15px; color: var(--ink-soft);
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px;
+  text-decoration: none; font-size: 14px; color: var(--cream-soft);
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 7px;
 }
-.main-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--gold); }
-.header-call { padding: 10px 20px; font-size: 14px; white-space: nowrap; min-height: 44px; flex: none; }
-@media (max-width: 980px) {
-  .brand-sub { display: none; }
-  .brand-name { font-size: 19px; }
-  .header-inner { gap: 14px; padding: 8px 16px; }
-}
-/* 390px phones: logo 40 + short name + Spa/Hotel + Call = one row, no wrap.
-   Secondary links (Gallery/FAQ/Contact) live in the footer on mobile. */
-@media (max-width: 700px) {
-  .header-inner { gap: 10px; padding: 6px 12px; }
-  .brand { gap: 10px; }
-  .brand img { width: 40px; height: 40px; }
-  .brand-name { display: none; }
-  .brand-name-short { display: block; font-size: 18px; }
-  .main-nav { gap: 0; }
-  .main-nav .nav-secondary { display: none; }
-  .main-nav a { padding: 0 7px; font-size: 14px; }
-  .header-call { padding: 10px 14px; }
-}
+.main-nav a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--gold-deep); }
+.header-call { padding: 10px 16px; font-size: 14px; white-space: nowrap; min-height: 48px; flex: none; }
 @media (max-width: 360px) {
-  .brand-name-short { font-size: 16px; }
-  .header-call { padding: 10px 10px; }
+  .brand-name-short { font-size: 17px; }
+  .header-call { padding: 10px 12px; }
+}
+@media (min-width: 701px) {
+  .header-inner { gap: 28px; padding: 10px 24px; }
+  .brand { gap: 14px; }
+  .brand img { width: 54px; height: 54px; }
+  .brand-name { display: block; font-size: 23px; }
+  .brand-name-short { display: none; }
+  .main-nav { gap: 8px; }
+  .main-nav .nav-secondary { display: inline-flex; }
+  .main-nav a { font-size: 15px; padding: 0 9px; }
+  .header-call { padding: 12px 24px; }
+}
+@media (min-width: 981px) {
+  .brand-sub {
+    display: block; font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  }
 }
 
-/* Hero — split: factual headline left, exact logo on black right. */
-.hero { padding: 0; border-bottom: 1px solid var(--hairline); }
-.hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; min-height: 560px; }
-.hero-copy {
-  padding: 84px 56px 84px max(24px, calc((100vw - var(--max)) / 2 + 24px));
-  display: flex; flex-direction: column; justify-content: center;
+/* Hero — phone first: headline, starting prices and Call/WhatsApp are
+   visible and tappable immediately; the logo animation panel sits
+   below them in the same hero. Desktop: editorial split, animation
+   panel full height on the right. */
+.hero { padding: 0; background: var(--black); border-bottom: 1px solid var(--hairline); }
+.hero-grid { display: grid; grid-template-columns: 1fr; }
+.hero-copy { padding: 40px 24px 8px; }
+.hero h1 { margin-bottom: 16px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-prices {
+  font-size: 17px; color: var(--cream); margin: 0 0 10px; line-height: 1.55;
 }
-.hero-sub { font-size: 18px; color: var(--ink-soft); margin: 0 0 34px; max-width: 30em; }
-.hero-sub strong { color: var(--ink); }
-.hero-logo-panel {
-  background: var(--black); display: flex; align-items: center; justify-content: center;
-  padding: 48px 32px;
+.hero-prices strong { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hero-sub { font-size: 16px; color: var(--muted); margin: 0 0 26px; max-width: 30em; }
+.hero-ctas { margin-bottom: 14px; }
+.hero-phone { font-size: 15px; color: var(--muted); margin: 0 0 34px; }
+.hero-phone a { color: var(--cream); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.hero-media {
+  position: relative; background: var(--black); overflow: hidden;
+  aspect-ratio: 4 / 3; border-top: 1px solid var(--hairline);
 }
-.hero-logo-panel img { width: min(430px, 100%); height: auto; }
-@media (max-width: 860px) {
-  .hero-grid { grid-template-columns: 1fr; min-height: 0; }
-  .hero-copy { padding: 48px 24px 40px; }
-  .hero-logo-panel { padding: 36px 24px; }
-  .hero-logo-panel img { width: min(300px, 82%); }
+/* Exact logo, whole and uncropped — poster / reduced-motion /
+   Save-Data / no-JS fallback. The animation fades in over it only
+   after play() actually succeeds (see script in index.astro). */
+.hero-logo-static {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: var(--black);
+}
+.hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0; transition: opacity 900ms ease;
+  pointer-events: none;
+}
+.hero-video.is-playing { opacity: 1; }
+@media (min-width: 861px) {
+  .hero-grid { grid-template-columns: 1.05fr 0.95fr; min-height: 640px; }
+  .hero-copy {
+    padding: 88px 56px 88px max(24px, calc((100vw - var(--max)) / 2 + 24px));
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-prices { font-size: 19px; }
+  .hero-sub { font-size: 17px; }
+  .hero-phone { margin-bottom: 0; }
+  .hero-media { aspect-ratio: auto; border-top: 0; border-left: 1px solid var(--hairline); }
 }
 
-/* Two paths — editorial columns, top rule, not cards. */
-.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-.path { border-top: 1px solid var(--gold); padding-top: 28px; }
-.path-price { font-family: var(--serif); font-size: 34px; margin: 6px 0 10px; }
-.path p { color: var(--ink-soft); margin: 0 0 22px; max-width: 26em; }
-@media (max-width: 760px) { .paths { grid-template-columns: 1fr; gap: 40px; } }
+/* Two paths — editorial columns on charcoal, gold top rule, not cards. */
+.paths-band { background: var(--charcoal); border-bottom: 1px solid var(--hairline); }
+.paths { display: grid; grid-template-columns: 1fr; gap: 44px; }
+.path { border-top: 1px solid var(--gold-deep); padding-top: 26px; }
+.path h2 { margin-bottom: 8px; }
+.path-price {
+  font-family: var(--serif); font-size: 38px; line-height: 1.1;
+  color: var(--gold); margin: 4px 0 12px; font-variant-numeric: tabular-nums;
+}
+.path-price small { font-size: 17px; font-family: var(--sans); color: var(--muted); }
+.path p { color: var(--cream-soft); margin: 0 0 24px; max-width: 26em; }
+.path .btn { width: 100%; }
+@media (min-width: 761px) {
+  .paths { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .path .btn { width: auto; }
+}
 
 /* Facts strip — plain text row between hairlines. */
-.facts { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding: 22px 0; }
+.facts { border-bottom: 1px solid var(--hairline); padding: 24px 0; }
 .facts ul {
   list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
-  gap: 12px 40px; font-size: 15px; color: var(--ink-soft);
+  gap: 12px 36px; font-size: 15px; color: var(--cream-soft);
 }
-.facts li::before { content: '— '; color: var(--gold); }
+.facts li::before { content: '— '; color: var(--gold-deep); }
 
-/* Spa price menu — list with dotted leaders, like a printed menu. */
+/* Spa price menu — printed-menu list on black, gold prices, dotted leaders. */
 .menu { list-style: none; margin: 0; padding: 0; }
 .menu li {
-  display: grid; grid-template-columns: 1fr auto; gap: 6px 28px;
+  display: grid; grid-template-columns: 1fr; gap: 2px;
   padding: 22px 0; border-bottom: 1px solid var(--hairline); align-items: baseline;
 }
 .menu li:first-child { border-top: 1px solid var(--hairline); }
 .menu-head { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
-.menu-name { font-family: var(--serif); font-size: 27px; line-height: 1.2; }
-.menu-dots { flex: 1; border-bottom: 1px dotted var(--gold); min-width: 24px; transform: translateY(-5px); }
-.menu-price { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.menu-name { font-family: var(--serif); font-size: 26px; line-height: 1.2; color: var(--cream); }
+.menu-dots { flex: 1; border-bottom: 1px dotted var(--gold-deep); min-width: 24px; transform: translateY(-5px); }
+.menu-price {
+  font-family: var(--serif); font-size: 28px; line-height: 1.2; color: var(--gold);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 .menu-meta { color: var(--muted); font-size: 15px; margin: 2px 0 0; max-width: 34em; }
 .menu-book {
-  font-size: 14px; font-weight: 600; color: var(--whatsapp); text-decoration: none;
+  font-size: 15px; font-weight: 600; color: var(--whatsapp-text); text-decoration: none;
   white-space: nowrap; display: inline-flex; align-items: center;
-  min-height: 44px; padding: 0 2px;
+  min-height: 48px; padding: 0 2px;
 }
 .menu-book:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 560px) {
-  .menu li { grid-template-columns: 1fr; gap: 4px; }
-  .menu-name { font-size: 24px; }
+@media (min-width: 561px) {
+  .menu li { grid-template-columns: 1fr auto; gap: 6px 28px; }
+  .menu-name { font-size: 28px; }
+  .menu-price { text-align: right; }
 }
 
-/* Hotel block — near-black section, cream text. */
-.hotel-block { background: var(--ink); color: var(--cream); }
-.hotel-block .eyebrow { color: var(--gold); }
-.hotel-block .lede, .hotel-block p { color: #d8d0c0; }
-.hotel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
-.hotel-price { font-family: var(--serif); font-size: clamp(44px, 6vw, 64px); line-height: 1; margin: 10px 0 6px; }
-.hotel-price small { font-size: 19px; font-family: var(--sans); color: #d8d0c0; }
+/* Hotel block — deep charcoal panel, gold price, hairline frame. */
+.hotel-block {
+  background: var(--charcoal);
+  border-top: 1px solid var(--gold-deep); border-bottom: 1px solid var(--gold-deep);
+}
+.hotel-block .lede, .hotel-block p { color: var(--cream-soft); }
+.hotel-grid { display: grid; grid-template-columns: 1fr; gap: 44px; }
+.hotel-price {
+  font-family: var(--serif); font-size: 54px; line-height: 1; margin: 10px 0 8px;
+  color: var(--gold); font-variant-numeric: tabular-nums;
+}
+.hotel-price small { font-size: 18px; font-family: var(--sans); color: var(--muted); }
 .spec-list { list-style: none; margin: 0; padding: 0; }
 .spec-list li {
   display: flex; justify-content: space-between; gap: 24px;
-  padding: 13px 0; border-bottom: 1px solid #37302a; font-size: 16px;
+  padding: 13px 0; border-bottom: 1px solid var(--hairline); font-size: 16px;
 }
-.spec-list li span:first-child { color: #b7ad9c; }
-.spec-list li span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-.hotel-block .btn-outline { color: var(--cream); border-color: var(--cream); }
-.hotel-block .btn-outline:hover { border-color: var(--gold); }
-@media (max-width: 860px) { .hotel-grid { grid-template-columns: 1fr; gap: 40px; } }
+.spec-list li:first-child { border-top: 1px solid var(--hairline); }
+.spec-list li span:first-child { color: var(--muted); }
+.spec-list li span:last-child { text-align: right; color: var(--cream); font-variant-numeric: tabular-nums; }
+@media (min-width: 861px) {
+  .hotel-grid { grid-template-columns: 1fr 1fr; gap: 72px; }
+  .hotel-price { font-size: 66px; }
+}
 
 /* Steps / FAQ / prose */
-.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 30px; }
 .steps li { border-top: 1px solid var(--hairline); padding-top: 20px; }
 .steps li::before {
   counter-increment: step; content: counter(step, decimal-leading-zero);
-  font-family: var(--serif); font-size: 30px; color: var(--gold-text); display: block; margin-bottom: 8px;
+  font-family: var(--serif); font-size: 30px; color: var(--gold); display: block; margin-bottom: 8px;
 }
-.steps p { color: var(--ink-soft); margin: 0; }
-@media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 28px; } }
+.steps p { color: var(--cream-soft); margin: 0; }
+@media (min-width: 761px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
 
 .faq-list { margin: 0; }
 .faq-item { border-top: 1px solid var(--hairline); padding: 24px 0; }
 .faq-item:first-child { border-top: 0; padding-top: 0; }
-.faq-item h3 { font-size: 25px; margin: 0 0 6px; }
-.faq-item p { margin: 0; color: var(--ink-soft); max-width: 46em; }
+.faq-item h3 { font-size: 24px; margin: 0 0 6px; }
+.faq-item p { margin: 0; color: var(--cream-soft); max-width: 46em; }
 
 .prose { max-width: 46em; }
-.prose p, .prose li { color: var(--ink-soft); }
+.prose p, .prose li { color: var(--cream-soft); }
 .prose h2 { font-size: 32px; margin-top: 44px; }
+.prose a { color: var(--gold); }
 
 /* Gallery */
-.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
 .gallery-grid figure { margin: 0; }
 .gallery-grid img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
 .gallery-grid figcaption { font-size: 14px; color: var(--muted); padding-top: 8px; }
-@media (max-width: 860px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .gallery-grid { grid-template-columns: 1fr; } }
+@media (min-width: 521px) { .gallery-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 861px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
 .empty-state {
-  border: 1px solid var(--hairline); padding: 56px 32px; text-align: left; max-width: 640px;
+  border: 1px solid var(--gold-deep); background: var(--charcoal);
+  padding: 40px 28px; text-align: left; max-width: 640px;
 }
-.empty-state p { color: var(--ink-soft); margin: 0 0 24px; }
+.empty-state p { color: var(--cream-soft); margin: 0 0 24px; }
+@media (min-width: 761px) { .empty-state { padding: 56px 40px; } }
 
 /* Contact */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .contact-list { list-style: none; margin: 0; padding: 0; }
-.contact-list li { padding: 16px 0; border-bottom: 1px solid var(--hairline); }
-.contact-list .label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; display: block; margin-bottom: 4px; }
-.contact-list a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
-.contact-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 36px; } }
+.contact-list li { padding: 16px 0; border-bottom: 1px solid var(--hairline); color: var(--cream-soft); }
+.contact-list li:first-child { border-top: 1px solid var(--hairline); }
+.contact-list .label {
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; display: block; margin-bottom: 4px;
+}
+.contact-list a { text-decoration: none; font-weight: 600; color: var(--cream); display: inline-flex; align-items: center; min-height: 48px; }
+.contact-list a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 861px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 72px; } }
 
 /* Offers (only renders when a genuine active offer exists in CMS) */
-.offers { background: var(--cream-deep); }
+.offers { background: var(--charcoal); border-bottom: 1px solid var(--hairline); }
 .offer-row { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--hairline); }
-.offer-row .offer-title { font-family: var(--serif); font-size: 27px; }
-.offer-row .offer-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.offer-row .offer-title { font-family: var(--serif); font-size: 27px; color: var(--cream); }
+.offer-row .offer-price { font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
 .offer-row .offer-terms { color: var(--muted); font-size: 15px; width: 100%; margin: 0; }
 
 /* Page head (inner pages) */
-.page-head { padding: 72px 0 8px; }
-@media (max-width: 760px) { .page-head { padding: 48px 0 4px; } }
+.page-head { padding: 48px 24px 8px; }
+.page-head h1 { margin-bottom: 14px; }
+@media (min-width: 761px) { .page-head { padding: 80px 24px 12px; } }
 
-/* Footer */
-.site-footer { background: var(--black); color: #d8d0c0; padding: 64px 0 40px; margin-top: 0; }
-.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; }
+/* Footer — black, exact logo, gold headings. */
+.site-footer {
+  background: var(--black); color: var(--cream-soft);
+  border-top: 1px solid var(--gold-deep); padding: 56px 0 36px;
+}
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
 .site-footer img { width: 150px; height: auto; margin-bottom: 18px; }
-.site-footer h3 { color: var(--cream); font-size: 22px; margin-bottom: 14px; }
+.site-footer h3 { color: var(--gold); font-size: 22px; margin-bottom: 14px; }
 .site-footer p, .site-footer li { font-size: 15px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { padding: 0; }
-.site-footer a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; }
-.site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.footer-base { border-top: 1px solid #2b2622; margin-top: 48px; padding-top: 22px; font-size: 14px; color: #9a917f; display: flex; flex-wrap: wrap; gap: 8px 32px; }
-@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr; gap: 36px; } }
-
-/* Sticky mobile action bar — main conversion element. */
-.mobile-bar { display: none; }
-@media (max-width: 760px) {
-  body { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
-  .mobile-bar {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed;
-    left: 0; right: 0; bottom: 0; z-index: 50;
-    height: calc(60px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    border-top: 1px solid var(--hairline); background: var(--cream);
-  }
-  .mobile-bar a {
-    display: flex; align-items: center; justify-content: center;
-    text-decoration: none; font-size: 15px; font-weight: 600;
-  }
-  .mobile-bar .bar-call { background: var(--ink); color: var(--cream); }
-  .mobile-bar .bar-wa { background: var(--whatsapp); color: #fff; }
-  .mobile-bar .bar-dir { background: var(--cream); color: var(--ink); }
+.site-footer a { text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; padding: 4px 2px; }
+.site-footer a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.footer-base {
+  border-top: 1px solid var(--hairline); margin-top: 48px; padding-top: 22px;
+  font-size: 14px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 8px 32px;
 }
+@media (min-width: 861px) {
+  .site-footer { padding: 72px 0 40px; }
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 56px; }
+}
+
+/* Sticky mobile action bar — main conversion element.
+   Call (gold) | WhatsApp (green) | Directions (charcoal). */
+.mobile-bar {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed;
+  left: 0; right: 0; bottom: 0; z-index: 50;
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--gold-deep); background: var(--black);
+}
+.mobile-bar a {
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 15px; font-weight: 600; min-height: 62px;
+}
+.mobile-bar .bar-call { background: var(--gold-btn); color: #14100a; }
+.mobile-bar .bar-wa { background: var(--whatsapp); color: #fff; }
+.mobile-bar .bar-dir { background: var(--charcoal); color: var(--cream); }
+@media (min-width: 761px) { .mobile-bar { display: none; } }

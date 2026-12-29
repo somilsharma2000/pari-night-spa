@@ -12,6 +12,11 @@ export const SITE = {
   phoneHref: 'tel:+917976942815',
   whatsappNumber: '917976942815',
   logoPath: '/images/pari-night-spa-logo-final.jpg',
+  // Logo animation (hero). Desktop file is the original 1600x900 loop;
+  // the 960px file is a compressed copy for phones. The exact logo
+  // image above is the poster / reduced-motion / Save-Data fallback.
+  heroVideoDesktop: '/videos/pari-night-spa-hero-loop-1600.mp4',
+  heroVideoMobile: '/videos/pari-night-spa-hero-loop-960.mp4',
   address: {
     street: 'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector 4, Mansarovar',
     locality: 'Jaipur',
