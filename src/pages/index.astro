@@ -27,8 +27,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         />
       </div>
       <div class="hero-copy">
-        <p class="eyebrow" data-hi="मानसरोवर, जयपुर · 24 घंटे खुला">Mansarovar, Jaipur · Open 24 hours</p>
-        <h1 id="hero-heading" data-hi="रात के किसी भी पहर, एक शांत घंटा">A quiet hour, <em>any hour</em> of the night</h1>
+        <p class="hero-place" data-hi="मानसरोवर, जयपुर — 24 घंटे खुला">Mansarovar, Jaipur — open 24 hours</p>
+        <h1 id="hero-heading" data-hi="रात के किसी भी पहर, एक शांत घंटा">A quiet hour, any hour of the night</h1>
         <p class="hero-prices">
           {minSpaPrice && <>Spa from <strong>{inr(minSpaPrice)}</strong> for 1 hour. </>}
           AC rooms <strong>{inr(room.pricePerNight)}</strong> per night, {room.taxNote.toLowerCase()}.
@@ -104,7 +104,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     activeOffers.length > 0 && (
       <section class="offers" aria-labelledby="offers-heading">
         <div class="wrap">
-          <p class="eyebrow">Current offers</p>
           <h2 id="offers-heading">Offers</h2>
           {activeOffers.map((offer) => (
             <div class="offer-row">
@@ -124,7 +123,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   <section class="section-light" aria-labelledby="menu-heading">
     <div class="wrap menu-layout">
       <div class="menu-side">
-        <p class="eyebrow">Spa menu</p>
         <h2 id="menu-heading" data-hi="ट्रीटमेंट और कीमतें">Treatments<br />&amp; prices</h2>
         <hr class="rule" />
         <p class="lede">
@@ -157,7 +155,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           label="Reception"
         />
         <div>
-          <p class="eyebrow">Visit</p>
           <h2 id="visit-heading" data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</h2>
           <hr class="rule" />
           <p class="lede">
@@ -180,7 +177,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     photos.length > 0 && (
       <section aria-labelledby="photos-heading" style="padding-top:0">
         <div class="wrap">
-          <p class="eyebrow">Gallery</p>
           <h2 id="photos-heading">Photos from the property</h2>
           <hr class="rule" />
           <div class="gallery-grid">
@@ -200,7 +196,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
 
   <section aria-labelledby="faq-heading" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Questions</p>
       <h2 id="faq-heading" data-hi="आने से पहले">Before you come</h2>
       <hr class="rule" />
       <div class="faq-list">

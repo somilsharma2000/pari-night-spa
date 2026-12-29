@@ -13,7 +13,6 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 >
   <div class="wrap page-head">
     <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Spa</p>
-    <p class="eyebrow">Spa</p>
     <h1>Spa treatments &amp; prices</h1>
     <hr class="rule" />
     <p class="lede">
@@ -37,7 +36,6 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 
   <section aria-labelledby="booking-heading" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Booking</p>
       <h2 id="booking-heading">How booking works</h2>
       <hr class="rule" />
       <ol class="steps">
@@ -70,7 +68,6 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 
   <section class="cross-sell" aria-labelledby="spa-cross-heading">
     <div class="wrap">
-      <p class="eyebrow">Staying the night?</p>
       <h2 id="spa-cross-heading">AC rooms in Mansarovar, {inr(room.pricePerNight)} a night</h2>
       <p class="lede">Staying over? {room.roomCount} AC rooms at the same address, {room.taxNote.toLowerCase()}, free parking and Wi-Fi, check-in {room.checkIn}.</p>
       <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See AC rooms in Mansarovar, Jaipur</a>
@@ -79,7 +76,6 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 
   <section aria-labelledby="spa-faq-heading" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Questions</p>
       <h2 id="spa-faq-heading">Spa questions</h2>
       <hr class="rule" />
       <div class="faq-list">

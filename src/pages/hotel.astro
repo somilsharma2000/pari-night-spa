@@ -18,7 +18,6 @@ const roomWhatsapp = whatsappUrl(
 >
   <div class="wrap page-head">
     <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Rooms</p>
-    <p class="eyebrow">Hotel</p>
     <h1>Stay in Mansarovar, Jaipur</h1>
     <hr class="rule" />
     <p class="lede">
@@ -43,7 +42,6 @@ const roomWhatsapp = whatsappUrl(
     roomPhotos.length > 0 && (
       <section aria-labelledby="room-photos-heading">
         <div class="wrap">
-          <p class="eyebrow">Gallery</p>
           <h2 id="room-photos-heading">Room photos</h2>
           <hr class="rule" />
           <div class="gallery-grid">
@@ -61,7 +59,6 @@ const roomWhatsapp = whatsappUrl(
 
   <section aria-labelledby="stay-booking-heading">
     <div class="wrap">
-      <p class="eyebrow">Booking</p>
       <h2 id="stay-booking-heading">How booking works</h2>
       <hr class="rule" />
       <ol class="steps">
@@ -89,7 +86,6 @@ const roomWhatsapp = whatsappUrl(
 
   <section class="cross-sell" aria-labelledby="hotel-cross-heading">
     <div class="wrap">
-      <p class="eyebrow">Before you sleep</p>
       <h2 id="hotel-cross-heading">Spa in Mansarovar, from {minSpaPrice ? inr(minSpaPrice) : ''} for 1 hour</h2>
       <p class="lede">Treatments at fixed prices, open 24 hours — book a session on WhatsApp before or during your stay.</p>
       <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa treatments and prices in Mansarovar</a>
@@ -98,7 +94,6 @@ const roomWhatsapp = whatsappUrl(
 
   <section aria-labelledby="hotel-faq-heading" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow">Questions</p>
       <h2 id="hotel-faq-heading">Stay questions</h2>
       <hr class="rule" />
       <div class="faq-list">
