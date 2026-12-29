@@ -1,61 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
-import { photos, hasPhotos } from '../data/content';
+import IllustrativeFigure from '../components/IllustrativeFigure.astro';
+import { SITE, IMAGES, directionsUrl, generalWhatsappUrl } from '../config/site';
+import { photos } from '../data/content';
+
+const illustrative = [
+  { src: IMAGES.spaRoom, label: 'Spa', alt: 'Illustrative AI image of a calm spa treatment room with warm light' },
+  { src: IMAGES.hotelRoom, label: 'AC Room', alt: 'Illustrative AI image of a neat AC hotel room with a double bed and TV' },
+  { src: IMAGES.reception, label: 'Reception', alt: 'Illustrative AI image of a warm hotel reception lounge at night' },
+  { src: IMAGES.spaDetail, label: 'Spa details', alt: 'Illustrative AI image of rolled spa towels, stones and frangipani flowers' },
+];
 ---
 
-{/* Empty gallery is noindex (and, via BaseLayout, has no canonical,
-    schema or og:url) and is already out of the sitemap and nav.
-    Adding the first consented photo in /admin and rebuilding makes
-    it indexable again automatically — same hasPhotos condition
-    everywhere, no code change needed. */}
 <BaseLayout
   title="Gallery | Pari Night Spa and Hotel, Mansarovar, Jaipur"
-  description={`Photos of ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
+  description={`Illustrative images and photos for ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/gallery/"
-  noindex={!hasPhotos}
 >
   <div class="wrap page-head">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Gallery</p>
     <p class="eyebrow">Gallery</p>
-    <h1>Gallery</h1>
+    <h1>The mood of the place</h1>
     <hr class="rule" />
+    <p class="lede">
+      Honest note first: the images below are illustrative, made to show
+      the calm, warm feel we aim for. They are not photographs of our
+      actual rooms. Real photos of the property will replace them here
+      as we add them.
+    </p>
   </div>
 
-  <section style="padding-top:24px" aria-label="Photos">
+  <section style="padding-top:24px" aria-label="Illustrative images">
     <div class="wrap">
+      <div class="gallery-grid gallery-grid--large">
+        {illustrative.map((img) => (
+          <IllustrativeFigure src={img.src} alt={img.alt} label={img.label} />
+        ))}
+      </div>
       {
-        photos.length > 0 ? (
-          <div class="gallery-grid">
-            {photos.map((photo) => (
-              <figure>
-                <img src={photo.image} alt={photo.alt} loading="lazy" />
-                <figcaption>{photo.category}</figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          <div class="empty-state">
-            <h2>Photos coming soon</h2>
-            <p>
-              We are adding real photos of the spa, rooms and reception here.
-              We would rather show you the actual place than stock pictures —
-              so this page stays empty until our own photos are ready.
-            </p>
-            <p>
-              In the meantime, visit us in Mansarovar or message on WhatsApp
-              with your questions before you come.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
-                Ask on WhatsApp
-              </a>
-              <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
-                Get directions
-              </a>
+        photos.length > 0 && (
+          <>
+            <h2 style="margin-top:56px">Photos from the property</h2>
+            <hr class="rule" />
+            <div class="gallery-grid">
+              {photos.map((photo) => (
+                <figure>
+                  <img src={photo.image} alt={photo.alt} width="1200" height="900" loading="lazy" />
+                  <figcaption>{photo.category}</figcaption>
+                </figure>
+              ))}
             </div>
-          </div>
+          </>
         )
       }
+      <div class="btn-row" style="margin-top:44px">
+        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+          Ask on WhatsApp
+        </a>
+        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
+          Get directions
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

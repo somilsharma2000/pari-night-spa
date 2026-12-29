@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, generalWhatsappUrl } from '../config/site';
+import IllustrativeFigure from '../components/IllustrativeFigure.astro';
+import { SITE, generalWhatsappUrl, IMAGES } from '../config/site';
 import { faqs } from '../data/content';
 ---
 
@@ -10,9 +11,14 @@ import { faqs } from '../data/content';
   path="/faq/"
 >
   <div class="wrap page-head">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / FAQ</p>
     <p class="eyebrow">FAQ</p>
     <h1>Questions, answered plainly</h1>
     <hr class="rule" />
+  </div>
+
+  <div class="wrap page-banner">
+    <IllustrativeFigure src={IMAGES.spaDetail} alt="Illustrative AI image of rolled spa towels, stones and frangipani flowers" label="Spa details" eager />
   </div>
 
   <section style="padding-top:16px">
@@ -27,6 +33,12 @@ import { faqs } from '../data/content';
           ))
         }
       </div>
+      <p class="related-links">
+        Related: <a href={`${import.meta.env.BASE_URL}spa/`}>spa prices in Mansarovar</a> ·
+        <a href={`${import.meta.env.BASE_URL}hotel/`}>AC room price and check-in</a> ·
+        <a href={`${import.meta.env.BASE_URL}contact/`}>address and directions</a> ·
+        <a href={`${import.meta.env.BASE_URL}gallery/`}>gallery</a>
+      </p>
       <p class="lede" style="margin-top:40px">
         Something else? Ask directly on WhatsApp or call.
       </p>

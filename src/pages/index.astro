@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PriceMenu from '../components/PriceMenu.astro';
 import HotelBlock from '../components/HotelBlock.astro';
-import { SITE, directionsUrl, generalWhatsappUrl, inr } from '../config/site';
+import IllustrativeFigure from '../components/IllustrativeFigure.astro';
+import DirectionsPanel from '../components/DirectionsPanel.astro';
+import ReviewSection from '../components/ReviewSection.astro';
+import { SITE, IMAGES, directionsUrl, generalWhatsappUrl, inr } from '../config/site';
 import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } from '../data/content';
 ---
 
@@ -12,35 +15,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   path="/"
 >
   <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Mansarovar, Jaipur · Open 24 hours</p>
-        <h1 id="hero-heading">Spa and stay in <em>Mansarovar, Jaipur</em></h1>
-        <p class="hero-prices">
-          {minSpaPrice && <>Spa from <strong>{inr(minSpaPrice)}</strong> for 1 hour. </>}
-          AC rooms <strong>{inr(room.pricePerNight)}</strong> per night, {room.taxNote.toLowerCase()}.
-        </p>
-        <p class="hero-sub">
-          Every price is stated here, before you come. Call or WhatsApp to
-          confirm availability — booking is confirmed only after we reply.
-        </p>
-        {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
-        <div class="btn-row hero-ctas">
-          <a class="btn btn-gold" href={SITE.phoneHref}>Call now</a>
-          <a
-            class="btn btn-wa"
-            href={generalWhatsappUrl}
-            target="_blank"
-            rel="noopener"
-            aria-label="Book on WhatsApp"
-          >
-            WhatsApp
-          </a>
-        </div>
-        <p class="hero-phone">
-          <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a> · Open 24 hours, every day
-        </p>
-      </div>
+    <div class="hero-stage">
       <div class="hero-media">
         <img
           class="hero-logo-static"
@@ -62,6 +37,33 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           data-src-mobile={SITE.heroVideoMobile}
           data-src-desktop={SITE.heroVideoDesktop}
         ></video>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow" data-hi="मानसरोवर, जयपुर · 24 घंटे खुला">Mansarovar, Jaipur · Open 24 hours</p>
+        <h1 id="hero-heading" data-hi="रात के किसी भी पहर, एक शांत घंटा">A quiet hour, <em>any hour</em> of the night</h1>
+        <p class="hero-prices">
+          {minSpaPrice && <>Spa from <strong>{inr(minSpaPrice)}</strong> for 1 hour. </>}
+          AC rooms <strong>{inr(room.pricePerNight)}</strong> per night, {room.taxNote.toLowerCase()}.
+        </p>
+        <p class="hero-sub">
+          We are in Meet Market on Varun Path, Madhyam Marg. Prices are
+          written here before you come — no asking, no bargaining at the
+          counter. Message us and we confirm availability in the reply.
+        </p>
+        {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
+        <p class="hero-trust">Couples welcome with valid ID · Free parking · Free Wi-Fi · Near Madhyam Marg</p>
+      </div>
+    </div>
+    <div class="booking-bar" aria-label="Book or visit">
+      <div class="booking-bar-prices">
+        {minSpaPrice && <span>Spa from <strong>{inr(minSpaPrice)}</strong></span>}
+        <span>Room <strong>{inr(room.pricePerNight)}</strong>/night</span>
+        <span class="booking-bar-open">⭐ Open 24 hours</span>
+      </div>
+      <div class="booking-bar-actions">
+        <a class="btn btn-gold" href={SITE.phoneHref}><span aria-hidden="true">📞</span> Call</a>
+        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Directions</a>
       </div>
     </div>
     <script is:inline>
@@ -139,41 +141,47 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   <section class="paths-band" aria-label="Spa or stay">
     <div class="wrap">
       <div class="paths">
-        <div class="path">
-          <p class="eyebrow">Spa</p>
-          <h2>One hour, price fixed</h2>
-          {minSpaPrice && <p class="path-price">From {inr(minSpaPrice)}</p>}
+        <article class="path">
+          <IllustrativeFigure
+            src={IMAGES.spaRoom}
+            alt="Illustrative AI image of a calm spa treatment room with warm light"
+            label="Spa"
+          />
+          <h2 class="overlap-head" data-hi="एक घंटा, कीमत तय">One hour,<br />price fixed</h2>
+          {minSpaPrice && <p class="price-pill">From {inr(minSpaPrice)} · 1 hour</p>}
           <p>
-            {services.length} treatments, each 1 hour, each priced on this page.
-            Choose one and book it on WhatsApp in one tap.
+            {services.length} treatments, each 1 hour, each priced on this
+            page. Pick one below and the WhatsApp message writes itself.
           </p>
           <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa prices</a>
-        </div>
-        <div class="path">
-          <p class="eyebrow">Hotel</p>
-          <h2>AC room for the night</h2>
-          <p class="path-price">{inr(room.pricePerNight)} <small>/ night, {room.taxNote.toLowerCase()}</small></p>
+        </article>
+        <article class="path">
+          <IllustrativeFigure
+            src={IMAGES.hotelRoom}
+            alt="Illustrative AI image of a neat AC hotel room with a double bed and TV"
+            label="Hotel"
+          />
+          <h2 class="overlap-head" data-hi="रात के लिए AC रूम">AC room<br />for the night</h2>
+          <p class="price-pill">{inr(room.pricePerNight)} / night · {room.taxNote.toLowerCase()}</p>
           <p>
-            {room.roomCount} AC rooms with TV, geyser, free Wi-Fi and free parking.
-            Check-in {room.checkIn}, check-out {room.checkOut}.
+            {room.roomCount} AC rooms with TV, geyser, free Wi-Fi and free
+            parking. Check-in {room.checkIn}, check-out {room.checkOut}.
+            Couples welcome with valid ID.
           </p>
           <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See room details</a>
-        </div>
+        </article>
+      </div>
+      <div class="facts" aria-label="Good to know">
+        <ul>
+          <li>Open 24 hours</li>
+          <li>Free parking</li>
+          <li>Free Wi-Fi</li>
+          <li>Couples welcome with valid ID</li>
+          <li>Cash, UPI and card accepted</li>
+        </ul>
       </div>
     </div>
   </section>
-
-  <div class="wrap">
-    <div class="facts" aria-label="Good to know">
-      <ul>
-        <li>Open 24 hours</li>
-        <li>Free parking</li>
-        <li>Free Wi-Fi</li>
-        <li>Couples welcome with valid ID</li>
-        <li>Cash, UPI and card accepted</li>
-      </ul>
-    </div>
-  </div>
 
   {
     activeOffers.length > 0 && (
@@ -196,63 +204,87 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     )
   }
 
-  <section aria-labelledby="menu-heading">
-    <div class="wrap">
-      <p class="eyebrow">Spa menu</p>
-      <h2 id="menu-heading">Treatments &amp; prices</h2>
-      <hr class="rule" />
-      <p class="lede">
-        Every session is 1 hour. Tap “Book on WhatsApp” next to a treatment —
-        the message is written for you. Booking is confirmed only after we reply.
-      </p>
-      <PriceMenu />
+  <section class="section-light" aria-labelledby="menu-heading">
+    <div class="wrap menu-layout">
+      <div class="menu-side">
+        <p class="eyebrow">Spa menu</p>
+        <h2 id="menu-heading" data-hi="ट्रीटमेंट और कीमतें">Treatments<br />&amp; prices</h2>
+        <hr class="rule" />
+        <p class="lede">
+          Every session is 1 hour. Tap “Book on WhatsApp” next to a
+          treatment — booking is confirmed only after we reply.
+        </p>
+        <IllustrativeFigure
+          src={IMAGES.spaDetail}
+          alt="Illustrative AI image of rolled spa towels, stones and frangipani flowers"
+        />
+      </div>
+      <div>
+        <PriceMenu />
+        <p class="menu-foot">
+          Full details on the <a href={`${import.meta.env.BASE_URL}spa/`}>Spa page</a>.
+          Payment by cash, UPI or card.
+        </p>
+      </div>
     </div>
   </section>
 
-  <HotelBlock />
+  <HotelBlock showImage={false} />
+
+  <section aria-labelledby="visit-heading">
+    <div class="wrap">
+      <div class="visit-layout">
+        <IllustrativeFigure
+          src={IMAGES.reception}
+          alt="Illustrative AI image of a warm hotel reception lounge at night"
+          label="Reception"
+        />
+        <div>
+          <p class="eyebrow">Visit</p>
+          <h2 id="visit-heading" data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</h2>
+          <hr class="rule" />
+          <p class="lede">
+            {SITE.addressLine}. Open 24 hours, free parking, and a person
+            to call at {SITE.phoneDisplay} before you leave home.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
+              Get directions
+            </a>
+            <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`}>Contact details</a>
+          </div>
+        </div>
+      </div>
+      <DirectionsPanel />
+    </div>
+  </section>
 
   {
     photos.length > 0 && (
-      <section aria-labelledby="photos-heading">
+      <section aria-labelledby="photos-heading" style="padding-top:0">
         <div class="wrap">
           <p class="eyebrow">Gallery</p>
-          <h2 id="photos-heading">Inside Pari Night Spa and Hotel</h2>
+          <h2 id="photos-heading">Photos from the property</h2>
           <hr class="rule" />
           <div class="gallery-grid">
             {photos.slice(0, 6).map((photo) => (
               <figure>
-                <img src={photo.image} alt={photo.alt} loading="lazy" />
+                <img src={photo.image} alt={photo.alt} width="1200" height="900" loading="lazy" />
                 <figcaption>{photo.category}</figcaption>
               </figure>
             ))}
           </div>
-          <p style="margin-top:28px">
-            <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}gallery/`}>See all photos</a>
-          </p>
         </div>
       </section>
     )
   }
 
-  <section aria-labelledby="visit-heading">
-    <div class="wrap">
-      <p class="eyebrow">Visit</p>
-      <h2 id="visit-heading">Find us in Mansarovar</h2>
-      <hr class="rule" />
-      <p class="lede">{SITE.addressLine}. Open 24 hours, with free parking.</p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
-          Get directions
-        </a>
-        <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`}>Contact details</a>
-      </div>
-    </div>
-  </section>
+  <ReviewSection />
 
   <section aria-labelledby="faq-heading" style="padding-top:0">
     <div class="wrap">
       <p class="eyebrow">Questions</p>
-      <h2 id="faq-heading">Before you come</h2>
+      <h2 id="faq-heading" data-hi="आने से पहले">Before you come</h2>
       <hr class="rule" />
       <div class="faq-list">
         {

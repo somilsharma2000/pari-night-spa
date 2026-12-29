@@ -27,6 +27,7 @@ jobs:
       - name: Build site for GitHub Pages subpath
         env:
           BASE_PATH: /pari-night-spa
+          SITE_URL: https://somilsharma2000.github.io
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

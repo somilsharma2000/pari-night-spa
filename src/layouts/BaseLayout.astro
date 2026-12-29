@@ -5,7 +5,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
-import { services, room, settings, hasPhotos } from '../data/content';
+import { services, room, settings } from '../data/content';
 
 interface Props {
   title: string;
@@ -50,7 +50,7 @@ const schema = {
       telephone: SITE.phoneDisplay,
       address,
       openingHoursSpecification: openingHours,
-      image: `${SITE.domain}${SITE.logoPath}`,
+      image: `${SITE.domain}/images/pari-night-spa-logo-final.jpg`,
       makesOffer: services.map((s) => ({
         '@type': 'Offer',
         name: s.name,
@@ -72,7 +72,7 @@ const schema = {
       telephone: SITE.phoneDisplay,
       address,
       openingHoursSpecification: openingHours,
-      image: `${SITE.domain}${SITE.logoPath}`,
+      image: `${SITE.domain}/images/pari-night-spa-logo-final.jpg`,
       checkinTime: '11:00',
       checkoutTime: '11:00',
       numberOfRooms: room.roomCount,
@@ -108,7 +108,7 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={`${SITE.domain}${SITE.logoPath}`} />
+    <meta property="og:image" content={`${SITE.domain}/images/pari-night-spa-logo-final.jpg`} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
@@ -131,12 +131,24 @@ const schema = {
         <nav class="main-nav" aria-label="Main">
           <a href={`${import.meta.env.BASE_URL}spa/`}>Spa</a>
           <a href={`${import.meta.env.BASE_URL}hotel/`}>Hotel</a>
-          {hasPhotos && <a class="nav-secondary" href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a>}
+          <a class="nav-secondary" href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a>
           <a class="nav-secondary" href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a>
           <a class="nav-secondary" href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
         </nav>
-        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}>Call</a>
+        <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language / Bhasha badlein">हिंदी</button>
+        <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Directions</a>
+        <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
+        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}><span aria-hidden="true">📞</span> Call</a>
       </div>
+      <nav class="mobile-page-nav" aria-label="Pages">
+        <a href={import.meta.env.BASE_URL} aria-current={path === '/' ? 'page' : undefined} data-hi="होम">Home</a>
+        <a href={`${import.meta.env.BASE_URL}spa/`} aria-current={path === '/spa/' ? 'page' : undefined} data-hi="स्पा">Spa</a>
+        <a href={`${import.meta.env.BASE_URL}hotel/`} aria-current={path === '/hotel/' ? 'page' : undefined} data-hi="रूम">Rooms</a>
+        <a href={`${import.meta.env.BASE_URL}gallery/`} aria-current={path === '/gallery/' ? 'page' : undefined} data-hi="गैलरी">Gallery</a>
+        <a href={`${import.meta.env.BASE_URL}faq/`} aria-current={path === '/faq/' ? 'page' : undefined}>FAQ</a>
+        <a href={`${import.meta.env.BASE_URL}contact/`} aria-current={path === '/contact/' ? 'page' : undefined} data-hi="पता">Visit</a>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language / Bhasha badlein">हिंदी</button>
+      </nav>
     </header>
 
     <main>
@@ -157,6 +169,8 @@ const schema = {
               <li><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></li>
               <li><a href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp us</a></li>
               <li><a href={directionsUrl} target="_blank" rel="noopener">Get directions</a></li>
+              <li><a href="https://wa.me/c/917976942815" target="_blank" rel="noopener">WhatsApp Catalogue dekhein</a></li>
+              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener">Google par review karein</a></li>
             </ul>
           </div>
           <div>
@@ -164,7 +178,7 @@ const schema = {
             <ul>
               <li><a href={`${import.meta.env.BASE_URL}spa/`}>Spa services &amp; prices</a></li>
               <li><a href={`${import.meta.env.BASE_URL}hotel/`}>Rooms &amp; price</a></li>
-              {hasPhotos && <li><a href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a></li>}
+              <li><a href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a></li>
               <li><a href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a></li>
               <li><a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a></li>
               <li><a href={`${import.meta.env.BASE_URL}privacy-policy/`}>Privacy policy</a></li>
@@ -180,9 +194,60 @@ const schema = {
     </footer>
 
     <nav class="mobile-bar" aria-label="Quick actions">
-      <a class="bar-call" href={SITE.phoneHref}>Call</a>
-      <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp</a>
-      <a class="bar-dir" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
+      <a class="bar-call" href={SITE.phoneHref}><span aria-hidden="true">📞</span> Call</a>
+      <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
+      <a class="bar-dir" href={directionsUrl} target="_blank" rel="noopener"><span aria-hidden="true">📍</span> Directions</a>
     </nav>
+    <script is:inline>
+      // Hindi/English toggle for main UI strings (data-hi attributes).
+      // Default English; choice saved in localStorage. Prices, numbers,
+      // names and addresses never change.
+      (function () {
+        var KEY = 'pari-lang';
+        function apply(lang) {
+          document.querySelectorAll('[data-hi]').forEach(function (el) {
+            if (!el.dataset.en) el.dataset.en = el.textContent;
+            el.textContent = lang === 'hi' ? el.dataset.hi : el.dataset.en;
+          });
+          document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
+            b.textContent = lang === 'hi' ? 'English' : 'हिंदी';
+          });
+          document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+        }
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        if (saved === 'hi') apply('hi');
+        document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var next = document.documentElement.lang === 'hi' ? 'en' : 'hi';
+            try { localStorage.setItem(KEY, next); } catch (e) {}
+            apply(next);
+          });
+        });
+      })();
+    </script>
+    <script is:inline>
+      // Tracking readiness (no analytics ID is invented or loaded here).
+      // Every call / WhatsApp / directions link gets a clean data-event
+      // hook and, IF a GA4/GTM dataLayer exists on the page, pushes an
+      // event to it. To go live: add the client's real GTM container or
+      // GA4 tag in <head> (see README "Tracking") — nothing else changes.
+      (function () {
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          var ev = href.indexOf('tel:') === 0 ? 'call_click'
+            : href.indexOf('https://wa.me/') === 0 ? 'whatsapp_click'
+            : href.indexOf('google.com/maps/') > -1 ? 'directions_click'
+            : null;
+          if (!ev) return;
+          a.setAttribute('data-event', ev);
+          a.addEventListener('click', function () {
+            if (window.dataLayer) {
+              window.dataLayer.push({ event: ev, link_url: href.split('?')[0], page_path: location.pathname });
+            }
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

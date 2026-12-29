@@ -1,0 +1,30 @@
+---
+const reviewUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
+const qrPath = `${import.meta.env.BASE_URL}images/google-review-qr.png`;
+---
+
+<section class="review-section" aria-labelledby="review-heading">
+  <div class="wrap review-layout">
+    <div>
+      <p class="eyebrow">⭐ Your words matter</p>
+      <h2 id="review-heading">Google par review karein</h2>
+      <hr class="rule" />
+      <p class="lede">
+        Aaye the spa ya room ke liye? Do minute nikaal kar Google par
+        apna sachcha experience likh dijiye — achha ho ya bura, wahi
+        likhiye jo aapko mila. Aapke shabd hi dusre customer ko sahi
+        faisla lene me madad karte hain, aur humein sudharne me.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href={reviewUrl} target="_blank" rel="noopener">
+          ⭐ Google par review karein
+        </a>
+      </div>
+      <p class="review-note">Phone camera se QR scan karke bhi review page khul jayega.</p>
+    </div>
+    <figure class="review-qr">
+      <img src={qrPath} alt="QR code — scan to open the Google review page for Pari Night Spa and Hotel" width="220" height="220" loading="lazy" />
+      <figcaption>Scan karke review karein</figcaption>
+    </figure>
+  </div>
+</section>

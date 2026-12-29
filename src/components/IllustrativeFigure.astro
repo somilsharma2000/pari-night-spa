@@ -1,0 +1,28 @@
+---
+import { ILLUSTRATIVE_CAPTION } from '../config/site';
+
+interface Props {
+  src: string;
+  alt: string;
+  label?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, label, class: className = '', eager = false } = Astro.props;
+---
+
+<figure class={`illus-figure ${className}`}>
+  <img
+    src={src}
+    alt={alt}
+    width="1600"
+    height="900"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  <figcaption>
+    {label && <span class="illus-label">{label}</span>}
+    <span class="illus-note">{ILLUSTRATIVE_CAPTION}</span>
+  </figcaption>
+</figure>

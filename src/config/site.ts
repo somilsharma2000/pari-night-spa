@@ -30,10 +30,11 @@ export const SITE = {
   hoursLabel: 'Open 24 hours',
 } as const;
 
-/** Google Maps directions by full address text — no invented pin coordinates. */
-export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  `${SITE.name}, ${SITE.addressLine}`,
-)}`;
+/** Google Maps directions to the verified map pin (Varun Path, Mansarovar). */
+export const directionsUrl =
+  'https://www.google.com/maps/dir/?api=1&destination=26.8686017,75.7561445';
+export const mapEmbedUrl =
+  'https://www.google.com/maps?q=26.8686017,75.7561445&z=16&output=embed';
 
 export const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${SITE.name}, ${SITE.addressLine}`,
@@ -52,3 +53,18 @@ export const generalWhatsappUrl = whatsappUrl(
 export function inr(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
+
+/**
+ * AI illustrative imagery (user-approved 30 Dec 2026). These are NOT
+ * photographs of the property. Every use must carry the caption below
+ * and alt text that says "illustrative" — never present as real rooms.
+ * Real consented photos uploaded in /admin replace them over time.
+ */
+export const ILLUSTRATIVE_CAPTION =
+  'Illustrative image only — not a photograph of our actual property.';
+export const IMAGES = {
+  spaRoom: `${import.meta.env.BASE_URL}images/ai/spa-room.webp`,
+  hotelRoom: `${import.meta.env.BASE_URL}images/ai/hotel-room.webp`,
+  reception: `${import.meta.env.BASE_URL}images/ai/reception.webp`,
+  spaDetail: `${import.meta.env.BASE_URL}images/ai/spa-detail.webp`,
+} as const;

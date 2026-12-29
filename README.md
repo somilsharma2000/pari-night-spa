@@ -349,3 +349,43 @@ src/
                     /privacy-policy/, /terms/, /404
   styles/global.css Black + gold design system, mobile-first
 ```
+
+## Tracking (GA4 / GTM readiness)
+
+No analytics ID is hard-coded or invented in this repo. Every
+call, WhatsApp and directions link automatically gets a
+`data-event` attribute (`call_click`, `whatsapp_click`,
+`directions_click`) and pushes `{event, link_url, page_path}` to
+`window.dataLayer` when clicked (see the inline script at the end
+of `src/layouts/BaseLayout.astro`).
+
+To go live with tracking, add the client's real Google Tag Manager
+container (or GA4 gtag) snippet in the `<head>` of
+`src/layouts/BaseLayout.astro`, then create triggers in GTM for the
+three event names above. Nothing else in the code needs to change.
+
+## Illustrative images
+
+`public/images/ai/*.webp` are AI-generated illustrative images,
+approved by the owner for mood/layout only. They are NOT
+photographs of the property and every use carries the caption
+"Illustrative image only — not a photograph of our actual
+property." Replace them with real consented photos via /admin
+gallery uploads as those become available.
+
+## Admin login (Sveltia CMS, GitHub token)
+
+The admin at `/admin` uses Sveltia CMS, which reads the same
+`public/admin/config.yml` and supports GitHub sign-in with a
+personal access token — no OAuth proxy server needed.
+
+Owner steps (once, 3 minutes, token never goes in chat):
+1. GitHub → Settings → Developer settings → Personal access
+   tokens → Fine-grained tokens → Generate new token. Repository
+   access: only `somilsharma2000/pari-night-spa`. Permissions:
+   Contents = Read and write.
+2. Open the website `/admin` page and choose "Sign in with token".
+3. Paste the token there (only there). Edit prices/photos/FAQ and
+   Save — each save commits to GitHub and the site redeploys.
+
+Login is NOT VERIFIED until the owner completes step 2-3 once.

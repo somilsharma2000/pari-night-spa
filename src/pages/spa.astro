@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import PriceMenu from '../components/PriceMenu.astro';
-import { SITE, generalWhatsappUrl, inr, directionsUrl } from '../config/site';
-import { services, faqs, minSpaPrice } from '../data/content';
+import { SITE, generalWhatsappUrl, inr, directionsUrl, IMAGES } from '../config/site';
+import { services, faqs, minSpaPrice, room } from '../data/content';
 ---
 
 <BaseLayout
@@ -11,6 +12,7 @@ import { services, faqs, minSpaPrice } from '../data/content';
   path="/spa/"
 >
   <div class="wrap page-head">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Spa</p>
     <p class="eyebrow">Spa</p>
     <h1>Spa treatments &amp; prices</h1>
     <hr class="rule" />
@@ -18,6 +20,10 @@ import { services, faqs, minSpaPrice } from '../data/content';
       {services.length} treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour
       and every price is listed below. Open 24 hours.
     </p>
+  </div>
+
+  <div class="wrap page-banner">
+    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" eager />
   </div>
 
   <section aria-label="Spa price list" style="padding-top:24px">
@@ -55,7 +61,19 @@ import { services, faqs, minSpaPrice } from '../data/content';
         <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
           Get directions
         </a>
+        <a class="btn btn-outline" href="https://wa.me/c/917976942815" target="_blank" rel="noopener">
+          WhatsApp Catalogue dekhein
+        </a>
       </div>
+    </div>
+  </section>
+
+  <section class="cross-sell" aria-labelledby="spa-cross-heading">
+    <div class="wrap">
+      <p class="eyebrow">Staying the night?</p>
+      <h2 id="spa-cross-heading">AC rooms in Mansarovar, {inr(room.pricePerNight)} a night</h2>
+      <p class="lede">Staying over? {room.roomCount} AC rooms at the same address, {room.taxNote.toLowerCase()}, free parking and Wi-Fi, check-in {room.checkIn}.</p>
+      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See AC rooms in Mansarovar, Jaipur</a>
     </div>
   </section>
 

@@ -95,6 +95,15 @@ export const minSpaPrice: number | null = cheapestService?.price ?? null;
  */
 export const photos: Photo[] = ((galleryData.photos ?? []) as Photo[])
   .filter((p) => p.image && p.alt && p.consentConfirmed === true)
+  .map((p) => ({
+    ...p,
+    // CMS uploads are stored root-absolute; make them BASE_URL-safe so
+    // they work on the Pages preview subpath and the real domain alike.
+    image:
+      p.image.startsWith('/') && !p.image.startsWith(import.meta.env.BASE_URL)
+        ? `${import.meta.env.BASE_URL}${p.image.slice(1)}`
+        : p.image,
+  }))
   .sort(byOrder);
 export const hasPhotos = photos.length > 0;
 

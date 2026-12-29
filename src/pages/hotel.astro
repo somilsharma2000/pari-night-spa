@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import HotelBlock from '../components/HotelBlock.astro';
-import { SITE, directionsUrl, inr, whatsappUrl } from '../config/site';
-import { room, faqs, photos } from '../data/content';
+import { SITE, directionsUrl, inr, whatsappUrl, IMAGES } from '../config/site';
+import { room, faqs, photos, minSpaPrice } from '../data/content';
 
 const roomPhotos = photos.filter((p) => /room|hotel|stay/i.test(p.category));
 const roomWhatsapp = whatsappUrl(
@@ -16,6 +17,7 @@ const roomWhatsapp = whatsappUrl(
   path="/hotel/"
 >
   <div class="wrap page-head">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Rooms</p>
     <p class="eyebrow">Hotel</p>
     <h1>Stay in Mansarovar, Jaipur</h1>
     <hr class="rule" />
@@ -32,8 +34,11 @@ const roomWhatsapp = whatsappUrl(
     </div>
   </div>
 
-  <div style="height:56px"></div>
-  <HotelBlock />
+  <div class="wrap page-banner">
+    <IllustrativeFigure src={IMAGES.hotelRoom} alt="Illustrative AI image of a neat AC hotel room with a double bed and TV" label="AC Room" eager />
+  </div>
+
+  <HotelBlock showImage={false} />
 
   {
     roomPhotos.length > 0 && (
@@ -45,7 +50,7 @@ const roomWhatsapp = whatsappUrl(
           <div class="gallery-grid">
             {roomPhotos.map((photo) => (
               <figure>
-                <img src={photo.image} alt={photo.alt} loading="lazy" />
+                <img src={photo.image} alt={photo.alt} width="1200" height="900" loading="lazy" />
                 <figcaption>{photo.category}</figcaption>
               </figure>
             ))}
@@ -80,6 +85,15 @@ const roomWhatsapp = whatsappUrl(
         </a>
         <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`}>Contact details</a>
       </div>
+    </div>
+  </section>
+
+  <section class="cross-sell" aria-labelledby="hotel-cross-heading">
+    <div class="wrap">
+      <p class="eyebrow">Before you sleep</p>
+      <h2 id="hotel-cross-heading">Spa in Mansarovar, from {minSpaPrice ? inr(minSpaPrice) : ''} for 1 hour</h2>
+      <p class="lede">Treatments at fixed prices, open 24 hours — book a session on WhatsApp before or during your stay.</p>
+      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa treatments and prices in Mansarovar</a>
     </div>
   </section>
 
