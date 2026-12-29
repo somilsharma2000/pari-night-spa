@@ -10,7 +10,7 @@
 
 backend:
   name: github
-  repo: deekshantsharma2004-wq/pari-night-spa
+  repo: somilsharma2000/pari-night-spa
   branch: main
   # TODO: uncomment and set after deploying the OAuth proxy Worker:
   # base_url: https://YOUR-OAUTH-WORKER.workers.dev
