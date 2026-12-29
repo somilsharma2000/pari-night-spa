@@ -3,14 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PriceMenu from '../components/PriceMenu.astro';
 import HotelBlock from '../components/HotelBlock.astro';
 import { SITE, directionsUrl, generalWhatsappUrl, inr } from '../config/site';
-import { services, room, faqs, photos, activeOffers, settings } from '../data/content';
-
-const cheapest = Math.min(...services.map((s) => s.price));
+import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } from '../data/content';
 ---
 
 <BaseLayout
   title="Spa and Hotel in Mansarovar, Jaipur — Open 24 Hours | Pari Night Spa and Hotel"
-  description={`Spa from ${inr(cheapest)} (1 hour) and AC rooms at ${inr(room.pricePerNight)}/night, tax included, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
+  description={`${minSpaPrice ? `Spa from ${inr(minSpaPrice)} (1 hour) and ` : ''}AC rooms at ${inr(room.pricePerNight)}/night, ${room.taxNote.toLowerCase()}, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/"
 >
   <section class="hero" aria-labelledby="hero-heading">
@@ -19,9 +17,10 @@ const cheapest = Math.min(...services.map((s) => s.price));
         <p class="eyebrow">Mansarovar, Jaipur</p>
         <h1 id="hero-heading">Spa and stay in Mansarovar, Jaipur</h1>
         <p class="hero-sub">
-          <strong>Open 24 hours.</strong> Spa sessions from {inr(cheapest)} for 1 hour.
-          AC rooms {inr(room.pricePerNight)} per night, tax included.
-          Prices are stated here, before you come — no bargaining at the counter.
+          <strong>Open 24 hours.</strong>
+          {minSpaPrice && <> Spa sessions from {inr(minSpaPrice)} for 1 hour.</>}
+          AC rooms {inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}.
+          Prices are stated here, before you come.
         </p>
         {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
         <div class="btn-row">
@@ -49,9 +48,9 @@ const cheapest = Math.min(...services.map((s) => s.price));
         <div class="path">
           <p class="eyebrow">Spa</p>
           <h2>One hour, price fixed</h2>
-          <p class="path-price">From {inr(cheapest)}</p>
+          {minSpaPrice && <p class="path-price">From {inr(minSpaPrice)}</p>}
           <p>
-            Seven treatments, each 1 hour, each priced on this page.
+            {services.length} treatments, each 1 hour, each priced on this page.
             Choose one and book it on WhatsApp in one tap.
           </p>
           <a class="btn btn-outline" href="/spa/">See spa prices</a>
@@ -59,7 +58,7 @@ const cheapest = Math.min(...services.map((s) => s.price));
         <div class="path">
           <p class="eyebrow">Hotel</p>
           <h2>AC room for the night</h2>
-          <p class="path-price">{inr(room.pricePerNight)} <small>/ night, tax included</small></p>
+          <p class="path-price">{inr(room.pricePerNight)} <small>/ night, {room.taxNote.toLowerCase()}</small></p>
           <p>
             {room.roomCount} AC rooms with TV, geyser, free Wi-Fi and free parking.
             Check-in {room.checkIn}, check-out {room.checkOut}.
@@ -161,16 +160,16 @@ const cheapest = Math.min(...services.map((s) => s.price));
       <p class="eyebrow">Questions</p>
       <h2 id="faq-heading">Before you come</h2>
       <hr class="rule" />
-      <dl class="faq-list">
+      <div class="faq-list">
         {
           faqs.slice(0, 4).map((faq) => (
-            <>
-              <dt>{faq.question}</dt>
-              <dd>{faq.answer}</dd>
-            </>
+            <div class="faq-item">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </div>
           ))
         }
-      </dl>
+      </div>
       <a class="btn btn-outline" href="/faq/">All questions</a>
     </div>
   </section>

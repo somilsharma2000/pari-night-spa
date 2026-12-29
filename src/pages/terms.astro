@@ -25,15 +25,16 @@ import { room } from '../data/content';
       <p>
         Enquiries are made by phone or WhatsApp on {SITE.phoneDisplay}.
         Sending a message is a request, not a booking. A booking is
-        confirmed only after we reply and confirm availability for your
+        confirmed only after a reply confirms availability for your
         chosen service, room and time.
       </p>
 
       <h2>Prices</h2>
       <p>
         Spa prices and the room price ({inr(room.pricePerNight)} per night,
-        tax included) are listed on this website. The price confirmed in
-        our reply when you book is the price that applies to that booking.
+        {room.taxNote.toLowerCase()}) are listed on this website. The price
+        confirmed in the reply when you book is the price that applies to
+        that booking.
       </p>
 
       <h2>Check-in, check-out and ID</h2>
@@ -51,14 +52,15 @@ import { room } from '../data/content';
         If your plans change, please call or WhatsApp {SITE.phoneDisplay}
         as early as you can so we can release the slot or room. Ask us
         about the current change and cancellation terms when you book —
-        the terms we confirm in our reply apply to your booking.
+        the terms confirmed in the reply apply to your booking.
       </p>
 
       <h2>Conduct</h2>
       <p>
-        {SITE.name} is a professional spa and hotel. Guests are expected
-        to behave respectfully towards staff and other guests. We may
-        refuse or end a service or stay in case of misconduct.
+        {SITE.name} is a professional spa and hotel. Please behave
+        respectfully towards staff and other guests, and confirm the
+        current house rules when you book — the rules confirmed in the
+        reply apply to your booking.
       </p>
     </div>
   </section>

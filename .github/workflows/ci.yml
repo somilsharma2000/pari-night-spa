@@ -1,0 +1,52 @@
+name: CI
+
+# Runs on every push / pull request once the repo is on GitHub.
+# Catches bad CMS publishes (wrong counts, missing consent, wrong phone,
+# forbidden terms) before they can reach the live site.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate content (counts, consent, phone, brand, logo)
+        run: npm run validate
+
+      - name: Build site
+        run: npm run build
+
+      - name: Grep checks (small-p brand, forbidden terms, wrong phone)
+        run: |
+          set -e
+          if grep -RInE '(^|[^A-Za-z])pari (Night|night)' src public README.md; then
+            echo "FAIL: brand name must start with capital P"; exit 1
+          fi
+          # Forbidden terms are listed inside scripts/validate-content.mjs
+          # (already run above); this grep is a second, independent net.
+          if grep -RIniE 'body-to-body|happy ending|full service' src public; then
+            echo "FAIL: forbidden term found"; exit 1
+          fi
+          # Any long digit run other than the locked number fails
+          # (7976942815, or with country code 917976942815).
+          if grep -RInoE '[0-9]{10,12}' src public \
+             | grep -vE '7976942815|917976942815'; then
+            echo "FAIL: unexpected phone number found"; exit 1
+          fi
+          echo "grep checks clean"
+
+      - name: Logo byte-identical check
+        run: |
+          echo "d640be3e420ef2f28f09b4a326cfc2e732688d3f1ffc915dc24ab5a0ae4aae59  public/images/pari-night-spa-logo-final.jpg" | sha256sum -c -

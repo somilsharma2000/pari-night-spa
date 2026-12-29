@@ -6,13 +6,13 @@ import { room, faqs, photos } from '../data/content';
 
 const roomPhotos = photos.filter((p) => /room|hotel|stay/i.test(p.category));
 const roomWhatsapp = whatsappUrl(
-  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, tax included). Please confirm availability.`,
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability.`,
 );
 ---
 
 <BaseLayout
   title={`Hotel in Mansarovar, Jaipur — AC Rooms ${inr(room.pricePerNight)}/Night | Pari Night Spa and Hotel`}
-  description={`${room.roomCount} AC rooms in Mansarovar, Jaipur at ${inr(room.pricePerNight)} per night, tax included. Check-in ${room.checkIn}, check-out ${room.checkOut}. Free parking and Wi-Fi. Call ${SITE.phoneDisplay}.`}
+  description={`${room.roomCount} AC rooms in Mansarovar, Jaipur at ${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}. Check-in ${room.checkIn}, check-out ${room.checkOut}. Free parking and Wi-Fi. Call ${SITE.phoneDisplay}.`}
   path="/hotel/"
 >
   <div class="wrap page-head">
@@ -21,8 +21,8 @@ const roomWhatsapp = whatsappUrl(
     <hr class="rule" />
     <p class="lede">
       {room.roomCount} AC rooms at {SITE.name}, at one fixed price:
-      {inr(room.pricePerNight)} per night, tax included. Open 24 hours for arrivals —
-      call or WhatsApp first so we can confirm a room.
+      {inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}. Open 24 hours —
+      call or WhatsApp first to confirm a room.
     </p>
     <div class="btn-row">
       <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
@@ -67,7 +67,7 @@ const roomWhatsapp = whatsappUrl(
         </li>
         <li>
           <h3>We confirm</h3>
-          <p>Your room is booked only after we reply and confirm. Check-in is {room.checkIn}.</p>
+          <p>A room is booked only after a reply confirms it. Check-in is {room.checkIn}.</p>
         </li>
         <li>
           <h3>Check in with ID</h3>
@@ -88,16 +88,16 @@ const roomWhatsapp = whatsappUrl(
       <p class="eyebrow">Questions</p>
       <h2 id="hotel-faq-heading">Stay questions</h2>
       <hr class="rule" />
-      <dl class="faq-list">
+      <div class="faq-list">
         {
           faqs.slice(2, 6).map((faq) => (
-            <>
-              <dt>{faq.question}</dt>
-              <dd>{faq.answer}</dd>
-            </>
+            <div class="faq-item">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </div>
           ))
         }
-      </dl>
+      </div>
     </div>
   </section>
 </BaseLayout>

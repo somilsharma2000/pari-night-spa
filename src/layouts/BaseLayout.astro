@@ -5,14 +5,16 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
-import { services, room, settings } from '../data/content';
+import { services, room, settings, hasPhotos } from '../data/content';
 
 interface Props {
   title: string;
   description: string;
   path: string;
+  /** 404 only: noindex, and no canonical / schema / og:url. */
+  noindex?: boolean;
 }
-const { title, description, path } = Astro.props;
+const { title, description, path, noindex = false } = Astro.props;
 const canonical = `${SITE.domain}${path}`;
 
 // Structured data — verified facts only. No rating, no geo coordinates:
@@ -54,6 +56,7 @@ const schema = {
           '@type': 'Service',
           name: s.name,
           description: s.description,
+          duration: s.durationMinutes % 60 === 0 ? `PT${s.durationMinutes / 60}H` : `PT${s.durationMinutes}M`,
         },
       })),
     },
@@ -92,16 +95,17 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={SITE.logoPath} type="image/jpeg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={`${SITE.domain}${SITE.logoPath}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
     {
@@ -112,18 +116,19 @@ const schema = {
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/" aria-label={`${SITE.name} — home`}>
-          <img src={SITE.logoPath} alt={`${SITE.name} logo`} width="52" height="52" />
-          <span>
-            <span class="brand-name">{SITE.name}</span><br />
+          <img src={SITE.logoPath} alt="" width="52" height="52" />
+          <span class="brand-text">
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-name-short" aria-hidden="true">Pari Night Spa</span>
             <span class="brand-sub">Mansarovar · Jaipur · Open 24 hours</span>
           </span>
         </a>
         <nav class="main-nav" aria-label="Main">
           <a href="/spa/">Spa</a>
           <a href="/hotel/">Hotel</a>
-          <a href="/gallery/">Gallery</a>
-          <a href="/faq/">FAQ</a>
-          <a href="/contact/">Contact</a>
+          {hasPhotos && <a class="nav-secondary" href="/gallery/">Gallery</a>}
+          <a class="nav-secondary" href="/faq/">FAQ</a>
+          <a class="nav-secondary" href="/contact/">Contact</a>
         </nav>
         <a class="btn btn-dark header-call" href={SITE.phoneHref}>Call now</a>
       </div>
@@ -137,7 +142,7 @@ const schema = {
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <img src={SITE.logoPath} alt={`${SITE.name} logo`} width="150" height="150" loading="lazy" />
+            <img src={SITE.logoPath} alt="" width="150" height="150" loading="lazy" />
             <p>{SITE.name}<br />{SITE.addressLine}</p>
             <p>{SITE.hoursLabel}, every day.</p>
           </div>
@@ -154,7 +159,7 @@ const schema = {
             <ul>
               <li><a href="/spa/">Spa services &amp; prices</a></li>
               <li><a href="/hotel/">Rooms &amp; price</a></li>
-              <li><a href="/gallery/">Gallery</a></li>
+              {hasPhotos && <li><a href="/gallery/">Gallery</a></li>}
               <li><a href="/faq/">FAQ</a></li>
               <li><a href="/contact/">Contact</a></li>
               <li><a href="/privacy-policy/">Privacy policy</a></li>

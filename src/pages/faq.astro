@@ -6,7 +6,7 @@ import { faqs } from '../data/content';
 
 <BaseLayout
   title="FAQ — Prices, Check-in, ID & Booking | Pari Night Spa and Hotel"
-  description={`Answers about spa prices, room price, check-in ${'11 AM'}, couples and ID, parking, Wi-Fi and booking at ${SITE.name}, Mansarovar, Jaipur.`}
+  description={`Answers about spa prices, room price, check-in, couples and ID, parking, Wi-Fi and booking at ${SITE.name}, Mansarovar, Jaipur.`}
   path="/faq/"
 >
   <div class="wrap page-head">
@@ -17,18 +17,18 @@ import { faqs } from '../data/content';
 
   <section style="padding-top:16px">
     <div class="wrap">
-      <dl class="faq-list">
+      <div class="faq-list">
         {
           faqs.map((faq) => (
-            <>
-              <dt>{faq.question}</dt>
-              <dd>{faq.answer}</dd>
-            </>
+            <div class="faq-item">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </div>
           ))
         }
-      </dl>
+      </div>
       <p class="lede" style="margin-top:40px">
-        Something else? Ask us directly — we reply on WhatsApp.
+        Something else? Ask directly on WhatsApp or call.
       </p>
       <div class="btn-row">
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">

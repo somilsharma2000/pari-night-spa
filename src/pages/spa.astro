@@ -2,14 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PriceMenu from '../components/PriceMenu.astro';
 import { SITE, generalWhatsappUrl, inr, directionsUrl } from '../config/site';
-import { services, faqs } from '../data/content';
-
-const cheapest = Math.min(...services.map((s) => s.price));
+import { services, faqs, minSpaPrice } from '../data/content';
 ---
 
 <BaseLayout
-  title="Spa in Mansarovar, Jaipur — Prices from ₹999, Open 24 Hours | Pari Night Spa and Hotel"
-  description={`Spa price list in Mansarovar, Jaipur: 1-hour sessions from ${inr(cheapest)}. Normal, Deep Tissue, Aroma Therapy, Thai and more. Open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
+  title={`Spa in Mansarovar, Jaipur${minSpaPrice ? ` — Prices from ${inr(minSpaPrice)}` : ''}, Open 24 Hours | Pari Night Spa and Hotel`}
+  description={`Spa price list in Mansarovar, Jaipur: ${services.length} treatments, each 1 hour${minSpaPrice ? `, from ${inr(minSpaPrice)}` : ''}. Open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
   path="/spa/"
 >
   <div class="wrap page-head">
@@ -17,8 +15,8 @@ const cheapest = Math.min(...services.map((s) => s.price));
     <h1>Spa treatments &amp; prices</h1>
     <hr class="rule" />
     <p class="lede">
-      Seven treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour
-      and every price is listed below. We are open 24 hours.
+      {services.length} treatments at {SITE.name} in Mansarovar, Jaipur. Every session is 1 hour
+      and every price is listed below. Open 24 hours.
     </p>
   </div>
 
@@ -43,7 +41,7 @@ const cheapest = Math.min(...services.map((s) => s.price));
         </li>
         <li>
           <h3>We confirm</h3>
-          <p>We reply with availability. Your booking is confirmed only after our reply.</p>
+          <p>Availability is confirmed in the reply. A booking is confirmed only after that reply.</p>
         </li>
         <li>
           <h3>Come in</h3>
@@ -66,16 +64,16 @@ const cheapest = Math.min(...services.map((s) => s.price));
       <p class="eyebrow">Questions</p>
       <h2 id="spa-faq-heading">Spa questions</h2>
       <hr class="rule" />
-      <dl class="faq-list">
+      <div class="faq-list">
         {
           faqs.slice(0, 3).map((faq) => (
-            <>
-              <dt>{faq.question}</dt>
-              <dd>{faq.answer}</dd>
-            </>
+            <div class="faq-item">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </div>
           ))
         }
-      </dl>
+      </div>
     </div>
   </section>
 </BaseLayout>

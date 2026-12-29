@@ -3,7 +3,7 @@ import { room } from '../data/content';
 import { inr, whatsappUrl, SITE } from '../config/site';
 
 const roomWhatsapp = whatsappUrl(
-  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, tax included). Please confirm availability.`,
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability.`,
 );
 ---
 

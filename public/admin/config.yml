@@ -27,6 +27,17 @@ display_url: https://parinightspa.online
 # NOTE: Business name, address, phone, logo and schema are intentionally
 # NOT editable here. They are locked in src/config/site.ts so an admin
 # edit can never break name/address/phone consistency with Google.
+#
+# EDITORIAL WORKFLOW DECISION (Phase 1): manager-only editing, so
+# publish_mode stays simple (publish = live after rebuild). If the owner
+# later edits directly, switch to editorial_workflow (draft -> review ->
+# publish) and protect the main branch first. See README.
+#
+# ADD/DELETE LOCK: services and rooms use allow_add/allow_remove: false.
+# Decap cannot fully lock a list (a determined editor with repo access
+# can still edit JSON), so scripts/validate-content.mjs also fails the
+# build unless there are exactly 7 services and 1 room type — a bad
+# publish then never replaces the live site.
 
 collections:
   - name: services
@@ -40,22 +51,30 @@ collections:
             label: Services
             label_singular: Service
             widget: list
+            allow_add: false
+            allow_remove: false
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{name}} — ₹{{price}}'
+            hint: Fixed list of 7 services. Edit price/description or switch a service off — do not rename casually (the name appears in WhatsApp messages and Google data). To add/remove a service, ask the developer.
             fields:
-              - { name: name, label: Service name, widget: string }
+              - name: name
+                label: Service name
+                widget: string
+                hint: Changing this name changes the website, WhatsApp booking message and Google listing data. Keep it factual and professional.
               - name: price
                 label: Price (₹, for 1 hour)
                 widget: number
                 value_type: int
                 min: 1
                 hint: Whole rupees only. This price appears on the website and in WhatsApp booking messages.
-              - name: durationMinutes
-                label: Duration (minutes)
-                widget: number
-                value_type: int
-                default: 60
-                min: 1
-              - { name: description, label: One-line description, widget: string }
+              # Duration is locked at 60 minutes (all sessions are 1 hour).
+              # Hidden so it cannot drift; validate-content.mjs enforces it.
+              - { name: durationMinutes, label: Duration (minutes), widget: hidden, default: 60 }
+              - name: description
+                label: One-line description
+                widget: string
+                hint: Plain factual wording only. No medical claims, no invented details.
               - { name: active, label: Show on website, widget: boolean, default: true }
               - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
 
@@ -70,7 +89,12 @@ collections:
             label: Room types
             label_singular: Room type
             widget: list
+            allow_add: false
+            allow_remove: false
+            collapsed: true
+            minimize_collapsed: true
             summary: '{{name}} — ₹{{pricePerNight}}/night'
+            hint: One room type only. Edit price/details or switch off — to add/remove a room type, ask the developer.
             fields:
               - { name: name, label: Room name, widget: string }
               - name: pricePerNight
@@ -78,7 +102,12 @@ collections:
                 widget: number
                 value_type: int
                 min: 1
-              - { name: taxNote, label: Tax note, widget: string, default: Tax included }
+                hint: Whole rupees only. Appears on the website, in FAQs and in WhatsApp booking messages.
+              - name: taxNote
+                label: Tax note
+                widget: string
+                default: Tax included
+                hint: Shown everywhere the room price appears, including WhatsApp messages. Keep it short and true, e.g. "Tax included".
               - { name: roomCount, label: Number of rooms, widget: number, value_type: int, min: 1 }
               - { name: checkIn, label: Check-in time, widget: string, default: '11 AM' }
               - { name: checkOut, label: Check-out time, widget: string, default: '11 AM' }
@@ -109,7 +138,7 @@ collections:
               - name: image
                 label: Photo
                 widget: image
-                hint: Real photos of the property only. No stock or AI images.
+                hint: Real photos of the property only — no stock or AI images. Landscape, well-lit, each photo under ~300 KB so the site stays fast on mobile data.
               - name: alt
                 label: Photo description (alt text)
                 widget: string
@@ -123,22 +152,27 @@ collections:
                 label: I confirm this photo is ours and anyone visible has consented
                 widget: boolean
                 default: false
+                hint: Required. A photo without this ticked will not appear on the website and will fail the build check.
 
   - name: faq
-    label: FAQ
+    label: Extra FAQ Questions
     files:
       - name: faq
-        label: Frequently asked questions
+        label: Extra questions (core FAQs are automatic)
         file: src/data/faq.json
         fields:
           - name: faqs
-            label: Questions
+            label: Extra questions
             label_singular: Question
             widget: list
             summary: '{{question}}'
+            hint: The main FAQs (prices, phone, address, check-in, ID, parking, payment, booking) are generated automatically from the price data — they are NOT edited here, so they can never go stale. Add only NEW questions here, and do not repeat prices or the phone number in answers.
             fields:
               - { name: question, label: Question, widget: string }
-              - { name: answer, label: Answer, widget: text }
+              - name: answer
+                label: Answer
+                widget: text
+                hint: Plain text, factual only. No prices, phone numbers or promises that are not confirmed.
               - { name: active, label: Show on website, widget: boolean, default: true }
               - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
 
@@ -154,7 +188,7 @@ collections:
             label_singular: Offer
             widget: list
             summary: '{{title}} — ₹{{price}} ({{startDate}} to {{endDate}})'
-            hint: Genuine offers only, with real dates and terms. No inflated "MRP" or fake discounts. Expired offers hide automatically.
+            hint: Genuine offers only, with real dates and terms. No inflated "MRP" or fake discounts. IMPORTANT — expiry hides an offer only when the site rebuilds, so a scheduled daily rebuild must be running (see README, "Offers"). Until then, switch an expired offer off here manually.
             fields:
               - { name: title, label: Offer title, widget: string }
               - name: price
@@ -179,7 +213,7 @@ collections:
             label: Announcement text
             widget: string
             required: false
-            hint: Short factual note only, e.g. a genuine change in hours. Leave off when not needed.
+            hint: Short factual note only, e.g. a genuine change in hours. No prices, offers or phone numbers here. Leave off when not needed.
           - name: todayNote
             label: Note under home-page headline
             widget: string

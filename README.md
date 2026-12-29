@@ -41,7 +41,7 @@ Pages render **from data files**, so admin edits change the live site:
 | `src/data/services.json` | Spa services, prices, descriptions, order, on/off |
 | `src/data/rooms.json` | Room price, tax note, check-in/out, amenities, rules |
 | `src/data/gallery.json` | Gallery photos (empty until real photos are added) |
-| `src/data/faq.json` | FAQ questions and answers |
+| `src/data/faq.json` | EXTRA FAQ questions only — the core FAQs (prices, phone, address, check-in, ID, parking, payment, booking) are generated in `src/data/content.ts` from the data above, so they can never go stale |
 | `src/data/offers.json` | Offers (empty; only genuine, dated offers render, expired ones auto-hide) |
 | `src/data/settings.json` | Announcement bar on/off + text, home-page note |
 
@@ -78,6 +78,23 @@ Do not recolour, redraw or crop it.
 - Practical model: the manager edits content; the owner sends changes on
   WhatsApp. Owner self-editing only after he has his own GitHub account
   with 2FA and has passed a phone-edit test.
+- **Editorial workflow decision (Phase 1): manager-only editing**, so
+  Decap `publish_mode` stays simple (Publish = live after rebuild). If
+  the owner later edits directly, first protect the `main` branch on
+  GitHub, then set `publish_mode: editorial_workflow` in
+  `public/admin/config.yml` so edits go draft → review → publish.
+- **Add/delete lock:** the services and rooms lists use Decap
+  `allow_add: false` / `allow_remove: false`, and service duration is a
+  hidden field fixed at 60 minutes. Decap alone cannot fully lock a list
+  (repo write access = JSON access), so `scripts/validate-content.mjs`
+  runs before every build and in CI: it fails the build unless there are
+  exactly 7 services (60 minutes each) and 1 room type, gallery consent
+  is ticked, and no wrong phone / small-p name / forbidden term appears.
+  A failed build never replaces the live site.
+- **Decap CDN note:** `/admin` loads Decap from the unpkg CDN (pinned
+  version). If unpkg is down, only `/admin` is affected. To remove the
+  dependency, download the pinned `decap-cms.js` into `public/admin/`
+  and point the script tag at it.
 - Every publish in admin = one git commit = full history and easy rollback.
 
 ## GitHub steps — the user does these himself
@@ -120,7 +137,10 @@ No account, password or recovery code is created or held by anyone else.
    - Framework preset: Astro (or None)
    - Build command: `npm run build`
    - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `22` (or newer)
+   - Environment variable: `NODE_VERSION` = `22` (Astro 7 needs Node
+     22.12+; Cloudflare resolves `22` to the latest 22.x, which satisfies
+     this. If a build ever complains about the Node version, set an exact
+     version instead, e.g. `22.12.0` or newer.)
 3. Deploy and test fully on the `*.pages.dev` URL first: every page,
    prices, Call / WhatsApp / Directions links, `/admin` login, mobile
    (390px) and laptop widths.
@@ -162,17 +182,60 @@ were the real property.
    parking. Landscape, well-lit, no guests' faces without consent.
 2. In `/admin` → Gallery → add photo, write factual alt text, pick a
    category, tick the consent confirmation, publish. The photo is committed
-   to `public/images/uploads/` and appears on `/gallery/` (and on the home
-   page / hotel page automatically).
-3. Keep each photo reasonably small (aim under ~300 KB) so the site stays
-   fast on mobile data.
+   to `public/images/uploads/`. Consent is enforced in code: a photo
+   without the consent tick never renders and fails the build check.
+3. Where photos appear, by category: `/gallery/` shows all photos; the
+   home page shows the first 6 (any category); the hotel page shows only
+   photos in the **Rooms** category. Spa/Reception/Exterior photos do not
+   appear on the hotel page.
+4. Until the first consented photo exists, **Gallery is hidden from the
+   header/footer navigation and excluded from the sitemap** (the
+   `/gallery/` page itself still exists). Adding a consented photo and
+   rebuilding re-enables the nav link and sitemap entry automatically —
+   no code change needed.
+5. Keep each photo reasonably small (aim under ~300 KB, landscape) so the
+   site stays fast on mobile data.
 
 ## Offers
 
 The Offers collection exists in admin, but no offer is published. Add only
 genuine offers with a real price, start/end dates and terms. There is no
-"MRP / strike-through discount" field by design. Expired offers hide
-automatically; with no active offer, no offers section appears.
+"MRP / strike-through discount" field by design. With no active offer, no
+offers section appears.
+
+**Expiry needs a rebuild.** This is a static site: an offer hides after
+its end date only when the site rebuilds. Publishing in `/admin` triggers
+a rebuild, but time passing does not. Before publishing the first offer,
+set up ONE of these scheduled rebuilds (owner/manager step, after deploy):
+
+1. **Cloudflare Pages deploy hook + cron:** Pages project → Settings →
+   Builds & deployments → Deploy hooks → create a hook for `main`. Then
+   call that hook URL daily from any scheduler (for example a free
+   cron-job.org job, or a GitHub Actions scheduled workflow that POSTs to
+   the hook URL stored as a repo secret). Daily is enough for date-level
+   expiry.
+2. Or simply switch the offer off in `/admin` on its end date (publishing
+   rebuilds the site).
+
+Until a scheduled rebuild is confirmed running, do not rely on automatic
+expiry — use option 2.
+
+## Privacy / Terms — owner approval needed
+
+The privacy policy and terms pages contain only verified facts plus
+"confirm when booking" wording. **The owner must read and approve the
+exact wording before launch**, and supply the real policy on: ID record
+keeping, cancellation/refund, advance payment (if any), and house rules.
+Do not publish invented policy promises. Analytics (GA4 etc.) is not
+installed; if it is added later, the privacy page must be updated the
+same day.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push/PR once the repo is on
+GitHub: `npm ci`, content validation, production build, grep checks
+(small-p brand name, forbidden terms, wrong phone) and the logo hash
+check. The same validation runs locally before every `npm run build`.
 
 ## Rollback
 
