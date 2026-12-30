@@ -5,10 +5,10 @@ import { SITE, IMAGES, directionsUrl, generalWhatsappUrl } from '../config/site'
 import { photos } from '../data/content';
 
 const illustrative = [
-  { src: IMAGES.spaRoom, label: 'Spa', alt: 'Illustrative AI image of a calm spa treatment room with warm light' },
-  { src: IMAGES.hotelRoom, label: 'AC Room', alt: 'Illustrative AI image of a neat AC hotel room with a double bed and TV' },
-  { src: IMAGES.reception, label: 'Reception', alt: 'Illustrative AI image of a warm hotel reception lounge at night' },
-  { src: IMAGES.spaDetail, label: 'Spa details', alt: 'Illustrative AI image of rolled spa towels, stones and frangipani flowers' },
+  { src: IMAGES.spaRoom, label: 'Spa', labelHi: 'स्पा', alt: 'Illustrative AI image of a calm spa treatment room with warm light' },
+  { src: IMAGES.hotelRoom, label: 'AC Room', labelHi: 'AC रूम', alt: 'Illustrative AI image of a neat AC hotel room with a double bed and TV' },
+  { src: IMAGES.reception, label: 'Reception', labelHi: 'रिसेप्शन', alt: 'Illustrative AI image of a warm hotel reception lounge at night' },
+  { src: IMAGES.spaDetail, label: 'Spa details', labelHi: 'स्पा विवरण', alt: 'Illustrative AI image of rolled spa towels, stones and frangipani flowers' },
 ];
 ---
 
@@ -16,33 +16,40 @@ const illustrative = [
   title="Gallery | Pari Night Spa and Hotel, Mansarovar, Jaipur"
   description={`Illustrative images and photos for ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/gallery/"
+  noindex={photos.length === 0}
 >
   <div class="wrap page-head">
-    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Gallery</p>
-    <h1>The mood of the place</h1>
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="गैलरी">Gallery</span></p>
+    <h1 data-hi="जगह का माहौल">The mood of the place</h1>
     <hr class="rule" />
-    <p class="lede">
-These images are illustrative, not photographs of our actual rooms. Real photos will replace them.
-    </p>
+    {photos.length === 0 ? (
+      <p class="lede" data-hi="ये केवल उदाहरण तस्वीरें हैं, हमारे असली रूम की फ़ोटो नहीं। असली फ़ोटो इनकी जगह आएँगी।">
+        These images are illustrative, not photographs of our actual rooms. Real photos will replace them.
+      </p>
+    ) : (
+      <p class="lede" data-hi="नीचे असली फ़ोटो हैं; उदाहरण तस्वीरों पर साफ़ लिखा है।">
+        Real photos are below; illustrative images are clearly labelled.
+      </p>
+    )}
   </div>
 
   <section class="section-tight" aria-label="Illustrative images">
     <div class="wrap">
       <div class="gallery-grid">
         {illustrative.map((img) => (
-          <IllustrativeFigure src={img.src} alt={img.alt} label={img.label} />
+          <IllustrativeFigure src={img.src} alt={img.alt} label={img.label} labelHi={img.labelHi} sizes="(max-width: 760px) 50vw, 260px" />
         ))}
       </div>
       {
         photos.length > 0 && (
           <>
-            <h2>Photos from the property</h2>
+            <h2 data-hi="जगह की असली फ़ोटो">Photos from the property</h2>
             <hr class="rule" />
             <div class="gallery-grid">
               {photos.map((photo) => (
                 <figure>
-                  <img src={photo.image} alt={photo.alt} width="1200" height="900" loading="lazy" />
-                  <figcaption>{photo.category}</figcaption>
+                  <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" />
+                  <figcaption data-hi={photo.categoryHi || photo.category}>{photo.category}</figcaption>
                 </figure>
               ))}
             </div>
@@ -51,10 +58,10 @@ These images are illustrative, not photographs of our actual rooms. Real photos 
       }
       <div class="btn-row btn-row-spaced">
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
-          Ask on WhatsApp
+          <span data-hi="WhatsApp पर पूछें">Ask on WhatsApp</span>
         </a>
         <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
-          Get directions
+          <span data-hi="रास्ता देखें">Get directions</span>
         </a>
       </div>
     </div>

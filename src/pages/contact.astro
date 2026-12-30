@@ -12,16 +12,16 @@ import { SITE, directionsUrl, mapsSearchUrl, generalWhatsappUrl, IMAGES } from '
   path="/contact/"
 >
   <div class="wrap page-head">
-    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Visit</p>
-    <h1>Contact &amp; directions</h1>
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="पता">Visit</span></p>
+    <h1 data-hi="संपर्क और रास्ता">Contact &amp; directions</h1>
     <hr class="rule" />
-    <p class="lede">
+    <p class="lede" data-hi="बुकिंग के लिए कॉल या WhatsApp करें। बुकिंग हमारे जवाब के बाद तय होती है।">
 Call or WhatsApp to book. Booking is confirmed after our reply.
     </p>
   </div>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm hotel reception lounge at night" label="Reception" eager />
+    <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm hotel reception lounge at night" label="Reception" labelHi="रिसेप्शन" eager sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <section class="section-tight">
@@ -30,48 +30,48 @@ Call or WhatsApp to book. Booking is confirmed after our reply.
         <div>
           <ul class="contact-list">
             <li>
-              <span class="label">Address</span>
+              <span class="label" data-hi="पता">Address</span>
               {SITE.name}<br />{SITE.addressLine}
             </li>
             <li>
-              <span class="label">Phone</span>
+              <span class="label" data-hi="फ़ोन">Phone</span>
               <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
             </li>
             <li>
               <span class="label">WhatsApp</span>
               <a href={generalWhatsappUrl} target="_blank" rel="noopener">
-                Message us on WhatsApp
+                <span data-hi="WhatsApp पर संदेश भेजें">Message us on WhatsApp</span>
               </a>
             </li>
             <li>
-              <span class="label">Hours</span>
-              Open 24 hours, every day
+              <span class="label" data-hi="समय">Hours</span>
+              <span data-hi="24 घंटे खुला, हर दिन">Open 24 hours, every day</span>
             </li>
             <li>
-              <span class="label">Parking</span>
-              Free parking at the property
+              <span class="label" data-hi="पार्किंग">Parking</span>
+              <span data-hi="जगह पर मुफ़्त पार्किंग">Free parking at the property</span>
             </li>
             <li>
-              <span class="label">Payment</span>
-              Cash, UPI and card
+              <span class="label" data-hi="भुगतान">Payment</span>
+              <span data-hi="नकद, UPI और कार्ड">Cash, UPI and card</span>
             </li>
           </ul>
         </div>
         <div>
-          <h2>Getting here</h2>
-          <p class="lede">
+          <h2 data-hi="यहाँ कैसे पहुँचें">Getting here</h2>
+          <p class="lede" data-hi="मीट मार्केट, मध्यम मार्ग, मानसरोवर।">
 Meet Market, Madhyam Marg, Mansarovar.
           </p>
           <div class="btn-row">
             <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
-              Get directions
+              <span data-hi="रास्ता देखें">Get directions</span>
             </a>
             <a class="btn btn-outline" href={mapsSearchUrl} target="_blank" rel="noopener">
-              Open in Google Maps
+              <span data-hi="Google Maps में खोलें">Open in Google Maps</span>
             </a>
           </div>
           <p class="muted-note">
-Arriving late? Call {SITE.phoneDisplay} first.
+<span data-hi="देर से आ रहे हैं? पहले कॉल करें">Arriving late? Call</span> {SITE.phoneDisplay}<span data-hi=""> first.</span>
           </p>
         </div>
       </div>

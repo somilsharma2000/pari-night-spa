@@ -20,7 +20,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <img
           class="hero-logo-static"
           src={SITE.logoPath}
-          alt={`${SITE.name} logo`}
+          alt={`${SITE.name} logo`} data-hi-alt={`${SITE.name} लोगो`}
           width="1254"
           height="1254"
           fetchpriority="high"
@@ -29,8 +29,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <div class="hero-copy">
         <p class="hero-place" data-hi="मानसरोवर, जयपुर | 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours.</p>
         <h1 id="hero-heading" data-hi="रात के किसी भी पहर, एक शांत घंटा">A quiet hour, any hour of the night</h1>
-        <p class="hero-sub">Meet Market, Madhyam Marg. Fixed prices, no bargaining.</p>
-        {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
+        <p class="hero-sub" data-hi="मीट मार्केट, मध्यम मार्ग। सूची की तय कीमतें।">Meet Market, Madhyam Marg. Fixed listed prices.</p>
+        {settings.todayNote && <p class="hero-sub" data-hi={settings.todayNoteHi || settings.todayNote}>{settings.todayNote}</p>}
         <div class="btn-row hero-actions">
           <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
           <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Directions</a>
@@ -38,39 +38,39 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       </div>
     </div>
     <div class="wrap">
-      <ul class="kpi-strip" aria-label="Key facts">
-        <li><strong>24 hours</strong><span data-hi="हर दिन खुला">Open every day</span></li>
+      <ul class="kpi-strip" aria-label="Key facts" data-hi-aria="मुख्य जानकारी">
+        <li><strong data-hi="24 घंटे">24 hours</strong><span data-hi="हर दिन खुला">Open every day</span></li>
         <li><strong>{minSpaPrice ? inr(minSpaPrice) : 'Fixed'}</strong><span data-hi="स्पा, 1 घंटा से शुरू">Spa from, 1 hour</span></li>
-        <li><strong>{inr(room.pricePerNight)}</strong><span data-hi="AC रूम / रात, टैक्स शामिल">AC room / night, {room.taxNote.toLowerCase()}</span></li>
+        <li><strong>{inr(room.pricePerNight)}</strong><span data-hi={`AC रूम / रात, ${room.taxNoteHi}`}>AC room / night, {room.taxNote.toLowerCase()}</span></li>
         <li><strong>{room.roomCount}</strong><span data-hi="AC रूम">AC rooms</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="paths-band" aria-label="Spa or stay">
+  <section class="paths-band" aria-label="Spa or stay" data-hi-aria="स्पा या ठहरना">
     <div class="wrap">
       <div class="paths">
         <article class="path">
           <IllustrativeFigure
             src={IMAGES.spaRoom}
             alt="Illustrative AI image of a calm spa treatment room with warm light"
-            label="Spa"
+            label="Spa" labelHi="स्पा"
           />
           <h2 class="overlap-head" data-hi="एक घंटा, कीमत तय">One hour,<br />price fixed</h2>
-          <p>{services.length} treatments, each 1 hour, each priced below.</p>
-          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa prices</a>
+          <p data-hi={`${services.length} ट्रीटमेंट, हर एक 1 घंटा, कीमतें नीचे दी हैं।`}>{services.length} treatments, each 1 hour, each priced below.</p>
+          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा कीमतें देखें">See spa prices</a>
         </article>
         <article class="path">
           <IllustrativeFigure
             src={IMAGES.hotelRoom}
             alt="Illustrative AI image of a neat AC hotel room with a double bed and TV"
-            label="Hotel"
+            label="Hotel" labelHi="होटल"
           />
           <h2 class="overlap-head" data-hi="रात के लिए AC रूम">AC room<br />for the night</h2>
-          <p>
+          <p data-hi={`${room.roomCount} AC रूम। चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}।`}>
             {room.roomCount} AC rooms. Check-in {room.checkIn}, check-out {room.checkOut}.
           </p>
-          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See room details</a>
+          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम की जानकारी देखें">See room details</a>
         </article>
       </div>
     </div>
@@ -80,15 +80,15 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     activeOffers.length > 0 && (
       <section class="offers" aria-labelledby="offers-heading">
         <div class="wrap">
-          <h2 id="offers-heading">Offers</h2>
+          <h2 id="offers-heading" data-hi="ऑफ़र">Offers</h2>
           {activeOffers.map((offer) => (
             <div class="offer-row">
-              <span class="offer-title">{offer.title}</span>
+              <span class="offer-title" data-hi={offer.titleHi || offer.title}>{offer.title}</span>
               <span class="offer-price">{inr(offer.price)}</span>
               <span>
                 {offer.startDate} to {offer.endDate}
               </span>
-              <p class="offer-terms">{offer.terms}</p>
+              <p class="offer-terms" data-hi={offer.termsHi || offer.terms}>{offer.terms}</p>
             </div>
           ))}
         </div>
@@ -101,7 +101,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <div class="menu-side">
         <h2 id="menu-heading" data-hi="ट्रीटमेंट और कीमतें">Treatments<br />&amp; prices</h2>
         <hr class="rule" />
-        <p class="lede">Every session is 1 hour. Booking is confirmed after our reply.</p>
+        <p class="lede" data-hi="हर सत्र 1 घंटे का है। बुकिंग हमारे जवाब के बाद तय होती है।">Every session is 1 hour. Booking is confirmed after our reply.</p>
         <IllustrativeFigure
           src={IMAGES.spaDetail}
           alt="Illustrative AI image of rolled spa towels, stones and frangipani flowers"
@@ -110,8 +110,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <div>
         <PriceMenu />
         <p class="menu-foot">
-          Full details on the <a href={`${import.meta.env.BASE_URL}spa/`}>Spa page</a>.
-          Payment by cash, UPI or card.
+          <span data-hi="पूरी जानकारी">Full details on the</span> <a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा पेज पर">Spa page</a>.
+          <span data-hi="भुगतान नकद, UPI या कार्ड से।">Payment by cash, UPI or card.</span>
         </p>
       </div>
     </div>
@@ -125,17 +125,17 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <IllustrativeFigure
           src={IMAGES.reception}
           alt="Illustrative AI image of a warm hotel reception lounge at night"
-          label="Reception"
+          label="Reception" labelHi="रिसेप्शन"
         />
         <div>
           <h2 id="visit-heading" data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</h2>
           <hr class="rule" />
-          <p class="lede">{SITE.addressLine}. Open 24 hours, free parking.</p>
+          <p class="lede"><span>{SITE.addressLine}.</span> <span data-hi="24 घंटे खुला, मुफ़्त पार्किंग।">Open 24 hours, free parking.</span></p>
           <div class="btn-row">
-            <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
+            <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">
               Get directions
             </a>
-            <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`}>Contact details</a>
+            <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क जानकारी">Contact details</a>
           </div>
         </div>
       </div>
@@ -147,13 +147,13 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     photos.length > 0 && (
       <section aria-labelledby="photos-heading" class="section-flush">
         <div class="wrap">
-          <h2 id="photos-heading">Photos from the property</h2>
+          <h2 id="photos-heading" data-hi="जगह की असली फ़ोटो">Photos from the property</h2>
           <hr class="rule" />
           <div class="gallery-grid">
             {photos.slice(0, 6).map((photo) => (
               <figure>
-                <img src={photo.image} alt={photo.alt} width="1200" height="900" loading="lazy" />
-                <figcaption>{photo.category}</figcaption>
+                <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" />
+                <figcaption data-hi={photo.categoryHi || photo.category}>{photo.category}</figcaption>
               </figure>
             ))}
           </div>
@@ -172,13 +172,13 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         {
           faqs.slice(0, 4).map((faq) => (
             <div class="faq-item">
-              <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
+              <h3 data-hi={faq.questionHi ?? faq.question}>{faq.question}</h3>
+              <p data-hi={faq.answerHi ?? faq.answer}>{faq.answer}</p>
             </div>
           ))
         }
       </div>
-      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}faq/`}>All questions</a>
+      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}faq/`} data-hi="सारे सवाल">All questions</a>
     </div>
   </section>
 </BaseLayout>

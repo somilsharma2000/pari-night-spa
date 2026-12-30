@@ -4,7 +4,7 @@ import { inr, whatsappUrl, SITE, IMAGES } from '../config/site';
 import IllustrativeFigure from './IllustrativeFigure.astro';
 
 const roomWhatsapp = whatsappUrl(
-  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability.`,
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability. Arrival date/time and number of guests: `,
 );
 const { showImage = true } = Astro.props;
 ---
@@ -17,41 +17,41 @@ const { showImage = true } = Astro.props;
         <IllustrativeFigure
           src={IMAGES.hotelRoom}
           alt="Illustrative AI image of a neat AC hotel room with a double bed and TV"
-          label="AC Room"
+          label="AC Room" labelHi="AC रूम"
         />
         )}
-        <h2 id="hotel-heading">{room.roomCount} AC rooms in Mansarovar</h2>
+        <h2 id="hotel-heading" data-hi={`मानसरोवर में ${room.roomCount} AC रूम`}>{room.roomCount} AC rooms in Mansarovar</h2>
         <p class="hotel-price">
-          {inr(room.pricePerNight)} <small>per night, {room.taxNote.toLowerCase()}</small>
+          {inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small>
         </p>
-        <p class="lede">
+        <p class="lede" data-hi={`चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। 24 घंटे खुला। यात्रा से पहले कॉल या WhatsApp करके रूम तय करें।`}>
           Check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
           Call or WhatsApp to confirm a room before you travel.
         </p>
         <ul class="trust-chips">
-          <li>Open 24 hours</li>
-          <li>Free parking</li>
-          <li>Free Wi-Fi</li>
-          <li>Couples welcome with valid ID</li>
+          <li data-hi="24 घंटे खुला">Open 24 hours</li>
+          <li data-hi="मुफ़्त पार्किंग">Free parking</li>
+          <li data-hi="मुफ़्त Wi-Fi">Free Wi-Fi</li>
+          <li data-hi="वैध ID के साथ कपल्स का स्वागत है">Couples welcome with valid ID</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
-            Book a room on WhatsApp
+            <span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span>
           </a>
-          <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+          <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span> {SITE.phoneDisplay}</a>
         </div>
       </div>
       <div>
         <ul class="spec-list">
-          <li><span>Rooms</span><span>{room.roomCount} AC rooms</span></li>
-          <li><span>Price</span><span>{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</span></li>
-          <li><span>Check-in</span><span>{room.checkIn}</span></li>
-          <li><span>Check-out</span><span>{room.checkOut}</span></li>
+          <li><span data-hi="रूम">Rooms</span><span data-hi={`${room.roomCount} AC रूम`}>{room.roomCount} AC rooms</span></li>
+          <li><span data-hi="कीमत">Price</span><span data-hi={`${inr(room.pricePerNight)} / रात, ${room.taxNoteHi}`}>{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</span></li>
+          <li><span data-hi="चेक-इन">Check-in</span><span>{room.checkIn}</span></li>
+          <li><span data-hi="चेक-आउट">Check-out</span><span>{room.checkOut}</span></li>
           {room.amenities.map((item, i) => (
-            <li><span>{i === 0 ? 'Included' : ''}</span><span>{item}</span></li>
+            <li><span data-hi={i === 0 ? 'शामिल है' : ''}>{i === 0 ? 'Included' : ''}</span><span data-hi={room.amenitiesHi?.[i] ?? item}>{item}</span></li>
           ))}
           {room.rules.map((item, i) => (
-            <li><span>{i === 0 ? 'Please note' : ''}</span><span>{item}</span></li>
+            <li><span data-hi={i === 0 ? 'ध्यान दें' : ''}>{i === 0 ? 'Please note' : ''}</span><span data-hi={room.rulesHi?.[i] ?? item}>{item}</span></li>
           ))}
         </ul>
       </div>

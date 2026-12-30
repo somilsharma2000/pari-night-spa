@@ -9,18 +9,18 @@ import { SITE } from '../config/site';
   path="/privacy-policy/"
 >
   <div class="wrap page-head">
-    <h1>Privacy policy</h1>
+    <h1 data-hi="गोपनीयता नीति">Privacy policy</h1>
     <hr class="rule" />
   </div>
   <section class="section-tight">
     <div class="wrap prose">
-      <p>
+      <p data-hi={`यह नीति ${SITE.name}, ${SITE.addressLine} की वेबसाइट के लिए है। यह सरल भाषा में है, वेबसाइट जो सच में करती है उसी के अनुसार।`}>
         This policy covers the website of {SITE.name}, {SITE.addressLine}.
         It is written plainly, to match what this website actually does.
       </p>
 
-      <h2>What this website collects</h2>
-      <p>
+      <h2 data-hi="यह वेबसाइट क्या जानकारी लेती है">What this website collects</h2>
+      <p data-hi="इस वेबसाइट पर कोई बुकिंग फ़ॉर्म, खाता या भुगतान पेज नहीं है। इसे देखने पर आपका नाम, फ़ोन नंबर या कोई निजी जानकारी नहीं माँगी जाती। वेबसाइट होस्ट सुरक्षा के लिए सामान्य सर्वर लॉग (जैसे IP पता और ब्राउज़र प्रकार) रख सकता है, जैसा अधिकतर वेबसाइटें करती हैं।">
         This website has no booking form, no account and no payment page.
         Browsing it does not ask you for your name, phone number or any
         other personal detail. The website host may keep standard server
@@ -28,8 +28,8 @@ import { SITE } from '../config/site';
         reliability, as most websites do.
       </p>
 
-      <h2>When you contact us</h2>
-      <p>
+      <h2 data-hi="जब आप संपर्क करते हैं">When you contact us</h2>
+      <p data-hi="यदि आप कॉल या WhatsApp संदेश करते हैं, तो जो जानकारी आप साझा करते हैं वह हमें मिलती है, जैसे आपका फ़ोन नंबर, चाही गई सेवा या रूम, और आने का समय। WhatsApp संदेश WhatsApp की अपनी गोपनीयता नीति के तहत भी आते हैं। बुकिंग के समय कृपया तय करें कि आपकी जानकारी कैसे उपयोग होगी और कितने समय रखी जाएगी।">
         If you call or message on WhatsApp, the details you choose to
         share are received, for example your phone number, the service
         or room you want, and your arrival time. WhatsApp messages are
@@ -38,14 +38,14 @@ import { SITE } from '../config/site';
         kept.
       </p>
 
-      <h2>ID at check-in</h2>
-      <p>
+      <h2 data-hi="चेक-इन पर ID">ID at check-in</h2>
+      <p data-hi="होटल चेक-इन पर वैध ID ज़रूरी है। कृपया चेक-इन पर तय करें कि ID की जानकारी कैसे दर्ज और रखी जाती है।">
         Valid ID is required at hotel check-in. Please confirm at
         check-in how ID details are recorded and kept.
       </p>
 
-      <h2>Google Maps on this website</h2>
-      <p>
+      <h2 data-hi="इस वेबसाइट पर Google Maps">Google Maps on this website</h2>
+      <p data-hi="होम और संपर्क पेज पर Google Map दिखता है ताकि आप हमें ढूँढ सकें। वह मैप लोड होने पर Google को आपका IP पता मिल सकता है और वह अपनी कुकी रख सकता है, Google की गोपनीयता नीति के तहत। यदि आप इसे लोड नहीं करना चाहते, तो रास्ता बटन दबाएँ, जो दबाने पर ही Google Maps खोलता है।">
         The home and contact pages show an embedded Google Map so you can
         find us. Loading that map lets Google receive your IP address and
         set its own cookies, under Google's privacy policy. If you prefer
@@ -53,9 +53,9 @@ import { SITE } from '../config/site';
         Google Maps only when you tap it.
       </p>
 
-      <h2>Questions</h2>
+      <h2 data-hi="सवाल">Questions</h2>
       <p>
-        For any privacy question, call or WhatsApp {SITE.phoneDisplay}.
+        <span data-hi="गोपनीयता के किसी सवाल के लिए कॉल या WhatsApp करें">For any privacy question, call or WhatsApp</span> {SITE.phoneDisplay}.
       </p>
     </div>
   </section>

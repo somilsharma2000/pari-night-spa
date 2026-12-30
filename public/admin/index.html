@@ -7,14 +7,12 @@
     <title>Pari Night Spa and Hotel — Website Admin</title>
   </head>
   <body>
-    <!-- Sveltia CMS (reads the same config.yml as Decap), loaded from the unpkg CDN.
-         CDN note: if unpkg is down, /admin will not load (the public
-         website is unaffected). To remove that dependency, download the
-         pinned decap-cms.js and serve it from this folder instead.
-         Update deliberately, test after updating.
-         Login uses a GitHub account with write access to the website repo.
-         See README.md: an OAuth proxy (Cloudflare Worker) must be configured
-         before this login works on the live domain. -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!-- Sveltia CMS, version PINNED (update deliberately, test login
+         after updating). Reads public/admin/config.yml (Decap format).
+         Login: GitHub fine-grained token sign-in, no OAuth proxy needed.
+         Exact owner test steps: README.md, "Admin login".
+         If unpkg is down, /admin will not load; the public website is
+         unaffected. -->
+    <script src="https://unpkg.com/@sveltia/cms@5.27.1/dist/sveltia-cms.js"></script>
   </body>
 </html>

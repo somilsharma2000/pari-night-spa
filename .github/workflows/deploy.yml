@@ -28,6 +28,7 @@ jobs:
         env:
           BASE_PATH: /pari-night-spa
           SITE_URL: https://somilsharma2000.github.io
+          SITE_NOINDEX: '1'
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

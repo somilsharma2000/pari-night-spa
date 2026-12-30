@@ -1,21 +1,33 @@
 ---
-import { ILLUSTRATIVE_CAPTION } from '../config/site';
+import { ILLUSTRATIVE_CAPTION, ILLUSTRATIVE_CAPTION_HI } from '../config/site';
 
 interface Props {
   src: string;
   alt: string;
   label?: string;
+  labelHi?: string;
   class?: string;
   eager?: boolean;
   shortCaption?: boolean;
+  sizes?: string;
 }
-const { src, alt, label, class: className = '', eager = false, shortCaption = false } = Astro.props;
+const { src, alt, label, labelHi, class: className = '', eager = false, shortCaption = false, sizes } = Astro.props;
+// Responsive variants (480/800/1200w) exist for the AI illustrative
+// images; phones download the small file, not the full 1600px one.
+const isAiImage = src.includes('/images/ai/') && src.endsWith('.webp');
+const srcset = isAiImage
+  ? [480, 800, 1200].map((w) => `${src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`).join(', ') +
+    `, ${src} 1600w`
+  : undefined;
 ---
 
 <figure class={`illus-figure ${className}`}>
   <img
     src={src}
+    srcset={srcset}
+    sizes={isAiImage ? (sizes ?? '(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 560px') : undefined}
     alt={alt}
+    data-hi-alt={alt.replace('Illustrative AI image', 'उदाहरण AI तस्वीर')}
     width="1600"
     height="900"
     loading={eager ? 'eager' : 'lazy'}
@@ -23,7 +35,9 @@ const { src, alt, label, class: className = '', eager = false, shortCaption = fa
     fetchpriority={eager ? 'high' : undefined}
   />
   <figcaption>
-    {label && <span class="illus-label">{label}</span>}
-    <span class="illus-note">{shortCaption ? 'Illustrative image' : ILLUSTRATIVE_CAPTION}</span>
+    {label && <span class="illus-label" data-hi={labelHi ?? label}>{label}</span>}
+    <span class="illus-note" data-hi={shortCaption ? 'केवल उदाहरण तस्वीर' : ILLUSTRATIVE_CAPTION_HI}>
+      {shortCaption ? 'Illustrative image' : ILLUSTRATIVE_CAPTION}
+    </span>
   </figcaption>
 </figure>

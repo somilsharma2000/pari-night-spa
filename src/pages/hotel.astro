@@ -7,7 +7,7 @@ import { room, faqs, photos, minSpaPrice } from '../data/content';
 
 const roomPhotos = photos.filter((p) => /room|hotel|stay/i.test(p.category));
 const roomWhatsapp = whatsappUrl(
-  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability.`,
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability. Arrival date/time and number of guests: `,
 );
 ---
 
@@ -17,22 +17,22 @@ const roomWhatsapp = whatsappUrl(
   path="/hotel/"
 >
   <div class="wrap page-head">
-    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Rooms</p>
-    <h1>Stay in Mansarovar, Jaipur</h1>
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="रूम">Rooms</span></p>
+    <h1 data-hi="मानसरोवर, जयपुर में ठहरें">Stay in Mansarovar, Jaipur</h1>
     <hr class="rule" />
-    <p class="lede">
+    <p class="lede" data-hi={`${room.roomCount} AC रूम, ${inr(room.pricePerNight)} प्रति रात, ${room.taxNoteHi}। 24 घंटे खुला।`}>
       {room.roomCount} AC rooms, {inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}. Open 24 hours.
     </p>
     <div class="btn-row">
       <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
-        Book a room on WhatsApp
+        <span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span>
       </a>
-      <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span> {SITE.phoneDisplay}</a>
     </div>
   </div>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.hotelRoom} alt="Illustrative AI image of a neat AC hotel room with a double bed and TV" label="AC Room" eager />
+    <IllustrativeFigure src={IMAGES.hotelRoom} alt="Illustrative AI image of a neat AC hotel room with a double bed and TV" label="AC Room" labelHi="AC रूम" eager sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <HotelBlock showImage={false} />
@@ -41,13 +41,13 @@ const roomWhatsapp = whatsappUrl(
     roomPhotos.length > 0 && (
       <section aria-labelledby="room-photos-heading">
         <div class="wrap">
-          <h2 id="room-photos-heading">Room photos</h2>
+          <h2 id="room-photos-heading" data-hi="रूम की फ़ोटो">Room photos</h2>
           <hr class="rule" />
           <div class="gallery-grid">
             {roomPhotos.map((photo) => (
               <figure>
-                <img src={photo.image} alt={photo.alt} width="1200" height="900" loading="lazy" />
-                <figcaption>{photo.category}</figcaption>
+                <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" />
+                <figcaption data-hi={photo.categoryHi || photo.category}>{photo.category}</figcaption>
               </figure>
             ))}
           </div>
@@ -58,49 +58,49 @@ const roomWhatsapp = whatsappUrl(
 
   <section aria-labelledby="stay-booking-heading">
     <div class="wrap">
-      <h2 id="stay-booking-heading">How booking works</h2>
+      <h2 id="stay-booking-heading" data-hi="बुकिंग कैसे होती है">How booking works</h2>
       <hr class="rule" />
       <ol class="steps">
         <li>
-          <h3>Ask on WhatsApp or call</h3>
-          <p>Tell us your arrival date and time.</p>
+          <h3 data-hi="WhatsApp पर पूछें या कॉल करें">Ask on WhatsApp or call</h3>
+          <p data-hi="अपनी आने की तारीख़ और समय बताएँ।">Tell us your arrival date and time.</p>
         </li>
         <li>
-          <h3>We confirm</h3>
-          <p>A room is booked only after a reply confirms it. Check-in is {room.checkIn}.</p>
+          <h3 data-hi="हम पुष्टि करते हैं">We confirm</h3>
+          <p data-hi={`रूम तभी बुक माना जाता है जब जवाब में पुष्टि हो। चेक-इन ${room.checkIn} है।`}>A room is booked only after a reply confirms it. Check-in is {room.checkIn}.</p>
         </li>
         <li>
-          <h3>Check in with ID</h3>
-          <p>Valid ID is required at check-in. Couples are welcome with valid ID. Pay by cash, UPI or card.</p>
+          <h3 data-hi="ID के साथ चेक-इन करें">Check in with ID</h3>
+          <p data-hi="चेक-इन पर वैध ID ज़रूरी है। वैध ID के साथ कपल्स का स्वागत है। भुगतान नकद, UPI या कार्ड से करें।">Valid ID is required at check-in. Couples are welcome with valid ID. Pay by cash, UPI or card.</p>
         </li>
       </ol>
       <div class="btn-row btn-row-spaced">
         <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
-          Get directions
+          <span data-hi="रास्ता देखें">Get directions</span>
         </a>
-        <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`}>Contact details</a>
+        <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क जानकारी">Contact details</a>
       </div>
     </div>
   </section>
 
   <section class="cross-sell" aria-labelledby="hotel-cross-heading">
     <div class="wrap">
-      <h2 id="hotel-cross-heading">Spa in Mansarovar, from {minSpaPrice ? inr(minSpaPrice) : ''} for 1 hour</h2>
-      <p class="lede">Treatments at fixed prices, open 24 hours. Book a session on WhatsApp before or during your stay.</p>
-      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa treatments and prices in Mansarovar</a>
+      <h2 id="hotel-cross-heading" data-hi={`मानसरोवर में स्पा, 1 घंटे के लिए ${minSpaPrice ? inr(minSpaPrice) : ''} से शुरू`}>Spa in Mansarovar, from {minSpaPrice ? inr(minSpaPrice) : ''} for 1 hour</h2>
+      <p class="lede" data-hi="तय कीमतों पर ट्रीटमेंट, 24 घंटे खुला। ठहरने से पहले या दौरान WhatsApp पर सत्र बुक करें।">Treatments at fixed prices, open 24 hours. Book a session on WhatsApp before or during your stay.</p>
+      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`} data-hi="मानसरोवर में स्पा ट्रीटमेंट और कीमतें देखें">See spa treatments and prices in Mansarovar</a>
     </div>
   </section>
 
   <section aria-labelledby="hotel-faq-heading" class="section-flush">
     <div class="wrap">
-      <h2 id="hotel-faq-heading">Stay questions</h2>
+      <h2 id="hotel-faq-heading" data-hi="ठहरने के सवाल">Stay questions</h2>
       <hr class="rule" />
       <div class="faq-list">
         {
           faqs.slice(2, 6).map((faq) => (
             <div class="faq-item">
-              <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
+              <h3 data-hi={faq.questionHi ?? faq.question}>{faq.question}</h3>
+              <p data-hi={faq.answerHi ?? faq.answer}>{faq.answer}</p>
             </div>
           ))
         }

@@ -7,19 +7,19 @@ import { inr, whatsappUrl, SITE } from '../config/site';
   {
     services.map((service) => (
       <li>
-        <span class="menu-name">{service.name}</span>
-        <p class="menu-meta">{service.description} {service.durationMinutes} minutes.</p>
+        <span class="menu-name" data-hi={service.nameHi ?? service.name}>{service.name}</span>
+        <p class="menu-meta"><span data-hi={service.descriptionHi ?? service.description}>{service.description}</span> <span data-hi={`${service.durationMinutes} मिनट।`}>{service.durationMinutes} minutes.</span></p>
         <span class="menu-side-col">
           <span class="menu-price">{inr(service.price)}</span>
           <a
             class="menu-book"
             href={whatsappUrl(
-              `Hello ${SITE.name}, I want to book ${service.name} (${service.durationMinutes} minutes, ${inr(service.price)}). Please confirm availability.`,
+              `Hello ${SITE.name}, I want to book ${service.name} (${service.durationMinutes} minutes, ${inr(service.price)}). Please confirm availability. My preferred time is: `,
             )}
             target="_blank"
             rel="noopener"
           >
-            Book on WhatsApp
+            <span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span>
           </a>
         </span>
       </li>

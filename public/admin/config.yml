@@ -1,40 +1,31 @@
-# Decap CMS configuration — Pari Night Spa and Hotel
-#
-# TODO (required before admin login works):
-#   1. Replace OWNER/parinightspa-website below with the real GitHub
-#      repository (owner/repo) once the user has created it.
-#   2. Set base_url / auth_endpoint to the deployed OAuth proxy
-#      (Cloudflare Worker). See README.md, "Admin login reality".
-# Until both are done, /admin loads but GitHub login will not complete.
-# That is expected at this stage — no account or password is stored here.
+# Sveltia CMS configuration (Decap format) — Pari Night Spa and Hotel
+# Repo is set below. Login is GitHub fine-grained token sign-in inside
+# Sveltia — no OAuth proxy needed. Exact owner test steps and token
+# scope: README.md, "Admin login". Never paste the token in chat.
 
 backend:
   name: github
   repo: somilsharma2000/pari-night-spa
   branch: main
-  # TODO: uncomment and set after deploying the OAuth proxy Worker:
-  # base_url: https://YOUR-OAUTH-WORKER.workers.dev
-  # auth_endpoint: auth
 
 # Uploaded photos land in the repo and are served from the site.
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
-# Show the live site link in the admin.
-site_url: https://parinightspa.online
-display_url: https://parinightspa.online
+# Admin "view site" link. Points at the current live preview; change
+# both to https://parinightspa.online when the domain goes live.
+site_url: https://somilsharma2000.github.io/pari-night-spa
+display_url: https://somilsharma2000.github.io/pari-night-spa
 
 # NOTE: Business name, address, phone, logo and schema are intentionally
 # NOT editable here. They are locked in src/config/site.ts so an admin
 # edit can never break name/address/phone consistency with Google.
 #
-# EDITORIAL WORKFLOW DECISION (Phase 1): manager-only editing, so
-# publish_mode stays simple (publish = live after rebuild). If the owner
-# later edits directly, switch to editorial_workflow (draft -> review ->
-# publish) and protect the main branch first. See README.
+# Manager-only editing; publish = live after rebuild. Do NOT set
+# editorial_workflow: Sveltia file collections do not support it.
 #
 # ADD/DELETE LOCK: services and rooms use allow_add/allow_remove: false.
-# Decap cannot fully lock a list (a determined editor with repo access
+# The CMS cannot fully lock a list (a determined editor with repo access
 # can still edit JSON), so scripts/validate-content.mjs also fails the
 # build unless there are exactly 7 services and 1 room type — a bad
 # publish then never replaces the live site.
@@ -108,6 +99,7 @@ collections:
                 widget: string
                 default: Tax included
                 hint: Shown everywhere the room price appears, including WhatsApp messages. Keep it short and true, e.g. "Tax included".
+              - { name: taxNoteHi, label: Tax note (Hindi), widget: string, required: false, hint: 'Hindi version, e.g. टैक्स शामिल. Keep both notes meaning the same.' }
               - { name: roomCount, label: Number of rooms, widget: number, value_type: int, min: 1 }
               - { name: checkIn, label: Check-in time, widget: string, default: '11 AM' }
               - { name: checkOut, label: Check-out time, widget: string, default: '11 AM' }
@@ -139,6 +131,10 @@ collections:
                 label: Photo
                 widget: image
                 hint: Real photos of the property only — no stock or AI images. Landscape, well-lit, each photo under ~300 KB so the site stays fast on mobile data.
+              - name: altHi
+                label: Photo description (Hindi, optional)
+                widget: string
+                required: false
               - name: alt
                 label: Photo description (alt text)
                 widget: string
@@ -147,6 +143,7 @@ collections:
                 label: Category
                 widget: select
                 options: [Spa, Rooms, Reception, Exterior]
+              - { name: categoryHi, label: Category (Hindi, optional), widget: string, required: false }
               - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
               - name: consentConfirmed
                 label: I confirm this photo is ours and anyone visible has consented
@@ -169,10 +166,12 @@ collections:
             hint: The main FAQs (prices, phone, address, check-in, ID, parking, payment, booking) are generated automatically from the price data — they are NOT edited here, so they can never go stale. Add only NEW questions here, and do not repeat prices or the phone number in answers.
             fields:
               - { name: question, label: Question, widget: string }
+              - { name: questionHi, label: Question (Hindi), widget: string, required: false }
               - name: answer
                 label: Answer
                 widget: text
                 hint: Plain text, factual only. No prices, phone numbers or promises that are not confirmed.
+              - { name: answerHi, label: Answer (Hindi), widget: text, required: false }
               - { name: active, label: Show on website, widget: boolean, default: true }
               - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
 
@@ -191,6 +190,7 @@ collections:
             hint: Genuine offers only, with real dates and terms. No inflated "MRP" or fake discounts. IMPORTANT — expiry hides an offer only when the site rebuilds, so a scheduled daily rebuild must be running (see README, "Offers"). Until then, switch an expired offer off here manually.
             fields:
               - { name: title, label: Offer title, widget: string }
+              - { name: titleHi, label: Offer title (Hindi), widget: string, required: false }
               - name: price
                 label: Offer price (₹)
                 widget: number
@@ -199,6 +199,7 @@ collections:
               - { name: startDate, label: Start date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
               - { name: endDate, label: End date (required), widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
               - { name: terms, label: Terms, widget: text }
+              - { name: termsHi, label: Terms (Hindi), widget: text, required: false }
               - { name: active, label: Show on website, widget: boolean, default: true }
 
   - name: settings
@@ -218,3 +219,5 @@ collections:
             label: Note under home-page headline
             widget: string
             required: false
+          - { name: announcementTextHi, label: Announcement text (Hindi), widget: string, required: false }
+          - { name: todayNoteHi, label: Note under headline (Hindi), widget: string, required: false }

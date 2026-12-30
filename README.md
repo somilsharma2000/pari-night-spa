@@ -5,20 +5,25 @@ Static website for **Pari Night Spa and Hotel**, Mansarovar, Jaipur
 tap-to-call and WhatsApp click-to-chat. No booking engine, no payment
 gateway, no database.
 
-**Status:** local codebase only. Nothing is deployed, no GitHub account has
-been created, no DNS has been changed. Those steps are listed below and are
-done by the account owner himself.
+**Status:** live preview on GitHub Pages
+(https://somilsharma2000.github.io/pari-night-spa/, repo
+`somilsharma2000/pari-night-spa`, push to `main` auto-deploys).
+Real domain `parinightspa.online` is not live yet (Hostinger access
+pending). Google Safe Browsing shows a red warning on the github.io
+host; incorrect-warning reports were submitted 31 Dec 2026, Google
+review pending. Do not share the preview link with customers until
+the warning clears or the domain is live.
 
 ## Stack
 
 | Part | Choice | Version |
 |---|---|---|
-| Framework | Astro (static output; only JS is the small hero-animation script on the home page) | 7.5.4 |
+| Framework | Astro (static output; small inline scripts only) | 7.5.4 |
 | Sitemap | @astrojs/sitemap | 3.7.8 |
-| Admin / CMS | Decap CMS at `/admin` (git-based, no database) | 3.20.0 (pinned in `public/admin/index.html`) |
+| Admin / CMS | Sveltia CMS at `/admin` (git-based, Decap-format config, no database) | 5.27.1 (pinned in `public/admin/index.html`) |
 | Fonts | Cormorant Garamond (headlines) + Inter (body), self-hosted via Fontsource | 6.0.1 |
-| Hosting (planned) | Cloudflare Pages | — |
-| Repo (planned) | Private GitHub repo | — |
+| Hosting | GitHub Pages preview now; real domain later (Hostinger DNS) |
+| Repo | `somilsharma2000/pari-night-spa` (public, for Pages) |
 | Domain | parinightspa.online (registered at Hostinger) | — |
 
 ## Run locally
@@ -59,9 +64,9 @@ Do not recolour, redraw or crop it.
 ## Design — rich black + gold, mobile-first
 
 The design identity comes from the exact logo: deep black ground
-(`#050505`), charcoal sections (`#12100d`), gold serif typography
+(`#050505`), charcoal sections (`#14110d`), gold serif typography
 (Cormorant Garamond headlines, gold `#e9c46a`), cream body text
-(`#f3ead8`), hairline gold rules, generous spacing. No pill badges, no
+(`#f3ead8`), hairline gold rules, generous spacing. Trust chips are the only pills; no
 generic cards, no gradient spam, no emoji icons, no fluff copy.
 `src/styles/global.css` is written mobile-first: base styles are the
 390px phone design, `min-width` queries widen it for laptop. Sticky
@@ -74,177 +79,91 @@ on the gold button 10.2:1, white on WhatsApp green 6.5:1, light-green
 WhatsApp link text on black 9.6:1. If colours ever change, recompute
 before shipping — gold on black must stay light enough.
 
-**Hero logo animation:** the home-page hero shows the logo animation
-loop in a black panel. Headline, starting prices and Call/WhatsApp
-buttons are visible and tappable from the first second — the animation
-never blocks them and there is no splash screen.
+**Hero logo:** static exact logo, no animation (owner rejected the
+grow/shrink logo animation). Headline, KPI prices and Call/WhatsApp
+buttons are visible and tappable from the first second.
 
-- Files: `public/videos/pari-night-spa-hero-loop-1600.mp4` (original
-  1600×900, 5s, 521 KB, desktop) and
-  `public/videos/pari-night-spa-hero-loop-960.mp4` (960×540, 5s,
-  200 KB, phones). Paths are locked in `src/config/site.ts`.
-- Behaviour (small inline script in `src/pages/index.astro`): muted,
-  loop, playsinline. Two separate things use the exact logo file:
-  (1) a static `<img>` fallback that is visible from the first second
-  and shown whole and uncropped (`object-fit: contain`), and (2) the
-  `<video>` element's own poster, written literally in the markup as
-  `poster="/images/pari-night-spa-logo-final.jpg"` — the same exact
-  file. The video itself is also `object-fit: contain` on a black
-  background (mobile and desktop), so the whole 16:9 animation shows
-  with black bars instead of any side crop. The video file is not
-  downloaded until the hero is in view (`preload="none"`, no `src` in
-  the markup; the script sets `src` on the first
-  IntersectionObserver hit, with a 1-second timeout fallback if
-  IntersectionObserver is unsupported); the script sets
-  `v.muted = true` before every `play()`; the video fades in only
-  after `play()` succeeds; it pauses when scrolled off-screen or the
-  tab is hidden; visitors with `prefers-reduced-motion`, Save-Data or
-  a 2G connection keep the static exact logo and download no video at
-  all.
-- Do not replace the animation with a recoloured/redrawn logo, and do
-  not make the hero wait for the video.
+## Admin login (Sveltia, token sign-in — owner test pending)
 
-## Admin login reality (read before promising anything)
+`/admin` uses Sveltia CMS (pinned 5.27.1) reading
+`public/admin/config.yml`, repo `somilsharma2000/pari-night-spa`.
+Login is **GitHub fine-grained token sign-in** inside Sveltia — no
+OAuth proxy, no Netlify Identity. Login has NOT been verified yet;
+the owner test below is the gate. Never paste the token in chat,
+WhatsApp or email.
 
-- Decap CMS editors log in with a **GitHub account** that has write access
-  to the website repository. There is no safe "email + password only" admin
-  for a new Decap setup (Netlify Identity / Git Gateway is deprecated for
-  new setups).
-- Because the site is hosted on Cloudflare Pages (not Netlify), GitHub
-  login needs a small **OAuth proxy**: a Cloudflare Worker that holds the
-  GitHub OAuth app secret (for example the open-source `decap-proxy`
-  Worker). Steps when deploying:
-  1. In GitHub: Settings → Developer settings → OAuth Apps → New OAuth App.
-     Homepage URL `https://parinightspa.online`, authorization callback
-     URL = the Worker's callback URL (per the proxy's instructions).
-  2. Deploy the Worker on Cloudflare with the OAuth Client ID and Client
-     Secret stored as Worker secrets — never in this repo.
-  3. In `public/admin/config.yml`, uncomment `base_url` and
-     `auth_endpoint` and set them to the Worker URL.
-- Until the repo name is set in `config.yml` **and** the OAuth proxy is
-  deployed, `/admin` loads but login will not complete. That is expected.
-- Practical model: the manager edits content; the owner sends changes on
-  WhatsApp. Owner self-editing only after he has his own GitHub account
-  with 2FA and has passed a phone-edit test.
-- **Editorial workflow decision (Phase 1): manager-only editing**, so
-  Decap `publish_mode` stays simple (Publish = live after rebuild). If
-  the owner later edits directly, first protect the `main` branch on
-  GitHub, then set `publish_mode: editorial_workflow` in
-  `public/admin/config.yml` so edits go draft → review → publish.
-- **Add/delete lock:** the services and rooms lists use Decap
-  `allow_add: false` / `allow_remove: false`, and service duration is a
-  hidden field fixed at 60 minutes. Decap alone cannot fully lock a list
-  (repo write access = JSON access), so `scripts/validate-content.mjs`
-  runs before every build and in CI: it fails the build unless there are
-  exactly 7 services (60 minutes each) and 1 room type, gallery consent
-  is ticked, and no wrong phone / small-p name / forbidden term appears.
-  A failed build never replaces the live site.
-- **Decap CDN note:** `/admin` loads Decap from the unpkg CDN (pinned
-  version). If unpkg is down, only `/admin` is affected. To remove the
-  dependency, download the pinned `decap-cms.js` into `public/admin/`
-  and point the script tag at it.
-- Every publish in admin = one git commit = full history and easy rollback.
+**Exact owner test steps (5 minutes, laptop):**
 
-## GitHub steps — the user does these himself
+1. Open https://github.com/settings/personal-access-tokens/new
+   (signed in as the repo owner account).
+2. Token name: `Pari website admin`. Expiration: 90 days.
+3. Repository access: **Only select repositories** ->
+   `somilsharma2000/pari-night-spa`.
+4. Permissions -> Repository permissions -> **Contents: Read and
+   write**. Nothing else.
+5. Generate token, copy it once (GitHub shows it only once).
+6. Open https://somilsharma2000.github.io/pari-night-spa/admin/
+   and choose **Sign in with token**; paste the token there only.
+7. Write test (proves write access): edit the announcement text
+   and publish; wait for the GitHub Pages deploy
+   (Actions tab, ~1-2 minutes), reload the live site and confirm
+   the change. Then revert it the same way.
+8. Report only pass/fail. If it fails, note the exact error text
+   (never the token).
 
-No account, password or recovery code is created or held by anyone else.
+- **Add/delete lock:** services/rooms lists use `allow_add: false` /
+  `allow_remove: false`, duration hidden at 60 minutes.
+  `scripts/validate-content.mjs` runs before every build: exactly 7
+  services (60 minutes each), 1 room type, gallery consent ticked,
+  no wrong phone / small-p name / forbidden term. A failed build
+  never replaces the live site.
+- **CDN note:** `/admin` loads pinned Sveltia from unpkg. If unpkg
+  is down, only `/admin` is affected. Update the pin deliberately
+  and re-test login after updating.
+- Every publish in admin = one git commit = full history, easy
+  rollback.
 
-**2-minute version** (details below): 1) Log in to GitHub, turn on
-2FA. 2) Create a **private**, completely empty repo named
-`parinightspa-website`. 3) Tell the manager your GitHub username so
-`public/admin/config.yml` and the push commands can use the real
-`owner/repo`. That is all — no password is ever shared.
 
-1. Create / log in to a GitHub account with an email you control long-term.
-   Use a strong, unique password stored in a password manager.
-2. Turn on two-factor authentication (authenticator app). Save the
-   recovery codes offline.
-3. Create a **private** repository, suggested name `parinightspa-website`.
-   Leave it completely empty (no README, no .gitignore) so this local repo
-   pushes cleanly.
-4. In `public/admin/config.yml`, replace `OWNER/parinightspa-website`
-   with your real `owner/repo` (your GitHub username, a slash, then
-   the repo name).
-5. Push this local repo (run inside this folder). **First replace
-   `OWNER` in the push URL below with your real GitHub username** —
-   the same owner you put in `config.yml` in step 4. `OWNER` is only
-   a placeholder: do not run the command with the literal word
-   `OWNER` in it, the push will fail. For example, if your GitHub
-   username is `yourname`, the first line becomes
-   `git remote add origin https://github.com/yourname/parinightspa-website.git`.
+## Preview vs real domain (SEO origin strategy)
 
-   ```bash
-   git remote add origin https://github.com/OWNER/parinightspa-website.git
-   git branch -M main
-   git push -u origin main
-   ```
+Canonical, og:url, og:image, schema URLs, sitemap and robots.txt all
+follow the deployed origin from two env vars — never hardcoded:
 
-6. Invite collaborators only by exact username, confirmed together.
-   Keep access to the minimum number of people.
-7. Record in a handover note: repo URL, hosting account, domain registrar,
-   account owners, renewal dates. No passwords in the note.
+| Deploy | SITE_URL | BASE_PATH |
+|---|---|---|
+| GitHub Pages preview (CI sets these) | `https://somilsharma2000.github.io` | `/pari-night-spa` |
+| Real domain | `https://parinightspa.online` | `/` |
 
-> Local commit identity note: the first local commit was made with the
-> placeholder identity `Pari Night Spa Website <website@parinightspa.online>`
-> set in this repo's **local** git config only. Change it to your own
-> identity if you wish:
-> `git config user.name "Your Name"` and `git config user.email "you@example.com"`.
+So preview canonicals honestly point at the preview that serves the
+page; switching to the domain is an env change only. Gallery policy:
+with zero real consented photos, `/gallery/` is `noindex` and out of
+the sitemap (illustrative images only); the first consented photo
+added in `/admin` makes it indexable automatically.
 
-## Preview deploy — check the site before the domain (optional)
+## Deploy
 
-The domain comes later; canonical URLs already point to
-`https://parinightspa.online` and stay that way. To see the site on a
-real phone before DNS work, use a preview deploy — for checking only,
-never share the preview URL as the official website:
-
-- **Netlify (easiest preview):** run `npm run build`, then drag the
-  `dist` folder onto Netlify Drop, or connect the GitHub repo with
-  build command `npm run build` and publish directory `dist`. You get
-  a `*.netlify.app` URL in about a minute.
-- **Cloudflare Pages preview:** the `*.pages.dev` URL from the deploy
-  steps below serves the same purpose.
-- **GitHub Pages:** possible, but a project site lives under a
-  `/repo-name/` sub-path, which breaks this site's absolute asset
-  paths unless Astro `base` is reconfigured. Prefer Netlify/Cloudflare
-  preview; do not reconfigure `base` just for a preview.
-- On any preview, `/admin` login will not complete until the repo name
-  and OAuth proxy are set up (see "Admin login reality"). Prices,
-  Call/WhatsApp/Directions links and the hero animation can all be
-  checked on preview.
-
-## Deploy on Cloudflare Pages
-
-1. In Cloudflare: Workers & Pages → Create → Pages → Connect to Git.
-   Authorize GitHub and select **only** this repository.
-2. Build settings:
-   - Framework preset: Astro (or None)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `22` (Astro 7 needs Node
-     22.12+; Cloudflare resolves `22` to the latest 22.x, which satisfies
-     this. If a build ever complains about the Node version, set an exact
-     version instead, e.g. `22.12.0` or newer.)
-3. Deploy and test fully on the `*.pages.dev` URL first: every page,
-   prices, Call / WhatsApp / Directions links, `/admin` login, mobile
-   (390px) and laptop widths.
-4. Only after that, add the custom domains (below).
+- Preview: push to `main` -> GitHub Actions builds with
+  `SITE_URL=https://somilsharma2000.github.io` and
+  `BASE_PATH=/pari-night-spa`, deploys to GitHub Pages.
+- Real domain: build with `SITE_URL=https://parinightspa.online`
+  and `BASE_PATH=/`, deploy `dist/` to the chosen host, test every
+  page, price, Call/WhatsApp/Directions link, `/admin` login, mobile
+  and laptop before pointing DNS.
 
 ## Hostinger DNS steps (summary — do carefully, in order)
 
-The domain stays registered at Hostinger. Cloudflare Pages needs the apex
-domain (`parinightspa.online`) on Cloudflare nameservers.
+The domain stays registered at Hostinger. Only change DNS after the
+new site is tested on the host and the owner approves.
 
 1. Confirm who owns the Hostinger account and the domain expiry date.
 2. Export / screenshot **every** existing DNS record first — especially
    email records (MX, SPF, DKIM, DMARC). Changing nameservers without
    copying email records will break email.
-3. Add the domain to Cloudflare (free plan), recreate every existing DNS
-   record there exactly, then add the Pages custom domains:
-   `parinightspa.online` (primary) and `www.parinightspa.online`
-   (redirect www → apex).
+3. Point `parinightspa.online` (primary) and `www` (redirect to apex)
+   at the chosen host, recreating every existing DNS record exactly.
 4. Lower TTL a day before switching if possible; switch nameservers at
    Hostinger during a low-traffic time; watch propagation.
-5. Force HTTPS in Cloudflare; the SSL certificate is issued automatically.
+5. Force HTTPS; confirm the SSL certificate is issued and valid.
 6. After live: Google Search Console + submit
    `https://parinightspa.online/sitemap-index.xml`, set the Google
    Business Profile website URL, validate structured data (Rich Results
@@ -258,7 +177,7 @@ change nameservers blindly and never share the Hostinger password in chat.
 
 ## Adding real photos
 
-Gallery is intentionally empty — no stock or AI images are used as if they
+Gallery shows clearly captioned AI illustrative images only — never as if they
 were the real property.
 
 1. Take real photos: exterior, reception, spa room, hotel room, bathroom,
@@ -271,16 +190,9 @@ were the real property.
    home page shows the first 6 (any category); the hotel page shows only
    photos in the **Rooms** category. Spa/Reception/Exterior photos do not
    appear on the hotel page.
-4. Until the first consented photo exists, **Gallery is hidden from the
-   header/footer navigation, excluded from the sitemap, and served
-   `noindex` with no canonical URL and no structured data** (the
-   `/gallery/` page itself still exists for anyone who opens it
-   directly). Adding a consented photo and rebuilding re-enables the
-   nav link and sitemap entry and makes the page indexable again
-   (canonical + structured data return) automatically — no code
-   change needed.
-5. Keep each photo reasonably small (aim under ~300 KB, landscape) so the
-   site stays fast on mobile data.
+4. Until the first consented photo exists, `/gallery/` stays
+   reachable but `noindex` and out of the sitemap. The first
+   consented photo makes it indexable automatically — no code change.
 
 ## Offers
 
@@ -294,12 +206,8 @@ its end date only when the site rebuilds. Publishing in `/admin` triggers
 a rebuild, but time passing does not. Before publishing the first offer,
 set up ONE of these scheduled rebuilds (owner/manager step, after deploy):
 
-1. **Cloudflare Pages deploy hook + cron:** Pages project → Settings →
-   Builds & deployments → Deploy hooks → create a hook for `main`. Then
-   call that hook URL daily from any scheduler (for example a free
-   cron-job.org job, or a GitHub Actions scheduled workflow that POSTs to
-   the hook URL stored as a repo secret). Daily is enough for date-level
-   expiry.
+1. **Scheduled rebuild:** add a daily GitHub Actions schedule that
+   rebuilds and redeploys. Daily is enough for date-level expiry.
 2. Or simply switch the offer off in `/admin` on its end date (publishing
    rebuilds the site).
 
@@ -318,34 +226,30 @@ same day.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every push/PR once the repo is on
-GitHub: `npm ci`, content validation, production build, grep checks
+`.github/workflows/ci.yml` runs on every push/PR: `npm ci`, content validation, production build, grep checks
 (small-p brand name, forbidden terms, wrong phone) and the logo hash
 check. The same validation runs locally before every `npm run build`.
 
 ## Rollback
 
-- Content mistake: in GitHub, revert the bad commit (or ask the manager).
-  Cloudflare Pages rebuilds automatically; the last good version stays
-  live until the new build succeeds.
-- Bad deploy: Cloudflare Pages → Deployments → roll back to the previous
-  deployment.
+- Content mistake: revert the bad commit on GitHub and push; the
+  deploy workflow rebuilds. The last good version stays live until
+  the new build succeeds.
 - A failed build never replaces the live site.
 
 ## Project structure
 
 ```text
 public/
-  admin/            Decap CMS (index.html + config.yml)
+  admin/            Sveltia CMS (index.html + config.yml)
   images/           Exact logo + uploads/ for gallery photos
-  videos/           Hero logo animation (1600px desktop + 960px phone)
-  robots.txt        Disallows /admin/, points to sitemap
+  images/ai/        AI illustrative images + 480/800/1200w variants
 src/
   config/site.ts    LOCKED name/address/phone/logo (not CMS-editable)
   data/             CMS-editable content (JSON) + content.ts loader
-  components/       PriceMenu, HotelBlock
+  components/       PriceMenu, HotelBlock, IllustrativeFigure, DirectionsPanel, ReviewSection
   layouts/          BaseLayout (header, footer, mobile bar, schema)
-  pages/            /, /spa/, /hotel/, /gallery/, /contact/, /faq/,
+  pages/            /, /spa/, /hotel/, /gallery/, /contact/, /faq/, robots.txt.ts,
                     /privacy-policy/, /terms/, /404
   styles/global.css Black + gold design system, mobile-first
 ```
@@ -373,19 +277,3 @@ photographs of the property and every use carries the caption
 property." Replace them with real consented photos via /admin
 gallery uploads as those become available.
 
-## Admin login (Sveltia CMS, GitHub token)
-
-The admin at `/admin` uses Sveltia CMS, which reads the same
-`public/admin/config.yml` and supports GitHub sign-in with a
-personal access token — no OAuth proxy server needed.
-
-Owner steps (once, 3 minutes, token never goes in chat):
-1. GitHub → Settings → Developer settings → Personal access
-   tokens → Fine-grained tokens → Generate new token. Repository
-   access: only `somilsharma2000/pari-night-spa`. Permissions:
-   Contents = Read and write.
-2. Open the website `/admin` page and choose "Sign in with token".
-3. Paste the token there (only there). Edit prices/photos/FAQ and
-   Save — each save commits to GitHub and the site redeploys.
-
-Login is NOT VERIFIED until the owner completes step 2-3 once.

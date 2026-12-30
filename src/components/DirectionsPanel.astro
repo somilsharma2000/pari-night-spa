@@ -12,8 +12,8 @@ import { SITE, directionsUrl, mapEmbedUrl, generalWhatsappUrl } from '../config/
       allowfullscreen></iframe>
   </div>
   <div class="btn-row">
-    <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">Get directions</a>
-    <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp us</a>
-    <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+    <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Get directions</a>
+    <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp करें">WhatsApp us</a>
+    <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span> {SITE.phoneDisplay}</a>
   </div>
 </div>

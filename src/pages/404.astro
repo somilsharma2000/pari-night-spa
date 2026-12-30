@@ -11,18 +11,18 @@ import { SITE, generalWhatsappUrl } from '../config/site';
 >
   <div class="wrap page-head">
     <p class="breadcrumb">404</p>
-    <h1>This page does not exist</h1>
+    <h1 data-hi="यह पेज मौजूद नहीं है">This page does not exist</h1>
     <hr class="rule" />
-    <p class="lede">
+    <p class="lede" data-hi="आपने जो पेज माँगा वह यहाँ नहीं है। स्पा कीमतें, रूम जानकारी और संपर्क एक टैप दूर है। 24 घंटे खुला।">
       The page you asked for is not here. Spa prices, room details and
       contact information are one tap away. Open 24 hours.
     </p>
     <div class="btn-row">
-      <a class="btn btn-gold" href={import.meta.env.BASE_URL}>Go to home page</a>
+      <a class="btn btn-gold" href={import.meta.env.BASE_URL} data-hi="होम पेज पर जाएँ">Go to home page</a>
       <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
-        WhatsApp us
+        <span data-hi="WhatsApp करें">WhatsApp us</span>
       </a>
-      <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
+      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span> {SITE.phoneDisplay}</a>
     </div>
   </div>
 </BaseLayout>

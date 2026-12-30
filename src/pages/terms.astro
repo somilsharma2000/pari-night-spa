@@ -10,55 +10,55 @@ import { room } from '../data/content';
   path="/terms/"
 >
   <div class="wrap page-head">
-    <h1>Terms of booking</h1>
+    <h1 data-hi="बुकिंग की शर्तें">Terms of booking</h1>
     <hr class="rule" />
   </div>
   <section class="section-tight">
     <div class="wrap prose">
-      <p>
+      <p data-hi={`ये शर्तें ${SITE.name}, ${SITE.addressLine} के साथ बुक किए गए स्पा सत्रों और रूम पर लागू होती हैं।`}>
         These terms apply to spa sessions and rooms booked with
         {SITE.name}, {SITE.addressLine}.
       </p>
 
-      <h2>Booking and confirmation</h2>
-      <p>
+      <h2 data-hi="बुकिंग और पुष्टि">Booking and confirmation</h2>
+      <p data-hi={`पूछताछ ${SITE.phoneDisplay} पर फ़ोन या WhatsApp से होती है। संदेश भेजना अनुरोध है, बुकिंग नहीं। बुकिंग तभी तय होती है जब जवाब में आपकी चुनी सेवा, रूम और समय की उपलब्धता की पुष्टि हो।`}>
         Enquiries are made by phone or WhatsApp on {SITE.phoneDisplay}.
         Sending a message is a request, not a booking. A booking is
         confirmed only after a reply confirms availability for your
         chosen service, room and time.
       </p>
 
-      <h2>Prices</h2>
-      <p>
+      <h2 data-hi="कीमतें">Prices</h2>
+      <p data-hi={`स्पा कीमतें और रूम कीमत (${inr(room.pricePerNight)} प्रति रात, ${room.taxNoteHi}) इस वेबसाइट पर दी हैं। बुकिंग के समय जवाब में तय कीमत ही उस बुकिंग पर लागू होती है।`}>
         Spa prices and the room price ({inr(room.pricePerNight)} per night,
         {room.taxNote.toLowerCase()}) are listed on this website. The price
         confirmed in the reply when you book is the price that applies to
         that booking.
       </p>
 
-      <h2>Check-in, check-out and ID</h2>
+      <h2 data-hi="चेक-इन, चेक-आउट और ID">Check-in, check-out and ID</h2>
       <ul>
-        <li>Check-in: {room.checkIn}. Check-out: {room.checkOut}.</li>
-        <li>Valid ID is required at check-in.</li>
-        <li>Couples are welcome with valid ID.</li>
+        <li data-hi={`चेक-इन: ${room.checkIn}। चेक-आउट: ${room.checkOut}।`}>Check-in: {room.checkIn}. Check-out: {room.checkOut}.</li>
+        <li data-hi="चेक-इन पर वैध ID ज़रूरी है।">Valid ID is required at check-in.</li>
+        <li data-hi="वैध ID के साथ कपल्स का स्वागत है।">Couples are welcome with valid ID.</li>
       </ul>
 
-      <h2>Payment</h2>
-      <p>Cash, UPI and card are accepted.</p>
+      <h2 data-hi="भुगतान">Payment</h2>
+      <p data-hi="नकद, UPI और कार्ड स्वीकार हैं।">Cash, UPI and card are accepted.</p>
 
-      <h2>Changes and cancellation</h2>
-      <p>
+      <h2 data-hi="बदलाव और रद्द करना">Changes and cancellation</h2>
+      <p data-hi={`यदि आपकी योजना बदले, तो कृपया जल्द से जल्द ${SITE.phoneDisplay} पर कॉल या WhatsApp करें ताकि हम स्लॉट या रूम छोड़ सकें। बुकिंग के समय मौजूदा बदलाव और रद्द करने की शर्तें पूछें — जवाब में तय शर्तें ही आपकी बुकिंग पर लागू होती हैं।`}>
         If your plans change, please call or WhatsApp {SITE.phoneDisplay}
         as early as you can so we can release the slot or room. Ask us
         about the current change and cancellation terms when you book —
         the terms confirmed in the reply apply to your booking.
       </p>
 
-      <h2>Conduct</h2>
-      <p>
+      <h2 data-hi="व्यवहार">Conduct</h2>
+      <p data-hi={`${SITE.name} एक पेशेवर स्पा और होटल है। कृपया कर्मचारियों और अन्य मेहमानों के साथ सम्मान से व्यवहार करें, और बुकिंग के समय मौजूदा नियम तय करें; जवाब में तय नियम ही आपकी बुकिंग पर लागू होते हैं।`}>
         {SITE.name} is a professional spa and hotel. Please behave
         respectfully towards staff and other guests, and confirm the
-        current house rules when you book, the rules confirmed in the
+        current house rules when you book; the rules confirmed in the
         reply apply to your booking.
       </p>
     </div>

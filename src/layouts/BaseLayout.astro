@@ -12,14 +12,25 @@ interface Props {
   description: string;
   path: string;
   /**
-   * noindex pages (404, and /gallery/ while it has no consented
+   * noindex pages (404, and /gallery/ while it has no real consented
    * photos): robots noindex, and consistently no canonical, no
-   * schema and no og:url. Dropping the prop restores all of them.
+   * schema and no og:url. Gallery passes this automatically until
+   * the first consented photo exists; sitemap filter matches.
    */
   noindex?: boolean;
 }
 const { title, description, path, noindex = false } = Astro.props;
-const canonical = `${SITE.domain}${path}`;
+// Preview deploys set SITE_NOINDEX=1 so the github.io preview can
+// never be indexed as the real site; domain deploy leaves it unset.
+const siteNoindex = process.env.SITE_NOINDEX === '1';
+// Canonical/og/schema origin follows the deployed site (Astro.site
+// from SITE_URL env + BASE_PATH), never a hardcoded domain: preview
+// canonicals point at the preview, domain deploy switches all of
+// them by env vars alone. See astro.config.mjs.
+const origin = (Astro.site ?? new URL(SITE.domain)).origin;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const siteRoot = `${origin}${basePath}`;
+const canonical = `${siteRoot}${path}`;
 
 // Structured data: verified facts only. No rating, no geo coordinates:
 // both stay out until there is live proof (Google profile pin / reviews).
@@ -36,21 +47,29 @@ const openingHours = [
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '00:00',
-    closes: '23:59',
+    closes: '23:59', // Google 24-hour convention: 00:00-23:59
   },
 ];
+function to24h(t: string): string {
+  const m = t.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
+  if (!m) return t;
+  let h = parseInt(m[1], 10) % 12;
+  if (/pm/i.test(m[3])) h += 12;
+  return `${String(h).padStart(2, '0')}:${m[2] ?? '00'}`;
+}
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'DaySpa',
-      '@id': `${SITE.domain}/#spa`,
+      '@id': `${siteRoot}/#spa`,
       name: SITE.name,
-      url: `${SITE.domain}/spa/`,
+      sameAs: ['https://share.google/vkpNVIpFayRIZVwRJ'],
+      url: `${siteRoot}/spa/`,
       telephone: SITE.phoneDisplay,
       address,
       openingHoursSpecification: openingHours,
-      image: `${SITE.domain}/images/pari-night-spa-logo-final.jpg`,
+      image: `${siteRoot}/images/pari-night-spa-logo-final.jpg`,
       makesOffer: services.map((s) => ({
         '@type': 'Offer',
         name: s.name,
@@ -60,21 +79,20 @@ const schema = {
           '@type': 'Service',
           name: s.name,
           description: s.description,
-          duration: s.durationMinutes % 60 === 0 ? `PT${s.durationMinutes / 60}H` : `PT${s.durationMinutes}M`,
         },
       })),
     },
     {
       '@type': 'Hotel',
-      '@id': `${SITE.domain}/#hotel`,
+      '@id': `${siteRoot}/#hotel`,
       name: SITE.name,
-      url: `${SITE.domain}/hotel/`,
+      url: `${siteRoot}/hotel/`,
       telephone: SITE.phoneDisplay,
       address,
       openingHoursSpecification: openingHours,
-      image: `${SITE.domain}/images/pari-night-spa-logo-final.jpg`,
-      checkinTime: '11:00',
-      checkoutTime: '11:00',
+      image: `${siteRoot}/images/pari-night-spa-logo-final.jpg`,
+      checkinTime: to24h(room.checkIn),
+      checkoutTime: to24h(room.checkOut),
       numberOfRooms: room.roomCount,
       amenityFeature: room.amenities.map((a) => ({
         '@type': 'LocationFeatureSpecification',
@@ -94,13 +112,14 @@ const schema = {
 
 <!doctype html>
 <html lang="en">
+  <script is:inline>try{if(localStorage.getItem('pari-lang')==='hi')document.documentElement.lang='hi'}catch(e){}</script>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#050505" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {(noindex || siteNoindex) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={SITE.logoPath} type="image/jpeg" />
     <meta property="og:type" content="website" />
@@ -108,47 +127,47 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={`${SITE.domain}/images/pari-night-spa-logo-final.jpg`} />
+    <meta property="og:image" content={`${siteRoot}/images/pari-night-spa-logo-final.jpg`} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-hi="मुख्य सामग्री पर जाएँ">Skip to content</a>
     {
       settings.announcementEnabled && settings.announcementText && (
-        <div class="announcement">{settings.announcementText}</div>
+        <div class="announcement" data-hi={settings.announcementTextHi || settings.announcementText}>{settings.announcementText}</div>
       )
     }
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`}>
+        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.name} | होम`}>
           <img src={SITE.logoPath} alt="" width="52" height="52" />
           <span class="brand-text">
             <span class="brand-name">{SITE.name}</span>
             <span class="brand-name-short" aria-hidden="true">Pari Night Spa</span>
-            <span class="brand-sub">Mansarovar, Jaipur. Open 24 hours</span>
+            <span class="brand-sub" data-hi="मानसरोवर, जयपुर। 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours</span>
           </span>
         </a>
-        <nav class="main-nav" aria-label="Main">
-          <a href={`${import.meta.env.BASE_URL}spa/`}>Spa</a>
-          <a href={`${import.meta.env.BASE_URL}hotel/`}>Hotel</a>
-          <a href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a>
-          <a href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a>
-          <a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a>
+        <nav class="main-nav" aria-label="Main" data-hi-aria="मुख्य">
+          <a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा">Spa</a>
+          <a href={`${import.meta.env.BASE_URL}hotel/`} data-hi="होटल">Hotel</a>
+          <a href={`${import.meta.env.BASE_URL}gallery/`} data-hi="गैलरी">Gallery</a>
+          <a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a>
+          <a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a>
         </nav>
-        <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language">हिंदी</button>
-        <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
-        <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`}>Call</a>
+        <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language" data-hi-aria="भाषा बदलें" aria-pressed="false">हिंदी</button>
+        <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Directions</a>
+        <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
+        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.name} को कॉल करें`} data-hi="कॉल करें">Call</a>
       </div>
-      <nav class="mobile-page-nav" aria-label="Pages">
+      <nav class="mobile-page-nav" aria-label="Pages" data-hi-aria="पेज">
         <a href={import.meta.env.BASE_URL} aria-current={path === '/' ? 'page' : undefined} data-hi="होम">Home</a>
         <a href={`${import.meta.env.BASE_URL}spa/`} aria-current={path === '/spa/' ? 'page' : undefined} data-hi="स्पा">Spa</a>
         <a href={`${import.meta.env.BASE_URL}hotel/`} aria-current={path === '/hotel/' ? 'page' : undefined} data-hi="रूम">Rooms</a>
         <a href={`${import.meta.env.BASE_URL}gallery/`} aria-current={path === '/gallery/' ? 'page' : undefined} data-hi="गैलरी">Gallery</a>
-        <a href={`${import.meta.env.BASE_URL}faq/`} aria-current={path === '/faq/' ? 'page' : undefined}>FAQ</a>
+        <a href={`${import.meta.env.BASE_URL}faq/`} aria-current={path === '/faq/' ? 'page' : undefined} data-hi="सवाल">FAQ</a>
         <a href={`${import.meta.env.BASE_URL}contact/`} aria-current={path === '/contact/' ? 'page' : undefined} data-hi="पता">Visit</a>
-        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">हिंदी</button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language" data-hi-aria="भाषा बदलें" aria-pressed="false">हिंदी</button>
       </nav>
     </header>
 
@@ -163,57 +182,66 @@ const schema = {
             <img src={SITE.logoPath} alt="" width="76" height="76" loading="lazy" />
             <div>
               <p><strong>{SITE.name}</strong><br />{SITE.addressLine}</p>
-              <p>{SITE.hoursLabel}, every day.</p>
+              <p data-hi="24 घंटे खुला, हर दिन।">{SITE.hoursLabel}, every day.</p>
             </div>
           </div>
           <div>
-            <h3>Contact</h3>
+            <h3 data-hi="संपर्क">Contact</h3>
             <ul>
               <li><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></li>
-              <li><a href={generalWhatsappUrl} target="_blank" rel="noopener">WhatsApp us</a></li>
-              <li><a href={directionsUrl} target="_blank" rel="noopener">Get directions</a></li>
-              <li><a href="https://wa.me/c/917976942815" target="_blank" rel="noopener">WhatsApp catalogue</a></li>
-              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener">Review on Google</a></li>
+              <li><a href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp करें">WhatsApp us</a></li>
+              <li><a href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Get directions</a></li>
+              <li><a href="https://wa.me/c/917976942815" target="_blank" rel="noopener" data-hi="WhatsApp कैटलॉग">WhatsApp catalogue</a></li>
+              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener" data-hi="Google पर रिव्यू करें">Review on Google</a></li>
             </ul>
           </div>
           <div>
-            <h3>Pages</h3>
+            <h3 data-hi="पेज">Pages</h3>
             <ul>
-              <li><a href={`${import.meta.env.BASE_URL}spa/`}>Spa services &amp; prices</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}hotel/`}>Rooms &amp; price</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}gallery/`}>Gallery</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}faq/`}>FAQ</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}privacy-policy/`}>Privacy policy</a></li>
-              <li><a href={`${import.meta.env.BASE_URL}terms/`}>Terms</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा सेवा और कीमतें">Spa services &amp; prices</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम और कीमत">Rooms &amp; price</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}gallery/`} data-hi="गैलरी">Gallery</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}privacy-policy/`} data-hi="गोपनीयता नीति">Privacy policy</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}terms/`} data-hi="शर्तें">Terms</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-base">
           <span>© {new Date().getFullYear()} {SITE.name}</span>
-          <span>Prices on this website are confirmed when you book on call or WhatsApp.</span>
+          <span data-hi="इस वेबसाइट की कीमतें कॉल या WhatsApp पर बुकिंग के समय तय होती हैं।">Prices on this website are confirmed when you book on call or WhatsApp.</span>
         </div>
       </div>
     </footer>
 
-    <nav class="mobile-bar" aria-label="Quick actions">
-      <a class="bar-call" href={SITE.phoneHref}>Call</a>
-      <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-      <a href={directionsUrl} target="_blank" rel="noopener">Directions</a>
+    <nav class="mobile-bar" aria-label="Quick actions" data-hi-aria="त्वरित कार्य">
+      <a class="bar-call" href={SITE.phoneHref} data-hi="कॉल करें">Call</a>
+      <a class="bar-wa" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
+      <a href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Directions</a>
     </nav>
     <script is:inline>
-      // Hindi/English toggle for main UI strings (data-hi attributes).
+      // Hindi/English toggle: every UI string carries data-hi.
       // Default English; choice saved in localStorage. Prices, numbers,
       // names and addresses never change.
       (function () {
         var KEY = 'pari-lang';
         function apply(lang) {
           document.querySelectorAll('[data-hi]').forEach(function (el) {
-            if (!el.dataset.en) el.dataset.en = el.innerHTML;
-            el.innerHTML = lang === 'hi' ? el.dataset.hi : el.dataset.en;
+            if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+            el.textContent = lang === 'hi' ? el.dataset.hi : el.dataset.en;
+          });
+          document.querySelectorAll('[data-hi-aria]').forEach(function (el) {
+            if (el.dataset.enAria === undefined) el.dataset.enAria = el.getAttribute('aria-label') || '';
+            el.setAttribute('aria-label', lang === 'hi' ? el.dataset.hiAria : el.dataset.enAria);
+          });
+          document.querySelectorAll('[data-hi-alt]').forEach(function (el) {
+            if (el.dataset.enAlt === undefined) el.dataset.enAlt = el.getAttribute('alt') || '';
+            el.setAttribute('alt', lang === 'hi' ? el.dataset.hiAlt : el.dataset.enAlt);
           });
           document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
             b.textContent = lang === 'hi' ? 'English' : 'हिंदी';
+            b.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
           });
           document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
         }

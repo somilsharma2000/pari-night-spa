@@ -12,10 +12,10 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
   path="/spa/"
 >
   <div class="wrap page-head">
-    <p class="breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a> / Spa</p>
-    <h1>Spa treatments &amp; prices</h1>
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="स्पा">Spa</span></p>
+    <h1 data-hi="स्पा ट्रीटमेंट और कीमतें">Spa treatments &amp; prices</h1>
     <hr class="rule" />
-    <p class="lede">
+    <p class="lede" data-hi={`${services.length} ट्रीटमेंट, हर एक 1 घंटा, ${minSpaPrice ? inr(minSpaPrice) : ''} से शुरू। 24 घंटे खुला।`}>
       {services.length} treatments, each 1 hour, from {minSpaPrice && inr(minSpaPrice)}. Open 24 hours.
     </p>
   </div>
@@ -23,43 +23,43 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
   <section aria-label="Spa price list" class="section-tight">
     <div class="wrap">
       <PriceMenu />
-      <p class="muted-note">
+      <p class="muted-note" data-hi="भुगतान नकद, UPI या कार्ड से। जगह पर मुफ़्त पार्किंग।">
         Payment by cash, UPI or card. Free parking at the property.
       </p>
     </div>
   </section>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" />
+    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" labelHi="स्पा" sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <section aria-labelledby="booking-heading" class="section-flush">
     <div class="wrap">
-      <h2 id="booking-heading">How booking works</h2>
+      <h2 id="booking-heading" data-hi="बुकिंग कैसे होती है">How booking works</h2>
       <hr class="rule" />
       <ol class="steps">
         <li>
-          <h3>Choose a treatment</h3>
-          <p>Book on WhatsApp, or call {SITE.phoneDisplay}.</p>
+          <h3 data-hi="ट्रीटमेंट चुनें">Choose a treatment</h3>
+          <p><span data-hi="WhatsApp पर बुक करें, या कॉल करें">Book on WhatsApp, or call</span> {SITE.phoneDisplay}.</p>
         </li>
         <li>
-          <h3>We confirm</h3>
-          <p>Availability is confirmed in the reply. A booking is confirmed only after that reply.</p>
+          <h3 data-hi="हम पुष्टि करते हैं">We confirm</h3>
+          <p data-hi="उपलब्धता जवाब में तय होती है। बुकिंग उसी जवाब के बाद तय मानी जाती है।">Availability is confirmed in the reply. A booking is confirmed only after that reply.</p>
         </li>
         <li>
-          <h3>Come in</h3>
-          <p>{SITE.addressLine}. Free parking is available.</p>
+          <h3 data-hi="आ जाइए">Come in</h3>
+          <p><span>{SITE.addressLine}.</span> <span data-hi="मुफ़्त पार्किंग उपलब्ध है।">Free parking is available.</span></p>
         </li>
       </ol>
       <div class="btn-row btn-row-spaced">
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
-          Book on WhatsApp
+          <span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span>
         </a>
         <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
-          Get directions
+          <span data-hi="रास्ता देखें">Get directions</span>
         </a>
         <a class="btn btn-outline" href="https://wa.me/c/917976942815" target="_blank" rel="noopener">
-          WhatsApp catalogue
+          <span data-hi="WhatsApp कैटलॉग">WhatsApp catalogue</span>
         </a>
       </div>
     </div>
@@ -67,22 +67,22 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 
   <section class="cross-sell" aria-labelledby="spa-cross-heading">
     <div class="wrap">
-      <h2 id="spa-cross-heading">AC rooms in Mansarovar, {inr(room.pricePerNight)} a night</h2>
-      <p class="lede">Staying over? {room.roomCount} AC rooms at the same address, {room.taxNote.toLowerCase()}, free parking and Wi-Fi, check-in {room.checkIn}.</p>
-      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`}>See AC rooms in Mansarovar, Jaipur</a>
+      <h2 id="spa-cross-heading" data-hi={`मानसरोवर में AC रूम, ${inr(room.pricePerNight)} प्रति रात`}>AC rooms in Mansarovar, {inr(room.pricePerNight)} a night</h2>
+      <p class="lede" data-hi={`रुकना है? उसी पते पर ${room.roomCount} AC रूम, ${room.taxNoteHi}, मुफ़्त पार्किंग और Wi-Fi, चेक-इन ${room.checkIn}।`}>Staying over? {room.roomCount} AC rooms at the same address, {room.taxNote.toLowerCase()}, free parking and Wi-Fi, check-in {room.checkIn}.</p>
+      <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`} data-hi="मानसरोवर, जयपुर में AC रूम देखें">See AC rooms in Mansarovar, Jaipur</a>
     </div>
   </section>
 
   <section aria-labelledby="spa-faq-heading" class="section-flush">
     <div class="wrap">
-      <h2 id="spa-faq-heading">Spa questions</h2>
+      <h2 id="spa-faq-heading" data-hi="स्पा के सवाल">Spa questions</h2>
       <hr class="rule" />
       <div class="faq-list">
         {
           faqs.slice(0, 3).map((faq) => (
             <div class="faq-item">
-              <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
+              <h3 data-hi={faq.questionHi ?? faq.question}>{faq.question}</h3>
+              <p data-hi={faq.answerHi ?? faq.answer}>{faq.answer}</p>
             </div>
           ))
         }
