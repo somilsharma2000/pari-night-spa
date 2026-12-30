@@ -113,6 +113,7 @@ const schema = {
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     {
       settings.announcementEnabled && settings.announcementText && (
         <div class="announcement">{settings.announcementText}</div>
@@ -151,7 +152,7 @@ const schema = {
       </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 

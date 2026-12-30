@@ -29,30 +29,21 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       <div class="hero-copy">
         <p class="hero-place" data-hi="मानसरोवर, जयपुर | 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours.</p>
         <h1 id="hero-heading" data-hi="रात के किसी भी पहर, एक शांत घंटा">A quiet hour, any hour of the night</h1>
-        <p class="hero-prices">
-          {minSpaPrice && <>Spa from <strong>{inr(minSpaPrice)}</strong> for 1 hour. </>}
-          AC rooms <strong>{inr(room.pricePerNight)}</strong> per night, {room.taxNote.toLowerCase()}.
-        </p>
         <p class="hero-sub">Meet Market, Madhyam Marg. Fixed prices, no bargaining.</p>
         {settings.todayNote && <p class="hero-sub">{settings.todayNote}</p>}
-        <ul class="trust-chips">
-          <li>Open 24 hours</li>
-          <li>Free parking</li>
-          <li>Free Wi-Fi</li>
-          <li>Couples welcome with valid ID</li>
-        </ul>
+        <div class="btn-row hero-actions">
+          <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
+          <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Directions</a>
+        </div>
       </div>
     </div>
-    <div class="booking-bar" aria-label="Book or visit">
-      <div class="booking-bar-prices">
-        {minSpaPrice && <span>Spa from <strong>{inr(minSpaPrice)}</strong></span>}
-        <span>Room <strong>{inr(room.pricePerNight)}</strong>/night</span>
-        <span class="booking-bar-open">Open 24 hours</span>
-      </div>
-      <div class="booking-bar-actions">
-        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">Book on WhatsApp</a>
-        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">Directions</a>
-      </div>
+    <div class="wrap">
+      <ul class="kpi-strip" aria-label="Key facts">
+        <li><strong>24 hours</strong><span data-hi="हर दिन खुला">Open every day</span></li>
+        <li><strong>{minSpaPrice ? inr(minSpaPrice) : 'Fixed'}</strong><span data-hi="स्पा, 1 घंटा से शुरू">Spa from, 1 hour</span></li>
+        <li><strong>{inr(room.pricePerNight)}</strong><span data-hi="AC रूम / रात, टैक्स शामिल">AC room / night, {room.taxNote.toLowerCase()}</span></li>
+        <li><strong>{room.roomCount}</strong><span data-hi="AC रूम">AC rooms</span></li>
+      </ul>
     </div>
   </section>
 
@@ -66,7 +57,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             label="Spa"
           />
           <h2 class="overlap-head" data-hi="एक घंटा, कीमत तय">One hour,<br />price fixed</h2>
-          {minSpaPrice && <p class="price-pill">From {inr(minSpaPrice)}, 1 hour</p>}
           <p>{services.length} treatments, each 1 hour, each priced below.</p>
           <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`}>See spa prices</a>
         </article>
@@ -77,7 +67,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
             label="Hotel"
           />
           <h2 class="overlap-head" data-hi="रात के लिए AC रूम">AC room<br />for the night</h2>
-          <p class="price-pill">{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</p>
           <p>
             {room.roomCount} AC rooms. Check-in {room.checkIn}, check-out {room.checkOut}.
           </p>
