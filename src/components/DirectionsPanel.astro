@@ -4,11 +4,21 @@ import { SITE, directionsUrl, mapEmbedUrl, generalWhatsappUrl } from '../config/
 
 <div class="directions-panel">
   <div class="map-frame">
+    <div class="map-fallback">
+      <strong data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</strong>
+      <span>{SITE.addressLine}</span>
+      <span data-hi="24 घंटे खुला, मुफ़्त पार्किंग।">Open 24 hours, free parking.</span>
+      <span class="map-fallback-actions">
+        <a href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Get directions</a>
+        <a href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay}</a>
+      </span>
+    </div>
     <iframe
       title={`Map: ${SITE.name}, Mansarovar, Jaipur`}
       src={mapEmbedUrl}
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
+      onload="this.classList.add('map-loaded')"
       allowfullscreen></iframe>
   </div>
   <div class="btn-row">
