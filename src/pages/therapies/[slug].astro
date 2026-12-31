@@ -85,6 +85,19 @@ const bookWhatsapp = whatsappUrl(
     </div>
   </section>
 
+  {service.gallery && service.gallery.length > 0 && (
+    <section class="section-dark therapy-gallery" aria-labelledby="therapy-gallery-heading">
+      <div class="wrap">
+        <h2 id="therapy-gallery-heading" class="section-title" data-hi="और तस्वीरें">More photos</h2>
+        <div class="therapy-gallery-grid">
+          {service.gallery.map((g) => (
+            <figure><img src={g} srcset={aiSrcset(g)} sizes="(max-width: 860px) 100vw, 560px" alt={`Illustrative AI image related to ${service.name} at Pari Hotel and Spa, Mansarovar Jaipur`} width="1200" height="800" loading="lazy" decoding="async" /></figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section-dark" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading" class="section-title" data-hi="दूसरे ट्रीटमेंट">Other treatments</h2>
@@ -110,3 +123,10 @@ const bookWhatsapp = whatsappUrl(
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .therapy-gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .therapy-gallery-grid figure{margin:0}
+  .therapy-gallery-grid img{width:100%;height:auto;border-radius:12px;display:block;aspect-ratio:3/2;object-fit:cover}
+  @media (max-width:860px){.therapy-gallery-grid{grid-template-columns:1fr}}
+</style>

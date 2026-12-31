@@ -17,6 +17,7 @@ export interface Service {
   order: number;
   image?: string;
   imageAlt?: string;
+  gallery?: string[];
 }
 export interface Room {
   name: string;
@@ -84,6 +85,11 @@ export const services: Service[] = ((servicesData.services ?? []) as Service[])
       s.image && s.image.startsWith('/') && !s.image.startsWith(import.meta.env.BASE_URL)
         ? `${import.meta.env.BASE_URL}${s.image.slice(1)}`
         : s.image,
+    gallery: (s.gallery ?? []).map((g) =>
+      g.startsWith('/') && !g.startsWith(import.meta.env.BASE_URL)
+        ? `${import.meta.env.BASE_URL}${g.slice(1)}`
+        : g,
+    ),
   }));
 
 export const rooms: Room[] = ((roomsData.rooms ?? []) as Room[])

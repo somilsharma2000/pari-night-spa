@@ -29,6 +29,7 @@ ${room ? `Rooms: ${room.roomCount} AC rooms, check-in ${room.checkIn}, check-out
 Spa prices (60 minutes each):
 ${priceLines}
 
+People search for us as: spa in Mansarovar Jaipur, massage in Mansarovar, spa near Madhyam Marg, hotel room in Mansarovar Jaipur, 24 hours spa and hotel in Mansarovar. We serve Mansarovar, Jaipur only.
 Therapists are female. Female guests are welcome. There is no home service.
 Images on the website are AI-generated illustrative images, not photographs of the property.
 

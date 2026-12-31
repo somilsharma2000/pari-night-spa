@@ -8,7 +8,11 @@
       "order": 1,
       "price": 999,
       "image": "/images/ai/service-normal.webp",
-      "imageAlt": "Illustrative AI image of a professional back massage by a female therapist in a dark spa room"
+      "imageAlt": "Illustrative AI image of a professional back massage by a female therapist in a dark spa room",
+      "gallery": [
+        "/images/ai/hero-slide-therapy.webp",
+        "/images/ai/spa-room.webp"
+      ]
     },
     {
       "active": true,
@@ -18,7 +22,11 @@
       "order": 2,
       "price": 999,
       "image": "/images/ai/service-head-shoulder.webp",
-      "imageAlt": "Illustrative AI image of a head and shoulder massage in a dark spa room"
+      "imageAlt": "Illustrative AI image of a head and shoulder massage in a dark spa room",
+      "gallery": [
+        "/images/ai/target-professional-spa.webp",
+        "/images/ai/lounge.webp"
+      ]
     },
     {
       "active": true,
@@ -28,7 +36,11 @@
       "order": 3,
       "price": 999,
       "image": "/images/ai/service-foot.webp",
-      "imageAlt": "Illustrative AI image of foot reflexology massage by a professional therapist"
+      "imageAlt": "Illustrative AI image of foot reflexology massage by a professional therapist",
+      "gallery": [
+        "/images/ai/spa-detail.webp",
+        "/images/ai/towels-oils.webp"
+      ]
     },
     {
       "active": true,
@@ -38,7 +50,11 @@
       "order": 4,
       "price": 1299,
       "image": "/images/ai/service-scrub.webp",
-      "imageAlt": "Illustrative AI image of a therapist preparing a body scrub in a brass bowl"
+      "imageAlt": "Illustrative AI image of a therapist preparing a body scrub in a brass bowl",
+      "gallery": [
+        "/images/ai/towels-oils.webp",
+        "/images/ai/gallery-spa-detail.webp"
+      ]
     },
     {
       "active": true,
@@ -48,7 +64,11 @@
       "order": 5,
       "price": 1999,
       "image": "/images/ai/service-deep-tissue.webp",
-      "imageAlt": "Illustrative AI image of firm pressure massage with cream towel draping"
+      "imageAlt": "Illustrative AI image of firm pressure massage with cream towel draping",
+      "gallery": [
+        "/images/ai/hero-cinematic.webp",
+        "/images/ai/spa-panel.webp"
+      ]
     },
     {
       "active": true,
@@ -58,7 +78,11 @@
       "order": 6,
       "price": 2499,
       "image": "/images/ai/service-aroma.webp",
-      "imageAlt": "Illustrative AI image of aromatherapy massage with scented oils by a professional therapist"
+      "imageAlt": "Illustrative AI image of aromatherapy massage with scented oils by a professional therapist",
+      "gallery": [
+        "/images/ai/gallery-spa-detail.webp",
+        "/images/ai/lounge.webp"
+      ]
     },
     {
       "active": true,
@@ -68,7 +92,11 @@
       "order": 7,
       "price": 3499,
       "image": "/images/ai/service-thai.webp",
-      "imageAlt": "Illustrative AI image of Thai stretching massage on a floor mat"
+      "imageAlt": "Illustrative AI image of Thai stretching massage on a floor mat",
+      "gallery": [
+        "/images/ai/spa-room.webp",
+        "/images/ai/reception.webp"
+      ]
     }
   ]
 }
