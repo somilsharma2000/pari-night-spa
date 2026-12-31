@@ -78,11 +78,14 @@ const badgeFor = (name: string) =>
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var i = 0, timer = null;
         function next() {
+          var lines = document.querySelectorAll('.hero-line');
           slides[i].classList.remove('is-active');
           if (dots[i]) dots[i].classList.remove('is-active');
+          if (lines[i]) lines[i].classList.remove('is-active');
           i = (i + 1) % slides.length;
           slides[i].classList.add('is-active');
           if (dots[i]) dots[i].classList.add('is-active');
+          if (lines[i]) lines[i].classList.add('is-active');
         }
         function start() { if (!timer) timer = setInterval(next, 5500); }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -95,7 +98,13 @@ const badgeFor = (name: string) =>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-copy">
-        <h1 id="hero-heading" data-hi="शांत एक घंटा, रात के किसी भी समय">A quiet hour, any hour of the night</h1>
+        <h1 id="hero-heading">
+          <span class="hero-line is-active" data-hi="थके हुए आइए, हल्के होकर जाइए">Walk in tired. Walk out light.</span>
+          <span class="hero-line" data-hi="एक शांत घंटा, पूरे दिन की थकान दूर">One quiet hour can reset your whole day</span>
+          <span class="hero-line" data-hi="प्रोफेशनल सेवा, पूरी प्राइवेसी">Professional care, complete privacy</span>
+          <span class="hero-line" data-hi="आज रात आराम, बिना प्लान किए">Rest tonight, without planning it</span>
+          <span class="hero-line" data-hi="मानसरोवर में पूरी रात खुला, स्पा ₹999 से">Open all night in Mansarovar, spa from ₹999</span>
+        </h1>
         <p class="hero-price">
           <span data-hi={`स्पा ${minSpaPrice ? inr(minSpaPrice) : ''} से`}>Spa from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span></span>
           <span class="hero-price-sep" aria-hidden="true">·</span>

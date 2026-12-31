@@ -1207,3 +1207,11 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
 .footer-chip-wa{background:var(--wa-deep);border-color:var(--wa-deep);color:#ffffff;font-weight:700}
 .footer-chip-wa:hover{background:var(--wa-deep-hover);border-color:var(--wa-deep-hover)}
 .footer-chip-wa span{color:#ffffff}
+
+/* Hero psychological lines 1 Jan 2027: har slide ke saath ek line */
+.hero-line{display:none}
+.hero-line.is-active{display:block}
+@media(prefers-reduced-motion:no-preference){
+  .hero-line.is-active{animation:hero-line-in 900ms cubic-bezier(.22,1,.36,1) both}
+  @keyframes hero-line-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
