@@ -1215,3 +1215,19 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
   .hero-line.is-active{animation:hero-line-in 900ms cubic-bezier(.22,1,.36,1) both}
   @keyframes hero-line-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+
+/* Placement-specific hero focal 1 Jan 2027: laptop wide mein chehra kata tha.
+   Har slide ka face upar hai, isliye y focal upar rakha; Ken Burns origin
+   bhi upar taaki zoom chehra na kaate. */
+.hero-slide{transform-origin:50% 18%}
+@media(min-width:761px){
+  .hero-slides .hero-slide-wrap:nth-child(1) .hero-bg{object-position:62% 10%}
+  .hero-slides .hero-slide-wrap:nth-child(2) .hero-bg{object-position:68% 12%}
+  .hero-slides .hero-slide-wrap:nth-child(3) .hero-bg{object-position:68% 15%}
+  .hero-slides .hero-slide-wrap:nth-child(4) .hero-bg{object-position:50% 18%}
+  .hero-slides .hero-slide-wrap:nth-child(5) .hero-bg{object-position:62% 15%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-slide.is-active{animation:kenburns-safe 7s ease-out both}
+  @keyframes kenburns-safe{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+}
