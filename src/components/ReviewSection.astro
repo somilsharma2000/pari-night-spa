@@ -1,9 +1,10 @@
 ---
 import { IMAGES } from '../config/site';
 import IllustrativeFigure from './IllustrativeFigure.astro';
-// GBP trust module (brief v2 §18 Option 1): link only, no hard-coded
-// rating/count until owner verifies against the Google profile.
-const reviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
+// GBP trust module: no hard-coded rating/count until owner verifies live
+// against the Google profile. Stars are a visual cue to Google, not a score.
+const readReviewsUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
+const writeReviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
 ---
 
 <section class="review-band" aria-labelledby="review-heading">
@@ -11,11 +12,25 @@ const reviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
     <IllustrativeFigure class="review-photo" src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa room" labelHi="स्पा रूम" sizes="(max-width: 760px) 100vw, 420px" />
     <div class="review-copy">
       <p class="eyebrow eyebrow-dark" data-hi="Google रिव्यू">Google reviews</p>
+      <p class="review-stars" aria-hidden="true">★★★★★</p>
       <h2 id="review-heading" data-hi="मेहमान Google पर क्या कहते हैं, खुद पढ़िए">Read what guests say on Google</h2>
-      <p data-hi="रिव्यू सीधे Google पर हैं — हम यहाँ कोई रेटिंग नहीं लिखते। आ चुके हैं? अपना सच्चा अनुभव लिखिए, अच्छा हो या बुरा।">
-        Reviews live on Google itself — we print no rating here. Visited us? Write your honest experience, good or bad.
+      <p data-hi="रेटिंग और रिव्यू सीधे Google पर हैं — हम यहाँ कोई नंबर नहीं लिखते, खुद देखकर तय कीजिए। आ चुके हैं? अपना सच्चा अनुभव लिखिए।">
+        The rating and reviews live on Google itself — we print no number here, see it and decide. Visited us? Write your honest experience.
       </p>
     </div>
-    <a class="btn btn-gold" href={reviewUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू देखें">See reviews on Google</a>
+    <div class="review-actions">
+      <a class="btn btn-gold" href={readReviewsUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू पढ़ें">Read reviews on Google</a>
+      <a class="btn btn-outline" href={writeReviewUrl} target="_blank" rel="noopener" data-hi="अपना रिव्यू लिखें">Write a review</a>
+    </div>
   </div>
 </section>
+
+<style>
+  .review-stars { color: #c9a86a; font-size: 26px; letter-spacing: 6px; margin: 4px 0 8px; }
+  .review-actions { display: flex; flex-direction: column; gap: 12px; }
+  .review-actions .btn { justify-content: center; text-align: center; }
+  @media (max-width: 860px) {
+    .review-actions { flex-direction: row; flex-wrap: wrap; }
+    .review-actions .btn { flex: 1 1 160px; }
+  }
+</style>
