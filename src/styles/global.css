@@ -698,3 +698,28 @@ h1,h2{font-weight:500;letter-spacing:-.01em}
 .service-badge{letter-spacing:.06em}
 /* devil's advocate fix: service cards ek jaise grid nahi, pehla card editorial wide */
 @media(min-width:1120px){.service-cards .service-card:first-child{grid-column:span 2}.service-cards .service-card:first-child .service-photo img{height:300px}}
+
+/* Motion upgrade 31 Dec 2026 night: GSAP + ScrollTrigger (motion.js).
+   CSS sirf hover micro-interaction; scroll/entrance GSAP se.
+   Purani card-rise/hero-rise CSS animation band, warna GSAP se takrayegi. */
+.hero-copy{animation:none}
+.service-cards .service-card{animation:none}
+.btn{transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease,transform 220ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.38)}
+  .btn:active{transform:translateY(0);box-shadow:none}
+  .service-card,.blog-card,.trust-grid li,.steps li{transition:transform 320ms cubic-bezier(.22,1,.36,1),border-color 250ms ease,box-shadow 320ms ease}
+  .service-card:hover,.blog-card:hover{transform:translateY(-5px)}
+  .trust-grid li:hover,.steps li:hover{transform:translateY(-3px);border-color:rgba(194,161,92,.45)}
+  .menu-book:hover{transform:translateY(-1px)}
+  .gallery-six .illus-figure img,.gallery-eight .illus-figure img{transition:transform 700ms cubic-bezier(.22,1,.36,1)}
+  .gallery-six .illus-figure:hover img,.gallery-eight .illus-figure:hover img{transform:scale(1.045)}
+  .main-nav a{position:relative}
+  .main-nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:8px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 280ms cubic-bezier(.22,1,.36,1)}
+  .main-nav a:hover::after{transform:scaleX(1)}
+}
+.brand img{transition:width 280ms cubic-bezier(.22,1,.36,1),height 280ms cubic-bezier(.22,1,.36,1)}
+.site-header{transition:background-color 300ms ease,box-shadow 300ms ease}
+.faq-item summary{transition:color 200ms ease}
+.faq-item summary:hover{color:#d8c49a}
+[data-reveal]{transition:none}
