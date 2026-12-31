@@ -611,3 +611,39 @@ html[lang="hi"] .hindi-box{display:block}
 @media(min-width:861px){.closing-cta{padding:16px 0}}
 .closing-inner{grid-template-columns:minmax(0,1fr)}
 @media(max-width:860px){.closing-actions .btn{min-width:0;white-space:normal;font-size:13.5px;padding:10px 8px}}
+
+/* 31 Dec photo/button/speed pass: one button system, light motion */
+:root{--btn-h:52px;--btn-r:14px}
+.btn{min-height:var(--btn-h);padding:14px 26px;border-radius:var(--btn-r);font-size:15px;letter-spacing:.01em;transition:background-color 180ms ease,border-color 180ms ease,transform 180ms ease}
+.btn:active{transform:translateY(1px)}
+.btn-row{gap:12px}
+.btn-row .btn{flex:1 1 0;min-width:0}
+@media(min-width:761px){.btn-row .btn{flex:0 1 auto;min-width:190px}}
+.hero-actions .btn,.closing-actions .btn{min-height:var(--btn-h);padding:14px 26px;font-size:15px}
+.menu-book{min-height:48px;min-width:92px;padding:12px 20px;border-radius:12px;font-size:14.5px}
+.header-inner .btn{min-height:48px;padding:12px 22px}
+.mobile-bar a{min-height:54px}
+.footer-chip{min-height:44px}
+/* hotel: photo and copy side by side, buttons inside copy card, never over photo */
+.hotel-copy{background:rgba(255,248,235,.04);border:1px solid rgba(212,175,95,.28);border-radius:20px;padding:26px}
+.hotel-copy .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.hotel-copy .btn{width:100%;white-space:normal;line-height:1.25}
+.hotel-more a{min-height:44px}
+@media(max-width:640px){.hotel-copy{padding:22px 18px}.hotel-copy .btn-row{grid-template-columns:1fr}.hotel-grid .illus-figure img{height:260px}}
+@media(min-width:861px){.hotel-compact .hotel-grid>div{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:stretch}.hotel-compact .hotel-grid .illus-figure img{height:100%;min-height:420px}}
+/* smoothness: no heavy blur/shadow/zoom jank */
+.site-header,.mobile-bar,.hero-strip{backdrop-filter:none}
+.hero-bg{animation:none}
+.header-shrunk{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.booking-form{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+@media(hover:hover){.service-card:hover{box-shadow:0 10px 24px rgba(0,0,0,.35)}.service-card:hover .service-photo img{transform:scale(1.02)}}
+[data-reveal]{transition:opacity 450ms ease,transform 450ms ease}
+@view-transition{navigation:none}
+.illus-label{font-size:12px;background:rgba(5,4,3,.72);backdrop-filter:none}
+.footer-disclosure{color:#a99a7d;font-size:12.5px}
+@media(max-width:760px){.footer-base{display:grid;gap:8px}}
+/* typography breathing room */
+.lede{line-height:1.65}
+h2{letter-spacing:.01em}
+.btn{white-space:normal}
+@media(max-width:760px){.hero-bg{object-position:32% center}.btn-row .btn{padding:12px 10px;font-size:14.5px;line-height:1.25}}

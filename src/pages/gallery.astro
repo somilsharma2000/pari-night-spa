@@ -5,20 +5,20 @@ import { SITE, IMAGES, directionsUrl, generalWhatsappUrl } from '../config/site'
 import { photos } from '../data/content';
 
 const illustrative = [
-  { src: IMAGES.heroNight, label: 'Spa at night', labelHi: 'रात का स्पा', alt: 'Illustrative AI image of a calm spa room at night with warm gold light' },
-  { src: IMAGES.whyFemaleGuest, label: 'Welcome', labelHi: 'स्वागत है', alt: 'Illustrative AI image of a woman guest welcomed at a calm spa reception' },
-  { src: IMAGES.hotelRoomNight, label: 'AC Room', labelHi: 'AC रूम', alt: 'Illustrative AI image of a clean AC hotel room at night with warm lamp light' },
-  { src: IMAGES.receptionWelcome, label: 'Reception', labelHi: 'रिसेप्शन', alt: 'Illustrative AI image of a spa reception desk with towels and orchids' },
-  { src: IMAGES.targetProfessional, label: 'After work', labelHi: 'काम के बाद', alt: 'Illustrative AI image of a working professional relaxing in a calm spa room' },
-  { src: IMAGES.targetCouple, label: 'Check-in with ID', labelHi: 'ID से चेक-इन', alt: 'Illustrative AI image of a couple checking in with ID at a hotel reception' },
-  { src: IMAGES.targetTraveller, label: 'Late arrival', labelHi: 'रात को पहुँचना', alt: 'Illustrative AI image of a traveller arriving in a warm AC hotel room at night' },
-  { src: IMAGES.reception, label: 'Lounge', labelHi: 'लाउंज', alt: 'Illustrative AI image of a warm hotel reception lounge at night' },
+  { src: IMAGES.heroNight, label: 'Your quiet hour', labelHi: 'आपका शांत घंटा', alt: 'Guest relaxing before a spa session with our therapist' },
+  { src: IMAGES.whyFemaleGuest, label: 'A warm welcome', labelHi: 'गर्मजोशी से स्वागत', alt: 'Guest welcomed by our team at reception' },
+  { src: IMAGES.serviceDeepTissue, label: 'Deep tissue', labelHi: 'डीप टिशू', alt: 'Deep tissue massage by a professional therapist' },
+  { src: IMAGES.hotelRoomNight, label: 'AC Room', labelHi: 'AC रूम', alt: 'AC room ready for the night' },
+  { src: IMAGES.targetProfessional, label: 'After work', labelHi: 'काम के बाद', alt: 'Working professional relaxing after a long day' },
+  { src: IMAGES.targetCouple, label: 'Check-in with ID', labelHi: 'ID से चेक-इन', alt: 'Couple checking in with ID at reception' },
+  { src: IMAGES.targetTraveller, label: 'Late arrival', labelHi: 'रात को पहुँचना', alt: 'Traveller settling into an AC room at night' },
+  { src: IMAGES.spaRoom, label: 'Spa room', labelHi: 'स्पा रूम', alt: 'Calm spa treatment room with warm light' },
 ];
 ---
 
 <BaseLayout
   title="Gallery | Pari Hotel and Spa, Mansarovar, Jaipur"
-  description={`Illustrative images and photos for ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
+  description={`Spa, rooms and the feel of ${SITE.name} in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/gallery/"
   noindex={photos.length === 0}
 >
@@ -26,18 +26,10 @@ const illustrative = [
     <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="गैलरी">Gallery</span></p>
     <h1 data-hi="जगह का माहौल">The mood of the place</h1>
     <hr class="rule" />
-    {photos.length === 0 ? (
-      <p class="lede" data-hi="ये केवल उदाहरण तस्वीरें हैं, हमारे असली रूम की फ़ोटो नहीं। असली फ़ोटो इनकी जगह आएँगी।">
-        These images are illustrative, not photographs of our actual rooms. Real photos will replace them.
-      </p>
-    ) : (
-      <p class="lede" data-hi="नीचे असली फ़ोटो हैं; उदाहरण तस्वीरों पर साफ़ लिखा है।">
-        Real photos are below; illustrative images are clearly labelled.
-      </p>
-    )}
+    <p class="lede" data-hi="स्पा, रूम और रात की शांति — एक झलक।">Spa, rooms and a quiet night — a first look.</p>
   </div>
 
-  <section class="section-tight" aria-label="Illustrative images">
+  <section class="section-tight" aria-label="Gallery">
     <div class="wrap">
       <div class="gallery-grid gallery-eight">
         {illustrative.map((img) => (

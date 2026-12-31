@@ -121,6 +121,8 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0908" />
     <title>{title}</title>
+    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-target-800.webp`} media="(max-width: 760px)" />}
+    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-target-1200.webp`} media="(min-width: 761px)" />}
     <meta name="description" content={description} />
     {(noindex || siteNoindex) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
@@ -256,6 +258,7 @@ const schema = {
 
         <div class="footer-base">
           <span data-hi={`© ${new Date().getFullYear()} ${SITE.nameHi}`}>© {new Date().getFullYear()} {SITE.name}</span>
+          <span class="footer-disclosure" data-hi="तस्वीरें माहौल दिखाने के लिए हैं; असली फ़ोटो जल्द आएँगी।">Images show the mood of the place; real property photos coming soon.</span>
           <span class="footer-legal">
             <a href={`${import.meta.env.BASE_URL}privacy-policy/`} data-hi="गोपनीयता नीति">Privacy policy</a>
             <a href={`${import.meta.env.BASE_URL}terms/`} data-hi="शर्तें">Terms</a>
