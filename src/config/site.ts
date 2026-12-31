@@ -77,6 +77,8 @@ export const IMAGES = {
   whyFemaleGuest: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,
   hotelRoomNight: `${import.meta.env.BASE_URL}images/ai/hotel-room-night.webp`,
   receptionWelcome: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,
+  gallerySpaDetail: `${import.meta.env.BASE_URL}images/ai/gallery-spa-detail.webp`,
+  galleryRoomNight: `${import.meta.env.BASE_URL}images/ai/gallery-room-night.webp`,
 } as const;
 
 /** Responsive srcset for the AI illustrative images (480/800/1200/1600w). */

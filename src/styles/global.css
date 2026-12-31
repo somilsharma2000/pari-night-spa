@@ -600,7 +600,7 @@ html[lang="hi"] .hindi-box{display:block}
   .site-footer{padding:20px 0 14px}
   .footer-cols{gap:15px 20px}
   .footer-social{gap:8px;flex-wrap:nowrap}
-  .footer-social a{flex:1 1 0;justify-content:center;border:1px solid #2c241a;border-radius:999px;padding:6px 8px;min-height:40px;text-align:center;line-height:1.25}
+  .footer-social a{flex:1 1 0;justify-content:center;border:1px solid #2c241a;border-radius:999px;padding:6px 8px;min-height:40px;text-align:center;line-height:1.25;white-space:nowrap}
   .footer-base{margin-top:14px}
 }
 @media(min-width:861px){

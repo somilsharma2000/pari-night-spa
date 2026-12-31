@@ -116,8 +116,8 @@ export const articles: BlogArticle[] = [
     description:
       'First spa visit guide for Mansarovar, Jaipur: booking, clothes, pressure, hygiene and payment, explained simply by Pari Hotel and Spa.',
     date: '2026-12-31',
-    image: IMAGES.reception,
-    imageAlt: 'Illustrative AI image of a warm hotel reception lounge at night',
+    image: IMAGES.whyFemaleGuest,
+    imageAlt: 'Illustrative AI image of a guest being welcomed by the team on a first spa visit',
     summary: 'Booking, clothes, pressure and hygiene explained simply, so your first visit feels easy.',
     summaryHi: 'बुकिंग, कपड़े, दबाव और सफ़ाई आसान भाषा में।',
     intro:

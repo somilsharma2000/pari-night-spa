@@ -50,7 +50,6 @@ const { showImage = true, compact = false } = Astro.props;
       <div>
         <ul class="spec-list">
           <li><span data-hi="रूम">Rooms</span><span data-hi={`${room.roomCount} AC रूम`}>{room.roomCount} AC rooms</span></li>
-          <li><span data-hi="कीमत">Price</span><span data-hi={`${inr(room.pricePerNight)} / रात, ${room.taxNoteHi}`}>{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</span></li>
           <li><span data-hi="चेक-इन">Check-in</span><span>{room.checkIn}</span></li>
           <li><span data-hi="चेक-आउट">Check-out</span><span>{room.checkOut}</span></li>
           <li><span data-hi="शामिल है">Included</span><span data-hi={room.amenitiesHi?.join(' · ')}>{room.amenities.join(' · ')}</span></li>
