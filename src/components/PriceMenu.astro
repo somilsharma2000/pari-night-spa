@@ -5,6 +5,8 @@ import { inr, whatsappUrl, SITE, aiSrcset } from '../config/site';
 // Neutral guidance badges only. No "most booked" claim: no booking data
 // exists to prove it. Entry price anchors first; the mid-priced firm
 // session is framed as the balanced step-up.
+const { headingTag = 'h3' } = Astro.props;
+const Heading = headingTag;
 const badgeFor = (name: string) =>
   name === 'Normal Massage'
     ? { en: 'Easy first visit', hi: 'पहली बार के लिए आसान', cls: 'badge-entry' }
@@ -36,7 +38,7 @@ const badgeFor = (name: string) =>
           {badgeFor(service.name) && (
             <span class={`service-badge ${badgeFor(service.name)!.cls}`} data-hi={badgeFor(service.name)!.hi}>{badgeFor(service.name)!.en}</span>
           )}
-          <h3 class="service-name" data-hi={service.nameHi ?? service.name}>{service.name}</h3>
+          <Heading class="service-name" data-hi={service.nameHi ?? service.name}>{service.name}</Heading>
           <p class="service-meta">
             <span data-hi={service.descriptionHi ?? service.description}>{service.description}</span>
           </p>

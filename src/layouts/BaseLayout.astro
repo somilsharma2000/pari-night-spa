@@ -165,7 +165,7 @@ const schema = {
           <a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a>
           <a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a>
         </nav>
-        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language" data-hi-aria="भाषा बदलें" aria-pressed="false"><span class="lang-en">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-hi">हिंदी</span></button>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="EN हिंदी — switch language" data-hi-aria="EN हिंदी — भाषा बदलें" aria-pressed="false"><span class="lang-en">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-hi">हिंदी</span></button>
         <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
         <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.nameHi} को कॉल करें`} data-hi="कॉल करें">Call</a>
       </div>
@@ -185,7 +185,7 @@ const schema = {
     <!-- Closing CTA band + premium complete footer (agency framework:
          CTA band, brand+trust+social, visit/NAP, spa & stay prices,
          explore links, legal base line). Har page par, BaseLayout se. -->
-    <div class="closing-cta">
+    <section class="closing-cta" aria-label="Book Pari Hotel and Spa">
       <div class="wrap closing-inner">
         <div class="closing-copy">
           <p class="closing-line" data-hi="एक शांत घंटा, रात के किसी भी पहर।">A quiet hour, any hour of the night.</p>
@@ -196,7 +196,7 @@ const schema = {
           <a class="btn btn-outline" href={SITE.phoneHref} data-hi={`कॉल ${SITE.phoneDisplay.replace('+91 ', '')}`}>Call {SITE.phoneDisplay.replace('+91 ', '')}</a>
         </div>
       </div>
-    </div>
+    </section>
 
     <footer class="site-footer">
       <div class="wrap">
