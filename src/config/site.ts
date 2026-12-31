@@ -93,7 +93,20 @@ export const IMAGES = {
   receptionWelcome: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,
   gallerySpaDetail: `${import.meta.env.BASE_URL}images/ai/gallery-spa-detail.webp`,
   galleryRoomNight: `${import.meta.env.BASE_URL}images/ai/gallery-room-night.webp`,
+  lounge: `${import.meta.env.BASE_URL}images/ai/lounge.webp`,
+  roomDetail: `${import.meta.env.BASE_URL}images/ai/room-detail.webp`,
+  serviceAroma: `${import.meta.env.BASE_URL}images/ai/service-aroma.webp`,
 } as const;
+
+/** Hero slideshow (1 Jan 2027): 5 attractive professional scenes,
+ * crossfade + slow Ken Burns. First slide preloads, rest lazy. */
+export const HERO_SLIDES = [
+  `${import.meta.env.BASE_URL}images/ai/hero-slide-welcome.webp`,
+  `${import.meta.env.BASE_URL}images/ai/hero-slide-therapy.webp`,
+  `${import.meta.env.BASE_URL}images/ai/hero-slide-portrait.webp`,
+  `${import.meta.env.BASE_URL}images/ai/hero-slide-room.webp`,
+  `${import.meta.env.BASE_URL}images/ai/hero-cinematic.webp`,
+] as const;
 
 /** Responsive srcset for the AI illustrative images (480/800/1200/1600w). */
 export function aiSrcset(src: string): string {

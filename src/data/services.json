@@ -28,7 +28,7 @@
       "order": 3,
       "price": 999,
       "image": "/images/ai/service-foot.webp",
-      "imageAlt": "Illustrative AI image of feet soaking in a brass bowl with flowers"
+      "imageAlt": "Illustrative AI image of foot reflexology massage by a professional therapist"
     },
     {
       "active": true,
@@ -38,7 +38,7 @@
       "order": 4,
       "price": 1299,
       "image": "/images/ai/service-scrub.webp",
-      "imageAlt": "Illustrative AI image of a brass scrub bowl with eucalyptus and candle light"
+      "imageAlt": "Illustrative AI image of a therapist preparing a body scrub in a brass bowl"
     },
     {
       "active": true,
@@ -57,8 +57,8 @@
       "name": "Aroma Therapy Massage",
       "order": 6,
       "price": 2499,
-      "image": "/images/ai/spa-detail.webp",
-      "imageAlt": "Illustrative AI image of spa towels, stones and frangipani flowers"
+      "image": "/images/ai/service-aroma.webp",
+      "imageAlt": "Illustrative AI image of aromatherapy massage with scented oils by a professional therapist"
     },
     {
       "active": true,

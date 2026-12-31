@@ -6,7 +6,7 @@ import ReviewSection from '../components/ReviewSection.astro';
 import FirstVisitTrust from '../components/FirstVisitTrust.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Lightbox from '../components/Lightbox.astro';
-import { SITE, IMAGES, generalWhatsappUrl, whatsappUrl, inr, aiSrcset } from '../config/site';
+import { SITE, IMAGES, HERO_SLIDES, generalWhatsappUrl, whatsappUrl, inr, aiSrcset } from '../config/site';
 import { articles } from '../data/blog';
 import { services, room, faqs, photos, activeOffers, settings, minSpaPrice, serviceSlug } from '../data/content';
 
@@ -44,19 +44,47 @@ const badgeFor = (name: string) =>
   <!-- 1. Cinematic hero. Image: IMAGES.heroNight (hero-cinematic.webp,
        subject right, copy space left, focal x=68% y=45%). -->
   <section class="hero-full" aria-labelledby="hero-heading">
-    <img
-      class="hero-bg"
-      src={IMAGES.heroNight}
-      srcset={aiSrcset(IMAGES.heroNight)}
-      sizes="(max-width: 760px) 280vw, 100vw"
-      alt=""
-      aria-hidden="true"
-      width="1920"
-      height="1080"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
+    <div class="hero-slides" aria-hidden="true">
+      {HERO_SLIDES.map((src, i) => (
+        <img
+          class={`hero-bg hero-slide${i === 0 ? ' is-active' : ''}`}
+          src={src}
+          srcset={aiSrcset(src)}
+          sizes="(max-width: 760px) 280vw, 100vw"
+          alt=""
+          width="1920"
+          height="1080"
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={i === 0 ? 'high' : 'low'}
+        />
+      ))}
+    </div>
+    <div class="hero-dots" aria-hidden="true">
+      {HERO_SLIDES.map((_, i) => <span class={`hero-dot${i === 0 ? ' is-active' : ''}`}></span>)}
+    </div>
+    <script is:inline>
+      (function () {
+        var slides = document.querySelectorAll('.hero-slide');
+        var dots = document.querySelectorAll('.hero-dot');
+        if (slides.length < 2) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var i = 0, timer = null;
+        function next() {
+          slides[i].classList.remove('is-active');
+          if (dots[i]) dots[i].classList.remove('is-active');
+          i = (i + 1) % slides.length;
+          slides[i].classList.add('is-active');
+          if (dots[i]) dots[i].classList.add('is-active');
+        }
+        function start() { if (!timer) timer = setInterval(next, 5500); }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        document.addEventListener('visibilitychange', function () {
+          document.hidden ? stop() : start();
+        });
+        start();
+      })();
+    </script>
     <div class="hero-overlay" aria-hidden="true"></div>
     <p class="hero-caption" data-hi="उदाहरण तस्वीर">Illustrative image</p>
     <div class="hero-inner">
@@ -119,6 +147,20 @@ const badgeFor = (name: string) =>
       </ul>
     </div>
   </section>
+
+  <!-- Marquee trust band: verified facts, slow scroll, pause on hover -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <span class="marquee-chunk">
+          <span>Open 24 hours</span><i>✦</i><span>Spa from ₹999 · 60 min</span><i>✦</i>
+          <span>AC room ₹1,499/night · tax included</span><i>✦</i><span>Female therapists</span><i>✦</i>
+          <span>Mansarovar, Jaipur</span><i>✦</i><span>Free parking · Free Wi-Fi</span><i>✦</i>
+          <span>Fixed prices, no bargaining</span><i>✦</i>
+        </span>
+      ))}
+    </div>
+  </div>
 
   {
     activeOffers.length > 0 && (

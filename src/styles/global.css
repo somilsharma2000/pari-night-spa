@@ -1089,3 +1089,65 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
 @media(min-width:861px){.why-list{grid-template-columns:1fr 1fr}}
 .illus-label{background:rgba(10,7,4,.82);padding:3px 9px;border-radius:999px;text-shadow:none}
 .therapy-name a,.service-name a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Hero slideshow 1 Jan 2027: 5 photos crossfade + Ken Burns */
+.hero-slides{position:absolute;inset:0;overflow:hidden}
+.hero-slide{opacity:0;transition:opacity 1.6s ease;will-change:opacity}
+.hero-slide.is-active{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  .hero-slide.is-active{animation:kenburns 7s ease-out both}
+  @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+}
+.hero-dots{position:absolute;right:20px;bottom:22px;z-index:3;display:flex;gap:7px}
+.hero-dot{width:7px;height:7px;border-radius:999px;background:rgba(243,234,217,.35);transition:all .5s ease}
+.hero-dot.is-active{width:22px;background:var(--gold)}
+@media(max-width:760px){.hero-slide{object-position:62% center}.hero-dots{bottom:78px}}
+/* axe contrast fix 1 Jan 2027 */
+.hero-actions .btn-wa{color:#171310;font-weight:700}
+.first-note strong{color:var(--bronze-dark)}
+.section-ivory .first-note strong{color:var(--bronze-dark)}
+.enquiry-alt{color:#e8dcc6}
+.enquiry-alt a{color:#d8c49a}
+.first-note strong{color:#d8c49a}
+.section-ivory .first-note strong{color:var(--bronze-dark)}
+.section-ivory .enquiry-alt{color:var(--ivory-soft)}
+.section-ivory .enquiry-alt a{color:var(--bronze-dark)}
+@media(max-width:760px){
+  .hero-slide:nth-child(1){object-position:30% center}
+  .hero-slide:nth-child(2){object-position:68% center}
+  .hero-slide:nth-child(3){object-position:68% center}
+  .hero-slide:nth-child(4){object-position:35% center}
+  .hero-slide:nth-child(5){object-position:68% center}
+}
+
+/* Motion features 1 Jan 2027: marquee, hover zoom, tilt, page transition */
+.marquee{overflow:hidden;background:#0d0b09;border-block:1px solid rgba(194,161,92,.25);padding:14px 0}
+.marquee-track{display:flex;width:max-content}
+.marquee-chunk{display:flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--font-serif,serif);font-size:17px;letter-spacing:.04em;color:#e8dcc6;white-space:nowrap}
+.marquee-chunk i{color:var(--gold);font-style:normal;font-size:11px}
+@media(prefers-reduced-motion:no-preference){
+  .marquee-track{animation:marquee-scroll 36s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes marquee-scroll{to{transform:translateX(-50%)}}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .service-photo img,.blog-card img{transition:transform 700ms cubic-bezier(.22,1,.36,1)}
+  .service-card:hover .service-photo img,.blog-card:hover img{transform:scale(1.06)}
+  .illus-figure{overflow:hidden}
+  .illus-figure img{transition:transform 800ms cubic-bezier(.22,1,.36,1)}
+  .illus-figure:hover img{transform:scale(1.05)}
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);transition:transform 650ms ease;pointer-events:none}
+  .btn:hover::after{transform:translateX(120%)}
+}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Overlap fix 1 Jan 2027 (user report + checker audit):
+   content-visibility reserved 720px per section, real height alag,
+   scroll par page jump = button/text photo par overlap dikhta tha.
+   Band kiya. Header solid, mobile bar ke liye body padding. */
+html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .closing-cta,html.js .site-footer{content-visibility:visible;contain-intrinsic-size:none}
+.site-header{background:#100c08}
+.mobile-bar{background:#14110d}
+@media(max-width:1199px){body{padding-bottom:56px}}

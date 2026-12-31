@@ -152,8 +152,8 @@ export const articles: BlogArticle[] = [
     description:
       'Head and shoulder or foot massage in Mansarovar, Jaipur, for desk work, driving and standing all day. Fixed ₹999 for 1 hour at Pari Hotel and Spa.',
     date: '2026-12-31',
-    image: IMAGES.targetProfessional,
-    imageAlt: 'Illustrative AI image of a working professional relaxing in a calm spa room',
+    image: IMAGES.lounge,
+    imageAlt: 'Illustrative AI image of guests relaxing with herbal tea in a spa lounge',
     summary: 'Neck and shoulders heavy, or feet tired? Pick the small session that fits your day.',
     summaryHi: 'गर्दन-कंधा भारी है या पैर थके हैं, सही छोटा सत्र चुनिए।',
     intro:

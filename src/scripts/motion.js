@@ -22,7 +22,7 @@ if (!reduced) {
   const vh = window.innerHeight;
 
   // 1) Hero background slow parallax + settle scale on scroll.
-  const heroBg = document.querySelector('.hero-bg');
+  const heroBg = document.querySelector('.hero-slides');
   if (heroBg) {
     gsap.fromTo(
       heroBg,
@@ -122,3 +122,16 @@ if (!reduced) {
     });
   });
 }
+
+  // 6) Card tilt subtle (desktop fine-pointer only, max 4deg).
+  if (!reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.service-card,.blog-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(card, { rotateY: x * 4, rotateX: -y * 4, transformPerspective: 900, duration: 0.4, ease: 'power2.out' });
+      });
+      card.addEventListener('pointerleave', () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.5, ease: 'power3.out' }));
+    });
+  }
