@@ -1,9 +1,18 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/600.css';
+// Latin subsets only (speed pass 31 Dec 2026): the full imports pulled
+// 8 font files (~218KB: latin + latin-ext + extra for the rupee sign),
+// and every font swap re-laid-out the whole long page = TBT. Hindi and
+// the rupee sign already fall back to system fonts, unchanged.
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
 import '../styles/global.css';
+// Preload the two first-paint fonts (headline serif + body sans) so
+// the swap lands before/at first paint instead of re-laying-out the
+// page afterwards. Other weights load normally.
+import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
 import { services, room, settings } from '../data/content';
 
@@ -121,12 +130,14 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0908" />
     <title>{title}</title>
-    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-target-800.webp`} media="(max-width: 760px)" />}
-    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-target-1200.webp`} media="(min-width: 761px)" />}
+    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-target-800.webp`} media="(max-width: 760px)" fetchpriority="high" />}
+    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-target-1200.webp`} media="(min-width: 761px)" fetchpriority="high" />}
+    <link rel="preload" as="font" type="font/woff2" href={cormorant500} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={inter400} crossorigin />
     <meta name="description" content={description} />
     {(noindex || siteNoindex) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
-    <link rel="icon" href={SITE.logoPath} type="image/jpeg" />
+    <link rel="icon" href={SITE.logoSmallPath} type="image/jpeg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
@@ -150,7 +161,7 @@ const schema = {
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.nameHi} | होम`}>
-          <img src={SITE.logoPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="52" height="52" />
+          <img src={SITE.logoSmallPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="52" height="52" />
           <span class="brand-text">
             <span class="brand-name" data-hi={SITE.nameHi}>{SITE.name}</span>
             <span class="brand-name-short" aria-hidden="true" data-hi={SITE.nameHi}>Pari Hotel and Spa</span>
@@ -203,7 +214,7 @@ const schema = {
         <div class="footer-cols">
           <div class="footer-brandcol">
             <a class="footer-brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.nameHi} | होम`}>
-              <img src={SITE.logoPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="56" height="56" loading="lazy" />
+              <img src={SITE.logoSmallPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="56" height="56" loading="lazy" />
               <strong data-hi={SITE.nameHi}>{SITE.name}</strong>
             </a>
             <p class="footer-tagline" data-hi="मानसरोवर, जयपुर में प्रोफेशनल स्पा और स्टे। तय कीमत, कोई मोलभाव नहीं।">Professional spa and stay in Mansarovar, Jaipur. Fixed prices, no bargaining.</p>
@@ -340,7 +351,26 @@ const schema = {
       })();
     </script>
     <script>
-      import "../scripts/motion.js";
+      // GSAP motion is below-fold work: load it on first scroll/input
+      // intent, or as a 6s prefetch for readers who have not scrolled
+      // yet, never in the first-paint path. (requestIdleCallback fired
+      // almost immediately and put GSAP init + ScrollTrigger's full
+      // page measure back into the TBT window.) Hero entrance +
+      // scroll cue are CSS now, so above-fold motion is identical and
+      // starts at paint. Reduced motion: GSAP never downloads.
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var done = false;
+        function load() {
+          if (done) return;
+          done = true;
+          import('../scripts/motion.js');
+        }
+        ['scroll', 'pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) {
+          window.addEventListener(ev, load, { passive: true, once: true });
+        });
+        setTimeout(load, 6000);
+      })();
     </script>
     <script is:inline>
       (function () {

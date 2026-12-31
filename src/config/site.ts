@@ -13,6 +13,10 @@ export const SITE = {
   phoneHref: 'tel:+917976942815',
   whatsappNumber: '917976942815',
   logoPath: `${import.meta.env.BASE_URL}images/pari-hotel-and-spa-logo.jpg`,
+  // Same exact logo, 176px derivative for header/footer/favicon slots
+  // (44-56px display): 7KB instead of the 1254px/73KB original, which
+  // stays for schema/og. Design unchanged, only downscaled.
+  logoSmallPath: `${import.meta.env.BASE_URL}images/pari-hotel-and-spa-logo-176.jpg`,
   // Logo is static everywhere (user rejected logo animation).
   address: {
     street: 'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector 4, Mansarovar',

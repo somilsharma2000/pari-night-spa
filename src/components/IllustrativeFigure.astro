@@ -32,7 +32,7 @@ const srcset = isAiImage
     height="900"
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
-    fetchpriority={eager ? 'high' : undefined}
+    fetchpriority={eager ? 'high' : 'low'}
   />
   <figcaption>
     {label && <span class="illus-label" data-hi={labelHi ?? label}>{label}</span>}
