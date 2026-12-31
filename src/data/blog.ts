@@ -46,9 +46,9 @@ export const articles: BlogArticle[] = [
       head: ['Massage', 'Pressure', 'Oil', 'Feels best when', 'Price, 1 hour'],
       rows: [
         ['Normal', 'Light to medium', 'Yes', 'First visit, general relaxation', '₹999'],
-        ['Deep Tissue', 'Firm', 'Yes', 'Tight neck, shoulders or back', '₹2,000'],
-        ['Aroma', 'Light to medium', 'Scented oil', 'Stress, poor sleep, calm mood', '₹2,500'],
-        ['Thai', 'Medium to firm, stretching', 'No', 'Stiff body, want to feel stretched', '₹3,500'],
+        ['Deep Tissue', 'Firm', 'Yes', 'Tight neck, shoulders or back', '₹1,999'],
+        ['Aroma', 'Light to medium', 'Scented oil', 'Stress, poor sleep, calm mood', '₹2,499'],
+        ['Thai', 'Medium to firm, stretching', 'No', 'Stiff body, want to feel stretched', '₹3,499'],
       ],
     },
     sections: [
@@ -85,19 +85,19 @@ export const articles: BlogArticle[] = [
       head: ['Session, 1 hour', 'Price'],
       rows: [
         ['Normal Massage', '₹999'],
-        ['Head & Shoulder Massage', '₹1,000'],
-        ['Foot Massage', '₹1,000'],
-        ['Scrub Massage', '₹1,300'],
-        ['Deep Tissue Massage', '₹2,000'],
-        ['Aroma Therapy Massage', '₹2,500'],
-        ['Thai Massage', '₹3,500'],
+        ['Head & Shoulder Massage', '₹999'],
+        ['Foot Massage', '₹999'],
+        ['Scrub Massage', '₹1,299'],
+        ['Deep Tissue Massage', '₹1,999'],
+        ['Aroma Therapy Massage', '₹2,499'],
+        ['Thai Massage', '₹3,499'],
         ['AC room, per night, tax included', '₹1,499'],
       ],
     },
     sections: [
       { heading: 'What decides the price?', body: ['Four things matter most. First, time: a 30-minute session and a 60-minute session are different products. Second, type: a gentle relaxation massage and a firm deep-tissue or Thai session need different skill and effort. Third, place: rent, hygiene, laundry and trained staff cost money in a good location. Fourth, honesty: some prices look low because the real charge appears later. A fixed menu removes that game.'] },
       { heading: 'Why fixed price helps you', body: ['When price is fixed, you choose by need, not by bargaining skill. You know the cost before you leave home. There is no awkward discussion at the counter, and no pressure to buy a package you did not ask for. For families and first-time guests, that clarity matters as much as the massage itself.'] },
-      { heading: 'How to choose by budget', body: ['Under ₹1,000, the Normal massage at ₹999 gives a full hour of relaxation. Around ₹1,000, head-shoulder or foot sessions suit desk and driving days. If tight muscles need firm work, deep tissue at ₹2,000 is the step up. Aroma and Thai are premium choices for calm or stretching. Paying more is not always better. Paying for the right type is better.'] },
+      { heading: 'How to choose by budget', body: ['At ₹999, Normal, head-shoulder and foot sessions each give a full hour — pick by need: full body, neck-shoulders, or tired feet. If tight muscles need firm work, deep tissue at ₹1,999 is the step up. Aroma and Thai are premium choices for calm or stretching. Paying more is not always better. Paying for the right type is better.'] },
       { heading: 'What to check anywhere you book', body: ['Is the duration written clearly? Is the final price written, or only a discount percentage? Are therapists professional and is the place clean? Is the phone number the same on Google and the website? If any answer is unclear, call and ask before going. Pari Hotel and Spa is in Sector-4, Mansarovar, near Varun Path and Madhyam Marg, open 24 hours, with free parking and Wi-Fi. Sessions are strictly professional, female therapists only, and female guests are welcome.'] },
     ],
     faqs: [
@@ -106,7 +106,7 @@ export const articles: BlogArticle[] = [
       { q: 'Can I book on WhatsApp?', a: 'Yes, message +91 7976942815 with service and time.' },
     ],
     hindiSummary:
-      'मानसरोवर में स्पा की कीमत अक्सर साफ़ नहीं होती। हमारा मेनू तय है, Normal ₹999 से Thai ₹3,500 तक, सब 1 घंटा। कोई मोल-भाव नहीं, कोई छुपा चार्ज नहीं। बुकिंग: 7976942815।',
+      'मानसरोवर में स्पा की कीमत अक्सर साफ़ नहीं होती। हमारा मेनू तय है, Normal ₹999 से Thai ₹3,499 तक, सब 1 घंटा। कोई मोल-भाव नहीं, कोई छुपा चार्ज नहीं। बुकिंग: 7976942815।',
     related: 'which-massage-to-choose',
   },
   {
@@ -145,14 +145,14 @@ export const articles: BlogArticle[] = [
     title: 'Head, Shoulder and Foot Massage: Small Sessions for Desk and Driving Days',
     titleHi: 'सिर, कंधा और पैर मसाज',
     description:
-      'Head and shoulder or foot massage in Mansarovar, Jaipur, for desk work, driving and standing all day. Fixed ₹1,000 for 1 hour at Pari Hotel and Spa.',
+      'Head and shoulder or foot massage in Mansarovar, Jaipur, for desk work, driving and standing all day. Fixed ₹999 for 1 hour at Pari Hotel and Spa.',
     date: '2026-12-31',
     image: IMAGES.targetProfessional,
     imageAlt: 'Illustrative AI image of a working professional relaxing in a calm spa room',
     summary: 'Neck and shoulders heavy, or feet tired? Pick the small session that fits your day.',
     summaryHi: 'गर्दन-कंधा भारी है या पैर थके हैं, सही छोटा सत्र चुनिए।',
     intro:
-      'Some days the whole body does not feel tired. Only the neck and shoulders feel heavy from a screen, or the feet ache from driving and standing. On those days, a focused session can be a better choice than a full-body massage. At Pari Hotel and Spa in Mansarovar, Jaipur, Head & Shoulder massage and Foot massage are each ₹1,000 for a full hour, with fixed prices and no bargaining.',
+      'Some days the whole body does not feel tired. Only the neck and shoulders feel heavy from a screen, or the feet ache from driving and standing. On those days, a focused session can be a better choice than a full-body massage. At Pari Hotel and Spa in Mansarovar, Jaipur, Head & Shoulder massage and Foot massage are each ₹999 for a full hour, with fixed prices and no bargaining.',
     sections: [
       { heading: 'Head and shoulder, for desk and screen days', body: ['Long hours at a laptop, a phone held to the ear, or a long drive with hands fixed on the steering wheel often leave the neck, shoulders and upper back feeling tight. A head and shoulder session focuses the full hour on that area, with pressure adjusted to your comfort. Many guests choose it after work, before going home.'] },
       { heading: 'Foot massage, for driving and standing days', body: ['Sales work, shop duty, delivery rounds, long drives and travel days load the feet and calves. A foot session works slowly on the feet and lower legs, and many people find it deeply relaxing. If your job keeps you standing, or you have driven into Jaipur and your legs feel heavy, this is usually the right small session.'] },
@@ -166,7 +166,7 @@ export const articles: BlogArticle[] = [
       { q: 'Can I come late at night?', a: 'Yes, we are open 24 hours. A call before coming helps us keep your hour ready.' },
     ],
     hindiSummary:
-      'Desk या driving से गर्दन-कंधा भारी है तो Head & Shoulder, पैर थके हैं तो Foot massage। दोनों ₹1,000, पूरा 1 घंटा, कीमत तय। बुकिंग: 7976942815।',
+      'Desk या driving से गर्दन-कंधा भारी है तो Head & Shoulder, पैर थके हैं तो Foot massage। दोनों ₹999, पूरा 1 घंटा, कीमत तय। बुकिंग: 7976942815।',
     related: 'which-massage-to-choose',
   },
   {
@@ -213,7 +213,7 @@ export const articles: BlogArticle[] = [
       'Jaipur does not always run on office hours. A train arrives late, a drive from another city ends after midnight, a night shift finishes when the body is tired but the mind is still awake. For those hours, Pari Hotel and Spa in Mansarovar stays open 24 hours: spa sessions and AC rooms, with fixed prices written on our website.',
     sections: [
       { heading: 'When a late-night hour helps', body: ['After long driving, the neck, shoulders and legs often feel heavy; a one-hour massage before sleep can help you unwind. After a night shift, a quiet session can mark the end of the working day. And if you reach Jaipur too late to continue travelling, an AC room at ₹1,499 for the night is safer than driving tired.'] },
-      { heading: 'How late-night booking works', body: ['Call or WhatsApp +91 7976942815 before you come. Tell us the service or room you need and your expected arrival time. We will confirm availability honestly and keep your hour or room ready. Prices at night are the same fixed prices as the day: Normal massage ₹999 for 1 hour, Head & Shoulder and Foot ₹1,000, Deep Tissue ₹2,000, Aroma ₹2,500, Thai ₹3,500, and AC rooms ₹1,499 per night tax included. No night surcharge games, no bargaining at 2 AM.'] },
+      { heading: 'How late-night booking works', body: ['Call or WhatsApp +91 7976942815 before you come. Tell us the service or room you need and your expected arrival time. We will confirm availability honestly and keep your hour or room ready. Prices at night are the same fixed prices as the day: Normal massage ₹999 for 1 hour, Head & Shoulder and Foot ₹999, Deep Tissue ₹1,999, Aroma ₹2,499, Thai ₹3,499, and AC rooms ₹1,499 per night tax included. No night surcharge games, no bargaining at 2 AM.'] },
       { heading: 'Safety and professionalism', body: ['Night hours demand more clarity, not less. Our sessions are strictly professional at all hours, therapists are female, and female guests are welcome. The location is in Sector-4, Mansarovar, near Madhyam Marg, with free parking on site. For hotel stays, valid ID is required at check-in, as with any hotel.'] },
       { heading: 'A few honest notes', body: ['We have 8 rooms and a limited number of therapists, so a late-night walk-in without calling may mean a wait. Massage supports relaxation; it is not medical treatment, and if you are unwell, injured or pregnant, please check with a doctor first. If you feel too sleepy to drive, please do not drive. Call, rest, and continue in the morning.'] },
     ],
