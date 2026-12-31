@@ -66,13 +66,13 @@ const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
 // Hindi UI strings for CMS data, keyed by the English name so an admin
 // price edit never breaks the toggle. Unknown names fall back to English.
 const serviceHi: Record<string, { nameHi: string; descriptionHi: string }> = {
-  'Normal Massage': { nameHi: 'सामान्य मसाज', descriptionHi: 'पूरे शरीर की सामान्य मसाज।' },
-  'Head & Shoulder Massage': { nameHi: 'सिर और कंधे की मसाज', descriptionHi: 'सिर, गर्दन और कंधों पर ध्यान देने वाली मसाज।' },
-  'Foot Massage': { nameHi: 'पैर की मसाज', descriptionHi: 'पैरों और टांगों के निचले हिस्से की मसाज।' },
-  'Scrub Massage': { nameHi: 'स्क्रब मसाज', descriptionHi: 'मसाज के साथ बॉडी स्क्रब।' },
-  'Deep Tissue Massage': { nameHi: 'डीप टिश्यू मसाज', descriptionHi: 'थोड़े तेज़ दबाव वाली मसाज।' },
-  'Aroma Therapy Massage': { nameHi: 'अरोमा थेरेपी मसाज', descriptionHi: 'अरोमा थेरेपी मसाज सत्र।' },
-  'Thai Massage': { nameHi: 'थाई मसाज', descriptionHi: 'थाई शैली की मसाज।' },
+  'Normal Massage': { nameHi: 'सामान्य मसाज', descriptionHi: 'पूरे शरीर पर हल्का से बीच का दबाव, धीमी गति से। समझ न आए तो यही आसान पहली पसंद है — हल्का या तेज़ चाहिए तो थेरेपिस्ट को कभी भी बोलो।' },
+  'Head & Shoulder Massage': { nameHi: 'सिर और कंधे की मसाज', descriptionHi: 'पूरा घंटा सिर्फ़ सिर, गर्दन और कंधों पर, पूरे शरीर पर नहीं। डेस्क या ड्राइविंग से यही हिस्सा अकड़ा लगे तो Normal की जगह यह चुनो।' },
+  'Foot Massage': { nameHi: 'पैर की मसाज', descriptionHi: 'पूरा घंटा पैरों और टांगों के निचले हिस्से पर, पूरे शरीर पर नहीं। दिन भर खड़े रहने, चलने या सफ़र के बाद पैर सबसे थके लगें तो यह सही है।' },
+  'Scrub Massage': { nameHi: 'स्क्रब मसाज', descriptionHi: 'पहले शरीर पर स्क्रब, फिर उसी घंटे में मसाज। सिर्फ़ आराम नहीं, त्वचा भी ताज़ा-स्क्रब महसूस करनी हो तो Normal की जगह यह चुनो।' },
+  'Deep Tissue Massage': { nameHi: 'डीप टिश्यू मसाज', descriptionHi: 'गर्दन, कंधों और पीठ जैसे अकड़े हिस्सों पर धीमा, तेज़ दबाव। Normal से ऊपर तभी जाओ जब तेज़ दबाव पसंद हो — ज़्यादा लगे तो तुरंत बोलो।' },
+  'Aroma Therapy Massage': { nameHi: 'अरोमा थेरेपी मसाज', descriptionHi: 'सुगंधित तेल के साथ हल्का से बीच का दबाव, Normal से धीमी और शांत गति। सबसे शांत घंटा चाहिए और तेज़ दबाव पसंद नहीं, तो यह चुनो।' },
+  'Thai Massage': { nameHi: 'थाई मसाज', descriptionHi: 'तेल के बिना, ढीले आरामदायक कपड़ों में दबाव के साथ stretching। Normal की तेल-मसाज से अलग है — शरीर अकड़ा लगे और stretch चाहिए तो यह चुनो।' },
 };
 export const services: Service[] = ((servicesData.services ?? []) as Service[])
   .filter((s) => s.active && s.name && Number.isFinite(s.price) && s.price > 0)

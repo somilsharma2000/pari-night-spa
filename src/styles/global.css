@@ -798,3 +798,17 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
   .article-table.cols-5 th:nth-child(4){width:24%}
   .article-table.cols-5 th:nth-child(5){width:19%}
 }
+
+/* Devil's-advocate fixer 31 Dec 2026 night: first-visit trust block,
+   hero face clearance on phone, Normal card client in frame. */
+.first-lede{margin-bottom:var(--s3)}
+.first-note{margin:var(--s3) 0 0;padding:16px 18px;background:#14110d;border:1px solid rgba(212,175,95,.35);border-radius:12px;color:var(--ink-soft);line-height:1.6}
+.first-note strong{color:var(--gold)}
+@media(max-width:760px){
+  /* Taller hero image shifted up: therapist's face sits clear above the
+     eyebrow/headline block instead of behind it. */
+  .hero-bg{top:-76px;height:calc(100% + 76px);object-position:32% center}
+}
+/* Normal card: window low enough to keep the client (head at ~60% of the
+   photo) in frame while the therapist's face stays in too. */
+.service-cards .service-card:first-child .service-photo img{object-position:center 22%}

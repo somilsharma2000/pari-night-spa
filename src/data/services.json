@@ -2,7 +2,7 @@
   "services": [
     {
       "active": true,
-      "description": "A general full-body massage session.",
+      "description": "Light-to-medium pressure over the full body at a slow pace. The simple first choice if you are unsure — tell the therapist any time if you want it lighter or firmer.",
       "durationMinutes": 60,
       "name": "Normal Massage",
       "order": 1,
@@ -12,7 +12,7 @@
     },
     {
       "active": true,
-      "description": "A massage session focused on the head, neck and shoulders.",
+      "description": "The full hour stays on the head, neck and shoulders instead of the whole body. Pick this over Normal when desk work or driving leaves that area feeling tight.",
       "durationMinutes": 60,
       "name": "Head & Shoulder Massage",
       "order": 2,
@@ -22,7 +22,7 @@
     },
     {
       "active": true,
-      "description": "A massage session focused on the feet and lower legs.",
+      "description": "The full hour is spent on the feet and lower legs, not the full body. A good pick after a long day of standing, walking or travelling, when your feet feel most tired.",
       "durationMinutes": 60,
       "name": "Foot Massage",
       "order": 3,
@@ -32,7 +32,7 @@
     },
     {
       "active": true,
-      "description": "A body scrub session with massage.",
+      "description": "A body scrub worked over the skin, followed by massage in the same hour. Choose it over Normal when you want your skin to feel freshly scrubbed, not only relaxed.",
       "durationMinutes": 60,
       "name": "Scrub Massage",
       "order": 4,
@@ -42,7 +42,7 @@
     },
     {
       "active": true,
-      "description": "A firmer-pressure massage session.",
+      "description": "Slower, firmer pressure aimed at tight areas like the neck, shoulders and back. Step up from Normal only if you like strong pressure — say so at once if it feels too much.",
       "durationMinutes": 60,
       "name": "Deep Tissue Massage",
       "order": 5,
@@ -52,7 +52,7 @@
     },
     {
       "active": true,
-      "description": "An aroma therapy massage session.",
+      "description": "Light-to-medium pressure with scented oil, at a slower, quieter pace than Normal. For guests who want the calmest hour and do not enjoy firm pressure.",
       "durationMinutes": 60,
       "name": "Aroma Therapy Massage",
       "order": 6,
@@ -62,7 +62,7 @@
     },
     {
       "active": true,
-      "description": "A Thai-style massage session.",
+      "description": "Rhythmic pressure plus assisted stretching, without oil, in loose comfortable clothing. Unlike Normal’s oil massage — pick it when your body feels stiff and you want to be stretched.",
       "durationMinutes": 60,
       "name": "Thai Massage",
       "order": 7,

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import PriceMenu from '../components/PriceMenu.astro';
+import FirstVisitTrust from '../components/FirstVisitTrust.astro';
 import { SITE, generalWhatsappUrl, inr, directionsUrl, IMAGES } from '../config/site';
 import { services, faqs, minSpaPrice, room } from '../data/content';
 ---
@@ -33,37 +34,19 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
     <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Treatment room" labelHi="ट्रीटमेंट रूम" sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
-  <section aria-labelledby="booking-heading" class="section-flush">
-    <div class="wrap">
-      <h2 id="booking-heading" data-hi="बुकिंग कैसे होती है">How booking works</h2>
-      <hr class="rule" />
-      <ol class="steps">
-        <li>
-          <h3 data-hi="ट्रीटमेंट चुनें">Choose a treatment</h3>
-          <p><span data-hi="WhatsApp पर बुक करें, या कॉल करें">Book on WhatsApp, or call</span> {SITE.phoneDisplay}.</p>
-        </li>
-        <li>
-          <h3 data-hi="हम पुष्टि करते हैं">We confirm</h3>
-          <p data-hi="उपलब्धता जवाब में तय होती है। बुकिंग उसी जवाब के बाद तय मानी जाती है।">Availability is confirmed in the reply. A booking is confirmed only after that reply.</p>
-        </li>
-        <li>
-          <h3 data-hi="आ जाइए">Come in</h3>
-          <p><span>{SITE.addressLine}.</span> <span data-hi="मुफ़्त पार्किंग उपलब्ध है।">Free parking is available.</span></p>
-        </li>
-      </ol>
-      <div class="btn-row btn-row-spaced">
-        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
-          <span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span>
-        </a>
-        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
-          <span data-hi="रास्ता देखें">Get directions</span>
-        </a>
-        <a class="btn btn-outline" href="https://wa.me/c/917976942815" target="_blank" rel="noopener">
-          <span data-hi="WhatsApp कैटलॉग">WhatsApp catalogue</span>
-        </a>
-      </div>
+  <FirstVisitTrust headingId="spa-first-heading">
+    <div class="btn-row btn-row-spaced">
+      <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
+        <span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span>
+      </a>
+      <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
+        <span data-hi="रास्ता देखें">Get directions</span>
+      </a>
+      <a class="btn btn-outline" href="https://wa.me/c/917976942815" target="_blank" rel="noopener">
+        <span data-hi="WhatsApp कैटलॉग">WhatsApp catalogue</span>
+      </a>
     </div>
-  </section>
+  </FirstVisitTrust>
 
   <section class="cross-sell" aria-labelledby="spa-cross-heading">
     <div class="wrap">

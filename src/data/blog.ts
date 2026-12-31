@@ -49,14 +49,14 @@ export const articles: BlogArticle[] = [
       rows: [
         ['Normal', 'Light to medium', 'Yes', 'First visit, general relaxation', '₹999'],
         ['Deep Tissue', 'Firm', 'Yes', 'Tight neck, shoulders or back', '₹1,999'],
-        ['Aroma', 'Light to medium', 'Scented oil', 'Stress, poor sleep, calm mood', '₹2,499'],
+        ['Aroma', 'Light to medium', 'Scented oil', 'Want the calmest hour, no firm pressure', '₹2,499'],
         ['Thai', 'Medium to firm, stretching', 'No', 'Stiff body, want to feel stretched', '₹3,499'],
       ],
     },
     sections: [
       { heading: 'Normal massage, the safe first choice', body: ['If this is your first spa visit, or you simply want one quiet hour, start here. The pressure is gentle to medium, the pace is slow, and most guests find it easy to relax. At ₹999 for a full hour, it is also the clearest way to understand what you like before trying a stronger session.'] },
       { heading: 'Deep tissue, firm pressure for tight areas', body: ['Desk work, long driving and gym days often leave the neck, shoulders and back feeling tight. Deep tissue uses slower, firmer pressure on those areas. It can feel intense during the session, so always tell your therapist if the pressure is too much. More pain does not mean a better session. A good therapist adjusts.'] },
-      { heading: 'Aroma massage, for stress and sleep', body: ['Aroma uses gentle strokes with scented oil. People usually choose it when the mind feels busy, sleep has been poor, or they want the calmest possible hour. If strong pressure puts you off, aroma is usually the most comfortable option.'] },
+      { heading: 'Aroma massage, the calmest hour', body: ['Aroma uses gentle strokes with scented oil at a slower, quieter pace than Normal. People usually choose it when they want the calmest possible hour. If strong pressure puts you off, aroma is usually the most comfortable option.'] },
       { heading: 'Thai massage, stretching without oil', body: ['Thai massage combines rhythmic pressure with assisted stretching, and it is done without oil. Many guests describe it as feeling stretched and lighter afterwards. Choose it when your body feels stiff from sitting, driving or travel, and you prefer to stay in loose, comfortable clothing.'] },
       { heading: 'How to decide in 10 seconds', body: ['First visit or unsure: Normal. Specific tight spots and you like firm pressure: Deep Tissue. Stressed mind, want calm: Aroma. Stiff body, want stretching, no oil: Thai.'] },
       { heading: 'Before you book', body: ['Massage is a relaxation service, not medical treatment. If you are pregnant, recovering from injury or surgery, have high blood pressure, a heart condition or a skin infection, please check with your doctor first and tell us before booking. At Pari Hotel and Spa, sessions are strictly professional, therapists are female, female guests are welcome, and prices are fixed with no bargaining. We are open 24 hours in Mansarovar, near Madhyam Marg.'] },

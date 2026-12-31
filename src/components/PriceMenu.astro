@@ -17,14 +17,14 @@ const badgeFor = (name: string) =>
 
 <ul class="service-cards">
   {
-    services.map((service) => (
+    services.map((service, i) => (
       <li class={`service-card${badgeFor(service.name) ? ' service-featured' : ''}`}>
         {service.image && (
           <figure class="service-photo">
             <img
               src={service.image}
               srcset={aiSrcset(service.image)}
-              sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 380px"
+              sizes={i === 0 ? '(max-width: 760px) 100vw, (max-width: 1119px) 50vw, 760px' : '(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 380px'}
               alt={service.imageAlt ?? `Illustrative AI image for ${service.name}`}
               data-hi-alt={(service.imageAlt ?? '').replace('Illustrative AI image', 'उदाहरण AI तस्वीर')}
               width="1600"

@@ -63,9 +63,9 @@ collections:
               # Hidden so it cannot drift; validate-content.mjs enforces it.
               - { name: durationMinutes, label: Duration (minutes), widget: hidden, default: 60 }
               - name: description
-                label: One-line description
+                label: Description (1-2 lines)
                 widget: string
-                hint: Plain factual wording only. No medical claims, no invented details.
+                hint: Say the pressure style, the focus area, and who it suits vs Normal Massage. Plain factual wording only — no medical/cure claims, no invented details. Hindi version is kept in code (src/data/content.ts), tell the developer if you change this.
               - name: image
                 label: Service photo
                 widget: image

@@ -1,0 +1,63 @@
+---
+import { SITE } from '../config/site';
+
+// First-visit trust block (home + spa). Known facts only: WhatsApp slot
+// confirmation, fixed price, free parking, female therapists, ID for a
+// couples room. No hygiene practice is claimed here — the copy invites
+// the customer to ask before booking instead. Add a hygiene line only
+// after the owner confirms the actual practice (fresh towel / bed etc.).
+const { headingId = 'first-heading', guideLink = false } = Astro.props;
+---
+
+<section class="first-visit" aria-labelledby={headingId}>
+  <div class="wrap">
+    <h2 id={headingId} data-hi="पहली बार आ रहे हो?">Pehli baar aa rahe ho?</h2>
+    <hr class="rule" />
+    <p class="lede first-lede" data-hi="काउंटर पर कोई confusion नहीं होगा। आना बिल्कुल ऐसा होता है:">
+      No confusion at the counter. This is exactly how a visit goes:
+    </p>
+    <ol class="steps first-steps">
+      <li>
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3 data-hi="WhatsApp पर slot confirm करो">Confirm your slot on WhatsApp</h3>
+        <p>
+          <span data-hi="सेवा और समय भेजो। बुकिंग हमारे जवाब के बाद ही confirm होती है, उससे पहले नहीं।">
+            Send the service and time. Your booking is confirmed only after our reply, not before.
+          </span>
+          {' '}{SITE.phoneDisplay}
+        </p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3 data-hi="आओ, कीमत पहले से तय है">Arrive — the price is already fixed</h3>
+        <p data-hi="जो menu में लिखा है, वही देना है। मोल-भाव नहीं, बाद में extra charge नहीं। जगह पर मुफ़्त parking है।">
+          What the menu says is what you pay. No bargaining, no extra charge later. Free parking at the property.
+        </p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3 data-hi="सिर्फ़ महिला थेरेपिस्ट">Female therapists only</h3>
+        <p data-hi="महिला ग्राहकों का भी स्वागत है। दबाव हल्का, बीच का या तेज़ — session के बीच में भी बोल सकते हो।">
+          Female guests are welcome too. Light, medium or firm pressure — you can speak up during the session too.
+        </p>
+      </li>
+    </ol>
+    <p class="first-note">
+      <strong data-hi="Privacy, सीधी बात:">Privacy, plainly:</strong>{' '}
+      <span data-hi="स्पा बुकिंग के लिए WhatsApp पर सिर्फ़ सेवा और समय चाहिए। रूम लेने वाले कपल्स को valid ID लाना है। सफ़ाई या किसी भी बात का सवाल है तो बुकिंग से पहले WhatsApp पर पूछ लो, जवाब के बाद ही decide करो।">
+        For a spa booking we only need the service and time on WhatsApp. Couples taking a room need to bring valid ID.
+        Any question about cleanliness or anything else? Ask on WhatsApp before you book, and decide after the answer.
+      </span>
+    </p>
+    {
+      guideLink && (
+        <p class="first-link">
+          <a class="text-link" href={`${import.meta.env.BASE_URL}blog/first-spa-visit-guide/`} data-hi="पहली बार की पूरी गाइड पढ़ें">
+            Read the first-visit guide
+          </a>
+        </p>
+      )
+    }
+    <slot />
+  </div>
+</section>
