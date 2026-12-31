@@ -37,7 +37,7 @@ const extraSchema = [
 ];
 ---
 
-<BaseLayout title={`${article.title} | Pari Hotel and Spa`} description={article.description} path={`/blog/${article.slug}/`} extraSchema={extraSchema}>
+<BaseLayout title={`${article.seoTitle ?? article.title} | Pari Hotel and Spa`} description={article.description} path={`/blog/${article.slug}/`} extraSchema={extraSchema} ogType="article">
   <article class="wrap article">
     <p class="breadcrumb">
       <a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <a href={`${import.meta.env.BASE_URL}blog/`} data-hi="गाइड">Guide</a>
@@ -53,7 +53,7 @@ const extraSchema = [
     {
       article.table && (
         <div class="table-scroll">
-          <table class="article-table">
+          <table class={`article-table cols-${article.table.head.length}`}>
             <thead>
               <tr>{article.table.head.map((h) => <th>{h}</th>)}</tr>
             </thead>

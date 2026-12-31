@@ -19,14 +19,14 @@ export const SITE = {
   logoSmallPath: `${import.meta.env.BASE_URL}images/pari-hotel-and-spa-logo-176.jpg`,
   // Logo is static everywhere (user rejected logo animation).
   address: {
-    street: 'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector 4, Mansarovar',
+    street: 'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector-4, Mansarovar',
     locality: 'Jaipur',
     region: 'Rajasthan',
     postalCode: '302020',
     country: 'IN',
   },
   addressLine:
-    'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector 4, Mansarovar, Jaipur 302020',
+    'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector-4, Mansarovar, Jaipur 302020',
   hoursLabel: 'Open 24 hours',
 } as const;
 

@@ -3,6 +3,7 @@ import { IMAGES } from '../config/site';
 export interface BlogArticle {
   slug: string;
   title: string;
+  seoTitle?: string;
   titleHi: string;
   description: string;
   date: string;
@@ -32,6 +33,7 @@ export const articles: BlogArticle[] = [
   {
     slug: 'which-massage-to-choose',
     title: 'Which Massage Should You Choose? Normal, Deep Tissue, Aroma or Thai',
+    seoTitle: 'Which Massage to Choose? Price and Pressure Guide',
     titleHi: 'कौन सी मसाज चुनें?',
     description:
       'Normal, deep tissue, aroma or Thai massage. A simple guide to pressure, oil and price at Pari Hotel and Spa, Mansarovar, Jaipur. From ₹999 for 1 hour.',
@@ -71,6 +73,7 @@ export const articles: BlogArticle[] = [
   {
     slug: 'spa-price-mansarovar-jaipur',
     title: 'Spa Price in Mansarovar, Jaipur: What a 1-Hour Massage Should Cost',
+    seoTitle: 'Spa Prices in Mansarovar, Jaipur: 1-Hour Menu',
     titleHi: 'मानसरोवर में स्पा की कीमत',
     description:
       'Honest spa prices in Mansarovar, Jaipur. 1-hour massage from ₹999, fixed menu, no bargaining at Pari Hotel and Spa, open 24 hours.',
@@ -112,6 +115,7 @@ export const articles: BlogArticle[] = [
   {
     slug: 'first-spa-visit-guide',
     title: 'First Spa Visit: What to Expect, What to Wear, What to Ask',
+    seoTitle: 'First Spa Visit: What to Expect and Wear',
     titleHi: 'पहली बार स्पा जाना',
     description:
       'First spa visit guide for Mansarovar, Jaipur: booking, clothes, pressure, hygiene and payment, explained simply by Pari Hotel and Spa.',
@@ -143,6 +147,7 @@ export const articles: BlogArticle[] = [
   {
     slug: 'head-shoulder-foot-massage',
     title: 'Head, Shoulder and Foot Massage: Small Sessions for Desk and Driving Days',
+    seoTitle: 'Head, Shoulder and Foot Massage Guide',
     titleHi: 'सिर, कंधा और पैर मसाज',
     description:
       'Head and shoulder or foot massage in Mansarovar, Jaipur, for desk work, driving and standing all day. Fixed ₹999 for 1 hour at Pari Hotel and Spa.',
@@ -172,6 +177,7 @@ export const articles: BlogArticle[] = [
   {
     slug: 'hotel-room-mansarovar-jaipur',
     title: 'Staying in Mansarovar: AC Room at ₹1,499, Check-in, ID and Parking',
+    seoTitle: 'AC Room in Mansarovar, Jaipur at ₹1,499/Night',
     titleHi: 'मानसरोवर में AC रूम',
     description:
       'AC hotel room in Mansarovar, Jaipur at ₹1,499 per night, tax included. 11 AM check-in, free parking and Wi-Fi at Pari Hotel and Spa.',
@@ -201,6 +207,7 @@ export const articles: BlogArticle[] = [
   {
     slug: '24-hours-spa-hotel-jaipur',
     title: 'Open 24 Hours Spa and Hotel in Jaipur: When a Late-Night Booking Helps',
+    seoTitle: '24-Hour Spa and Hotel in Mansarovar, Jaipur',
     titleHi: '24 घंटे खुला स्पा और होटल',
     description:
       '24 hours spa and hotel in Mansarovar, Jaipur. Late-night massage from ₹999 and AC room ₹1,499 at Pari Hotel and Spa. Call before you come.',

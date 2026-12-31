@@ -13,7 +13,7 @@ import '../styles/global.css';
 // page afterwards. Other weights load normally.
 import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import { SITE, directionsUrl, generalWhatsappUrl } from '../config/site';
+import { SITE, directionsUrl, generalWhatsappUrl, inr } from '../config/site';
 import { services, room, settings } from '../data/content';
 
 interface Props {
@@ -28,8 +28,9 @@ interface Props {
    */
   noindex?: boolean;
   extraSchema?: object[];
+  ogType?: string;
 }
-const { title, description, path, noindex = false, extraSchema = [] } = Astro.props;
+const { title, description, path, noindex = false, extraSchema = [], ogType = 'website' } = Astro.props;
 // Preview deploys set SITE_NOINDEX=1 so the github.io preview can
 // never be indexed as the real site; domain deploy leaves it unset.
 const siteNoindex = process.env.SITE_NOINDEX === '1';
@@ -67,6 +68,13 @@ function to24h(t: string): string {
   if (/pm/i.test(m[3])) h += 12;
   return `${String(h).padStart(2, '0')}:${m[2] ?? '00'}`;
 }
+const socialSameAs = [
+  'https://share.google/vkpNVIpFayRIZVwRJ',
+  'https://www.instagram.com/parihotelandspa/',
+  'https://www.facebook.com/parihotelandspa',
+];
+const spaPrices = services.map((s) => s.price);
+const spaPriceRange = spaPrices.length ? `${inr(Math.min(...spaPrices))}–${inr(Math.max(...spaPrices))}` : undefined;
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -74,12 +82,12 @@ const schema = {
       '@type': 'DaySpa',
       '@id': `${siteRoot}/#spa`,
       name: SITE.name,
-      sameAs: ['https://share.google/vkpNVIpFayRIZVwRJ'],
+      sameAs: socialSameAs,
       url: `${siteRoot}/spa/`,
       telephone: SITE.phoneDisplay,
       address,
       openingHoursSpecification: openingHours,
-      priceRange: '₹999–₹3,499',
+      priceRange: spaPriceRange,
       image: `${siteRoot}/images/pari-hotel-and-spa-logo.jpg`,
       makesOffer: services.map((s) => ({
         '@type': 'Offer',
@@ -97,6 +105,7 @@ const schema = {
       '@type': 'Hotel',
       '@id': `${siteRoot}/#hotel`,
       name: SITE.name,
+      sameAs: socialSameAs,
       url: `${siteRoot}/hotel/`,
       telephone: SITE.phoneDisplay,
       address,
@@ -105,7 +114,7 @@ const schema = {
       checkinTime: to24h(room.checkIn),
       checkoutTime: to24h(room.checkOut),
       numberOfRooms: room.roomCount,
-      priceRange: '₹1,499',
+      priceRange: inr(room.pricePerNight),
       amenityFeature: room.amenities.map((a) => ({
         '@type': 'LocationFeatureSpecification',
         name: a,
@@ -124,7 +133,7 @@ const schema = {
 
 <!doctype html>
 <html lang="en">
-  <script is:inline>try{if(localStorage.getItem('pari-lang')==='hi')document.documentElement.lang='hi'}catch(e){}</script>
+  <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('pari-lang')==='hi')document.documentElement.lang='hi'}catch(e){}</script>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -138,7 +147,8 @@ const schema = {
     {(noindex || siteNoindex) && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={SITE.logoSmallPath} type="image/jpeg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -148,6 +158,10 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${SITE.name} logo`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteRoot}/images/og-pari-hotel-and-spa.jpg`} />
+    <meta name="twitter:image:alt" content={`${SITE.name} logo`} />
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     {!noindex && extraSchema.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
@@ -160,7 +174,7 @@ const schema = {
     }
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.nameHi} | होम`}>
+        <a class="brand" href={import.meta.env.BASE_URL}>
           <img src={SITE.logoSmallPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="52" height="52" />
           <span class="brand-text">
             <span class="brand-name" data-hi={SITE.nameHi}>{SITE.name}</span>

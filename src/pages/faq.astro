@@ -3,12 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import { SITE, generalWhatsappUrl, IMAGES } from '../config/site';
 import { faqs } from '../data/content';
+const faqSchema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+}];
 ---
 
 <BaseLayout
   title="FAQ | Prices, Check-in, ID & Booking | Pari Hotel and Spa"
   description={`Answers about spa prices, room price, check-in, couples and ID, parking, Wi-Fi and booking at ${SITE.name}, Mansarovar, Jaipur.`}
   path="/faq/"
+  extraSchema={faqSchema}
 >
   <div class="wrap page-head">
     <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="सवाल-जवाब">FAQ</span></p>
@@ -17,7 +23,7 @@ import { faqs } from '../data/content';
   </div>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.spaDetail} alt="Illustrative AI image of rolled spa towels, stones and frangipani flowers" label="Spa details" labelHi="स्पा विवरण" eager sizes="(max-width: 760px) 100vw, 1120px" />
+    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Treatment room" labelHi="ट्रीटमेंट रूम" eager sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <section class="section-tight">
@@ -26,7 +32,7 @@ import { faqs } from '../data/content';
         {
           faqs.map((faq) => (
             <div class="faq-item">
-              <h3 data-hi={faq.questionHi ?? faq.question}>{faq.question}</h3>
+              <h2 data-hi={faq.questionHi ?? faq.question}>{faq.question}</h2>
               <p data-hi={faq.answerHi ?? faq.answer}>{faq.answer}</p>
             </div>
           ))

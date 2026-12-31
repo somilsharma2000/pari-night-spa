@@ -747,3 +747,54 @@ h1,h2{font-weight:500;letter-spacing:-.01em}
    first render, so scroll position stays stable. Hero/header/mobile
    bar are never skipped. */
 main>section:not(.hero-full),main>div[data-reveal],.closing-cta,.site-footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
+
+/* Checker fixer batch 31 Dec 2026 night: responsive blog tables,
+   hero/card crops, 404 stack, >=44px tap targets, no-JS visibility.
+   Content-visibility (speed) now only applies when JS is present
+   (html.js set inline in BaseLayout head); without JS every section
+   renders normally. */
+main>section:not(.hero-full),main>div[data-reveal],.closing-cta,.site-footer{content-visibility:visible}
+html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .closing-cta,html.js .site-footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
+/* Blog price tables: fit 390px, price column always on-screen */
+.table-scroll{overflow-x:visible}
+.article-table{min-width:0;width:100%;table-layout:auto}
+.article-table th,.article-table td{padding:11px 10px;overflow-wrap:break-word}
+.article-table th:last-child{text-align:right}
+.article-table td:last-child{white-space:nowrap;text-align:right}
+@media(max-width:560px){
+  .article-table{font-size:13px}
+  .article-table th,.article-table td{padding:9px 6px}
+}
+/* Hero crops: therapist (left of frame) in view on phone; on desktop
+   her face sits above the headline block instead of behind it */
+@media(max-width:760px){.hero-bg{object-position:29% 18%}}
+@media(min-width:861px){
+  .hero-bg{object-position:50% 100%}
+  .hero-inner{justify-content:flex-end;padding-bottom:118px}
+  .hero-full h1{font-size:64px}
+}
+/* Service cards: therapist heads not cropped (Normal + Head & Shoulder) */
+.service-cards .service-card:nth-child(-n+2) .service-photo img{object-position:center top}
+/* 404 actions stack on phone, no text overflow */
+@media(max-width:760px){
+  .notfound-actions{flex-direction:column}
+  .notfound-actions .btn{flex:none;width:100%;white-space:normal}
+}
+/* Tap targets >=44px */
+.lang-toggle{min-height:44px}
+.header-call{min-height:44px}
+.footer-social a,.footer-linkcol li a,.footer-legal a,.footer-visit-line a,.footer-actions a,.footer-links a{min-height:44px}
+.footer-brand{min-height:44px}
+.faq-item h2{font-size:22px;margin-bottom:var(--s1)}
+@media(max-width:860px){.footer-social a{min-height:44px}}
+
+@media(max-width:560px){
+  .article-table{table-layout:fixed}
+  .article-table th,.article-table td{overflow-wrap:anywhere}
+  .article-table.cols-2 th:first-child{width:70%}
+  .article-table.cols-5 th:nth-child(1){width:21%}
+  .article-table.cols-5 th:nth-child(2){width:22%}
+  .article-table.cols-5 th:nth-child(3){width:14%}
+  .article-table.cols-5 th:nth-child(4){width:24%}
+  .article-table.cols-5 th:nth-child(5){width:19%}
+}

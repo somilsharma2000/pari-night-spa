@@ -7,7 +7,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 ---
 
 <BaseLayout
-  title={`Spa in Mansarovar, Jaipur${minSpaPrice ? ` | Prices from ${inr(minSpaPrice)}` : ''}, Open 24 Hours | Pari Hotel and Spa`}
+  title={`Spa in Mansarovar, Jaipur${minSpaPrice ? ` | From ${inr(minSpaPrice)}` : ''}, 24 Hours | Pari Hotel and Spa`}
   description={`Spa price list in Mansarovar, Jaipur: ${services.length} treatments, each 1 hour${minSpaPrice ? `, from ${inr(minSpaPrice)}` : ''}. Open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
   path="/spa/"
 >
@@ -30,7 +30,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
   </section>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.heroNight} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" labelHi="स्पा" sizes="(max-width: 760px) 100vw, 1120px" />
+    <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Treatment room" labelHi="ट्रीटमेंट रूम" sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <section aria-labelledby="booking-heading" class="section-flush">

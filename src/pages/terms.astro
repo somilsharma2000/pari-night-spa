@@ -16,8 +16,7 @@ import { room } from '../data/content';
   <section class="section-tight">
     <div class="wrap prose">
       <p data-hi={`ये शर्तें ${SITE.nameHi}, ${SITE.addressLine} के साथ बुक किए गए स्पा सत्रों और रूम पर लागू होती हैं।`}>
-        These terms apply to spa sessions and rooms booked with
-        {SITE.name}, {SITE.addressLine}.
+        These terms apply to spa sessions and rooms booked with {SITE.name}, {SITE.addressLine}.
       </p>
 
       <h2 data-hi="बुकिंग और पुष्टि">Booking and confirmation</h2>
@@ -30,8 +29,7 @@ import { room } from '../data/content';
 
       <h2 data-hi="कीमतें">Prices</h2>
       <p data-hi={`स्पा कीमतें और रूम कीमत (${inr(room.pricePerNight)} प्रति रात, ${room.taxNoteHi}) इस वेबसाइट पर दी हैं। बुकिंग के समय जवाब में तय कीमत ही उस बुकिंग पर लागू होती है।`}>
-        Spa prices and the room price ({inr(room.pricePerNight)} per night,
-        {room.taxNote.toLowerCase()}) are listed on this website. The price
+        Spa prices and the room price ({inr(room.pricePerNight)} per night, {room.taxNote.toLowerCase()}) are listed on this website. The price
         confirmed in the reply when you book is the price that applies to
         that booking.
       </p>
