@@ -1258,3 +1258,89 @@ html{scroll-padding-bottom:84px}
 .hero-call,.hero-call span{color:#171310;font-weight:700}
 .phone-num{white-space:nowrap}
 @media(max-width:760px){.hero-dots{bottom:16px}}
+
+/* ================================================================
+   BUTTON SYSTEM REDESIGN 1 Jan 2027 (user correction: buttons
+   gande/AI-slop, phone par Call dikh nahi raha).
+   Ek design language har page par:
+   - Shape: pill (999px) sab jagah — header, hero, cards, footer.
+   - Size: standard 50px, hero 54px, header 44px. Font 15px/600.
+   - Hierarchy: WhatsApp = deep green, Call/primary = flat gold,
+     secondary = outline with dark translucent fill (photo par
+     ghulta nahi), ivory section par bronze outline.
+   - Shine sweep + glossy gradient hataya (AI-slop tell).
+   - Hero phone: neeche ki 88px khali jagah hatayi, headline
+     compact — Book Spa/Room + Call teeno pehli screen mein,
+     chhoti screen (667px) par bhi.
+   ================================================================ */
+:root{--btn-h:50px;--btn-r:999px;--gold-flat:#c2a15c;--gold-flat-hover:#b08f4e}
+.btn,.menu-book,.footer-chip,.enquiry-submit{
+  min-height:var(--btn-h);padding:13px 26px;border-radius:var(--btn-r);
+  font-size:15px;font-weight:600;letter-spacing:.02em;line-height:1.2;
+  gap:9px;white-space:nowrap;text-align:center;justify-content:center;
+  box-shadow:none}
+.btn::after{display:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+  .btn:active{transform:translateY(0);box-shadow:none}
+}
+/* Primary gold — flat, no gradient */
+.btn-gold,.btn-dark{background:var(--gold-flat);border:1px solid var(--gold-flat);color:#171310}
+.btn-gold:hover,.btn-dark:hover{background:var(--gold-flat-hover);border-color:var(--gold-flat-hover);color:#171310}
+.btn-gold span,.btn-dark span{color:#171310}
+/* WhatsApp deep green (user order, white text 12.2:1) */
+.btn-wa,.menu-book{background:var(--wa-deep);border:1px solid var(--wa-deep);color:#fff;font-weight:600}
+.btn-wa:hover,.menu-book:hover{background:var(--wa-deep-hover);border-color:var(--wa-deep-hover);color:#fff}
+.btn-wa span,.menu-book span{color:#fff}
+.menu-book{min-height:48px;min-width:104px;padding:12px 22px}
+/* Secondary outline — dark translucent fill taaki photo par dikhe */
+.btn-outline{background:rgba(16,12,8,.55);border:1px solid rgba(243,234,217,.55);color:#f3ead9}
+.btn-outline:hover{background:rgba(16,12,8,.75);border-color:var(--gold-flat);color:#f3ead9}
+.btn-outline span{color:#f3ead9}
+.section-ivory .btn-outline,.btn-outline-ivory{
+  background:transparent;border:1px solid var(--bronze-dark);color:var(--ivory-ink)}
+.section-ivory .btn-outline span,.btn-outline-ivory span{color:var(--ivory-ink)}
+.section-ivory .btn-outline:hover,.btn-outline-ivory:hover{
+  background:rgba(124,90,26,.08);border-color:var(--bronze-dark);color:var(--ivory-ink)}
+/* Header buttons same pill language, compact */
+.header-inner .btn{min-height:44px;padding:10px 22px;font-size:14.5px}
+.header-call::before,.hero-call::before{
+  content:"";width:17px;height:17px;flex:none;background:#171310;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Button rows: barabar size, odd button full width, koi wrap nahi */
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-row .btn{width:100%;min-width:0}
+.btn-row .btn:only-child,.btn-row .btn:nth-child(3):last-child{grid-column:1/-1}
+@media(min-width:761px){
+  .btn-row{display:flex;flex-wrap:wrap}
+  .btn-row .btn{width:auto;min-width:200px;flex:0 1 auto}
+  .btn-row .btn:only-child,.btn-row .btn:nth-child(3):last-child{grid-column:auto}
+}
+/* Hero: teeno button pehli screen mein, har phone size par */
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.hero-actions .btn{min-height:54px;padding:14px 16px;font-size:15.5px;width:100%}
+.hero-actions .hero-call{grid-column:1/-1;min-height:54px}
+@media(max-width:760px){
+  .hero-full{min-height:calc(100svh - 112px)}
+  .hero-inner{padding:36px 20px 26px;justify-content:flex-end}
+  .hero-full h1{font-size:40px;line-height:1.08;margin-bottom:10px}
+  .hero-full .hero-price{font-size:17px;margin-bottom:18px}
+  .hero-dots{top:16px;bottom:auto;right:20px}
+}
+@media(min-width:761px){
+  .hero-actions{grid-template-columns:1fr 1fr 1fr;max-width:680px}
+  .hero-actions .hero-call{grid-column:auto}
+  .hero-inner{padding-bottom:72px}
+}
+/* Sticky bar + footer chips same language */
+.mobile-bar a{font-size:14px;font-weight:600;letter-spacing:.01em}
+.footer-chip{min-height:48px;padding:12px 22px;border-radius:var(--btn-r);font-size:14.5px}
+.closing-actions .btn{min-height:52px}
+.enquiry-submit{min-height:54px;font-size:15.5px}
+/* Button text clip fix: lambe label phone par kate nahi, wrap centre */
+@media(max-width:760px){
+  .btn{white-space:normal;padding:12px 14px;font-size:14.5px}
+  .hero-actions .btn{white-space:nowrap;font-size:15px;padding:14px 10px}
+  .header-inner .btn{white-space:nowrap}
+}
