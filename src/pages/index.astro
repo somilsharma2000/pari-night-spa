@@ -77,17 +77,26 @@ const badgeFor = (name: string) =>
         if (slides.length < 2) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var i = 0, timer = null;
+        var busy = false;
         function next() {
+          if (busy) return;
+          busy = true;
           var lines = document.querySelectorAll('.hero-line');
+          // Fade OUT fully first, then fade the next slide in:
+          // no moment where two photos are half-visible together
+          // (the ghost double-image glitch from the team audit).
           slides[i].classList.remove('is-active');
           if (dots[i]) dots[i].classList.remove('is-active');
           if (lines[i]) lines[i].classList.remove('is-active');
-          i = (i + 1) % slides.length;
-          slides[i].classList.add('is-active');
-          if (dots[i]) dots[i].classList.add('is-active');
-          if (lines[i]) lines[i].classList.add('is-active');
+          setTimeout(function () {
+            i = (i + 1) % slides.length;
+            slides[i].classList.add('is-active');
+            if (dots[i]) dots[i].classList.add('is-active');
+            if (lines[i]) lines[i].classList.add('is-active');
+            busy = false;
+          }, 720);
         }
-        function start() { if (!timer) timer = setInterval(next, 5500); }
+        function start() { if (!timer) timer = setInterval(next, 7000); }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
         document.addEventListener('visibilitychange', function () {
           document.hidden ? stop() : start();
@@ -113,6 +122,7 @@ const badgeFor = (name: string) =>
         <div class="btn-row hero-actions">
           <a class="btn btn-wa" href={spaWhatsapp} target="_blank" rel="noopener"><span data-hi="स्पा बुक करें">Book a Spa</span></a>
           <a class="btn btn-outline" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="रूम बुक करें">Book a Room</span></a>
+          <a class="btn btn-gold hero-call" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
         </div>
       </div>
     </div>
@@ -200,7 +210,7 @@ const badgeFor = (name: string) =>
             <p class="feature-price">{inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small></p>
             <a class="btn btn-gold" href={`${import.meta.env.BASE_URL}hotel/`}><span data-hi="रूम देखें">Explore Rooms</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
           </div>
-          <IllustrativeFigure class="feature-photo" src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="AC Room" labelHi="AC रूम" sizes="(max-width: 860px) 100vw, 560px" />
+          <IllustrativeFigure class="feature-photo" src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 860px) 100vw, 560px" />
         </article>
         <article class="feature-panel">
           <div class="feature-copy">
@@ -212,7 +222,7 @@ const badgeFor = (name: string) =>
             <p class="feature-price">{minSpaPrice ? inr(minSpaPrice) : ''} <small data-hi="से शुरू, 60 मिनट">from, 60 minutes</small></p>
             <a class="btn btn-gold" href={`${import.meta.env.BASE_URL}spa/`}><span data-hi="स्पा देखें">Explore Spa</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
           </div>
-          <IllustrativeFigure class="feature-photo" src={IMAGES.spaPanel} alt="Illustrative AI image of a relaxing professional shoulder massage for a female guest in a candlelit spa room" label="Spa" labelHi="स्पा" sizes="(max-width: 860px) 100vw, 560px" />
+          <IllustrativeFigure class="feature-photo" src={IMAGES.spaPanel} alt="Illustrative AI image of a relaxing professional shoulder massage for a female guest in a candlelit spa room" label="Spa ambience" labelHi="स्पा का माहौल" sizes="(max-width: 860px) 100vw, 560px" />
         </article>
       </div>
     </div>
@@ -221,7 +231,7 @@ const badgeFor = (name: string) =>
   <!-- 4. Featured room: ONE verified room type only -->
   <section class="section-dark room-feature" aria-labelledby="room-heading" data-reveal>
     <div class="wrap room-feature-grid">
-      <IllustrativeFigure class="room-feature-photo" src={IMAGES.hotelRoomNight} alt="Illustrative AI image of a clean AC hotel room at night with warm lamp light" label="AC Room" labelHi="AC रूम" sizes="(max-width: 860px) 100vw, 620px" />
+      <IllustrativeFigure class="room-feature-photo" src={IMAGES.hotelRoomNight} alt="Illustrative AI image of a clean AC hotel room at night with warm lamp light" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 860px) 100vw, 620px" />
       <div class="room-feature-copy">
         <p class="eyebrow eyebrow-dark" data-hi="हमारा रूम">Our room</p>
         <h2 id="room-heading" class="section-title" data-hi={`मानसरोवर में ${room.roomCount} AC रूम`}>{room.roomCount} AC rooms in Mansarovar</h2>
@@ -300,7 +310,7 @@ const badgeFor = (name: string) =>
           </li>
         ))}
       </ul>
-      <p class="price-note" data-hi="दिन-रात एक ही तय कीमत। मोल-भाव नहीं, रात का extra charge नहीं।">Same fixed price day and night. No bargaining, no night surcharge.</p>
+      <p class="price-note" data-hi="जो कीमत लिखी है, काउंटर पर वही देनी है — ऊपर से कोई extra charge नहीं। दिन-रात एक ही तय कीमत, मोल-भाव नहीं।">The price written here is the amount you pay at the counter — nothing extra on top. Same fixed price day and night, no bargaining.</p>
     </div>
   </section>
 
@@ -359,10 +369,10 @@ const badgeFor = (name: string) =>
       ) : (
         <div class="gallery-mosaic" data-lightbox>
           <IllustrativeFigure class="mosaic-wide" src={IMAGES.heroNight} alt="Illustrative AI image of a professional back massage in a warm candlelit spa room" label="Your quiet hour" labelHi="आपका शांत घंटा" sizes="(max-width: 760px) 100vw, 620px" />
-          <IllustrativeFigure class="mosaic-tall" src={IMAGES.therapistPortrait} alt="Illustrative AI image of a professional spa therapist in a black and gold uniform" label="Our therapists" labelHi="हमारी थेरेपिस्ट" sizes="(max-width: 760px) 50vw, 300px" />
-          <IllustrativeFigure src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="AC Room" labelHi="AC रूम" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure class="mosaic-tall" src={IMAGES.therapistPortrait} alt="Illustrative AI image of a professional spa therapist in a black and gold uniform" label="Spa ambience" labelHi="स्पा का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
           <IllustrativeFigure class="mosaic-tall" src={IMAGES.towelsOils} alt="Illustrative AI image of folded ivory spa towels, amber aromatherapy oil bottles, orchid and a lit candle" label="Spa details" labelHi="स्पा की तैयारी" sizes="(max-width: 760px) 50vw, 300px" />
-          <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm reception lounge at night" label="Reception" labelHi="रिसेप्शन" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm reception lounge at night" label="Reception ambience" labelHi="रिसेप्शन का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
           <IllustrativeFigure src={IMAGES.targetCouple} alt="Illustrative AI image of a couple checking in with ID at a hotel reception" label="Check-in with ID" labelHi="ID से चेक-इन" sizes="(max-width: 760px) 100vw, 620px" />
         </div>
       )}
@@ -394,7 +404,7 @@ const badgeFor = (name: string) =>
           </li>
         </ul>
       </div>
-      <IllustrativeFigure class="why-portrait" src={IMAGES.therapistPortrait} alt="Illustrative AI image of a professional spa therapist in a black and gold uniform smiling" label="Professional therapists" labelHi="प्रोफ़ेशनल थेरेपिस्ट" sizes="(max-width: 860px) 100vw, 420px" />
+      <IllustrativeFigure class="why-portrait" src={IMAGES.therapistPortrait} alt="Illustrative AI image of a professional spa therapist in a black and gold uniform smiling" label="Calm care" labelHi="शांत देखभाल" sizes="(max-width: 860px) 100vw, 420px" />
     </div>
   </section>
 

@@ -6,6 +6,8 @@ import { services, room } from '../data/content';
 // WhatsApp with the enquiry prefilled for the visitor to review and
 // send. Nothing is stored by the website and the copy says so plainly.
 // Conversion hierarchy: WhatsApp primary, call secondary, form third.
+// Audit P1 fix: 6 field se 3 control (type, mobile, service/room).
+// Naam/date/time/message WhatsApp chat mein hi ho jata hai.
 const { idPrefix = 'enquiry' } = Astro.props;
 ---
 
@@ -25,12 +27,6 @@ const { idPrefix = 'enquiry' } = Astro.props;
   </fieldset>
 
   <label>
-    <span data-hi="आपका नाम (वैकल्पिक)">Your name (optional)</span>
-    <input type="text" id={`${idPrefix}-name`} name="name" autocomplete="name" aria-describedby={`${idPrefix}-name-error`} />
-    <span class="field-error" id={`${idPrefix}-name-error`} hidden data-hi="कृपया अपना नाम लिखिए।">Please enter your name.</span>
-  </label>
-
-  <label>
     <span data-hi="मोबाइल नंबर (10 अंक)">Mobile number (10 digits)</span>
     <input type="tel" id={`${idPrefix}-mobile`} name="mobile" autocomplete="tel" inputmode="tel" required aria-describedby={`${idPrefix}-mobile-error`} placeholder="98XXXXXXXX" />
     <span class="field-error" id={`${idPrefix}-mobile-error`} hidden data-hi="सही 10 अंकों का मोबाइल नंबर लिखिए।">Enter a valid 10-digit mobile number.</span>
@@ -48,22 +44,6 @@ const { idPrefix = 'enquiry' } = Astro.props;
         AC room: {inr(room.pricePerNight)}/night, {room.taxNote.toLowerCase()}
       </option>
     </select>
-  </label>
-
-  <div class="enquiry-when">
-    <label>
-      <span data-hi="पसंद की तारीख़">Preferred date</span>
-      <input type="date" id={`${idPrefix}-date`} name="date" />
-    </label>
-    <label>
-      <span data-hi="पसंद का समय">Preferred time</span>
-      <input type="time" id={`${idPrefix}-time`} name="time" />
-    </label>
-  </div>
-
-  <label>
-    <span data-hi="संदेश (वैकल्पिक)">Message (optional)</span>
-    <textarea id={`${idPrefix}-message`} name="message" rows="3"></textarea>
   </label>
 
   <p class="enquiry-note" data-hi="यह सिर्फ़ enquiry है, पक्की बुकिंग नहीं। बुकिंग WhatsApp पर जवाब मिलने के बाद ही तय होगी।">
@@ -88,16 +68,10 @@ const { idPrefix = 'enquiry' } = Astro.props;
   (function () {
     var form = document.getElementById(idPrefix + '-form');
     if (!form) return;
-    var name = document.getElementById(idPrefix + '-name');
     var mobile = document.getElementById(idPrefix + '-mobile');
     var selection = document.getElementById(idPrefix + '-selection');
-    var date = document.getElementById(idPrefix + '-date');
-    var time = document.getElementById(idPrefix + '-time');
-    var message = document.getElementById(idPrefix + '-message');
     var status = document.getElementById(idPrefix + '-status');
     var radios = form.querySelectorAll('input[name="' + idPrefix + '-type"]');
-    var now = new Date();
-    date.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 
     function currentType() {
       for (var i = 0; i < radios.length; i++) if (radios[i].checked) return radios[i].value;
@@ -149,15 +123,11 @@ const { idPrefix = 'enquiry' } = Astro.props;
         'Mobile: ' + mobile.value.trim() + '.',
         'I want to book ' + selection.value + '.',
       ];
-      if (name.value.trim()) parts.splice(1, 0, 'Name: ' + name.value.trim() + '.');
       try {
         var q = new URLSearchParams(window.location.search);
         var src = q.get('utm_source') || q.get('utm_campaign');
         if (src) parts.push('(Source: ' + src + ')');
       } catch (err) {}
-      if (date.value) parts.push('Preferred date: ' + date.value + '.');
-      if (time.value) parts.push('Preferred time: ' + time.value + '.');
-      if (message.value.trim()) parts.push('Message: ' + message.value.trim());
       parts.push('I understand this is an enquiry, not a confirmed booking. Please confirm availability.');
       status.hidden = false;
       status.textContent = 'Opening WhatsApp with your enquiry written. Press send there to complete it.';

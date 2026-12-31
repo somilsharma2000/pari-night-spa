@@ -21,7 +21,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
     </p>
     <div class="btn-row">
       <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर स्पा बुक करें">Book a spa on WhatsApp</span></a>
-      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay}</a>
+      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;<span class="phone-num">{SITE.phoneDisplay.replace('+91 ', '')}</span></a>
     </div>
   </div>
 
@@ -35,7 +35,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
   </section>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.spaPanel} alt="Illustrative AI image of a relaxing professional shoulder massage for a female guest in a candlelit spa room" label="Spa" labelHi="स्पा" sizes="(max-width: 760px) 100vw, 1120px" />
+    <IllustrativeFigure src={IMAGES.spaPanel} alt="Illustrative AI image of a relaxing professional shoulder massage for a female guest in a candlelit spa room" label="Spa ambience" labelHi="स्पा का माहौल" sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <FirstVisitTrust headingId="spa-first-heading">

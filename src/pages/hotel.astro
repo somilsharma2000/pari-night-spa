@@ -20,19 +20,20 @@ const roomWhatsapp = whatsappUrl(
     <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="रूम">Rooms</span></p>
     <h1 data-hi="मानसरोवर, जयपुर में ठहरें">Stay in Mansarovar, Jaipur</h1>
     <hr class="rule" />
-    <p class="lede" data-hi={`${room.roomCount} AC रूम, ${room.taxNoteHi}। 24 घंटे खुला।`}>
-      {room.roomCount} AC rooms, {room.taxNote.toLowerCase()}. Open 24 hours.
+    <p class="page-price"><span class="price-num">{inr(room.pricePerNight)}</span> <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small></p>
+    <p class="lede" data-hi={`${room.roomCount} AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। 24 घंटे खुला।`}>
+      {room.roomCount} AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
     </p>
     <div class="btn-row">
       <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
         <span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span>
       </a>
-      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay}</a>
+      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;<span class="phone-num">{SITE.phoneDisplay.replace('+91 ', '')}</span></a>
     </div>
   </div>
 
   <div class="wrap page-banner">
-    <IllustrativeFigure src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="AC Room" labelHi="AC रूम" eager sizes="(max-width: 760px) 100vw, 1120px" />
+    <IllustrativeFigure src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="Room ambience" labelHi="रूम का माहौल" eager sizes="(max-width: 760px) 100vw, 1120px" />
   </div>
 
   <HotelBlock showImage={false} />

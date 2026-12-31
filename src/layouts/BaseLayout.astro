@@ -69,7 +69,6 @@ function to24h(t: string): string {
   return `${String(h).padStart(2, '0')}:${m[2] ?? '00'}`;
 }
 const socialSameAs = [
-  'https://g.page/r/CeIId-W6edmUEBM/review',
   'https://www.instagram.com/parihotelandspa/',
   'https://www.facebook.com/parihotelandspa',
 ];
@@ -406,6 +405,12 @@ const schema = {
         var bar = document.querySelector('.mobile-bar');
         var footer = document.querySelector('.site-footer');
         var booking = document.querySelector('.booking-band');
+        var closing = document.querySelector('.closing-cta');
+        var formFocus = false;
+        document.addEventListener('focusin', function (e) {
+          if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { formFocus = true; onScroll(); }
+        });
+        document.addEventListener('focusout', function () { formFocus = false; onScroll(); });
         var hero = document.querySelector('.hero-full');
         var lastY = window.scrollY;
         function onScroll() {
@@ -416,7 +421,7 @@ const schema = {
             // Hero par apne Call/WhatsApp hain; sticky bar hero ke baad
             // aaye taaki pehle scroll ka card na dhake.
             var inHero = hero && y < hero.offsetHeight - window.innerHeight * 0.35;
-            var hide = inHero || near(footer) || near(booking) || (y > lastY + 24 && y > 420);
+            var hide = formFocus || inHero || near(footer) || near(closing) || near(booking) || (y > lastY + 24 && y > 420);
             bar.classList.toggle('bar-hidden', hide);
             if (Math.abs(y - lastY) > 24) lastY = y;
           }

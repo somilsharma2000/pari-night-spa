@@ -1,18 +1,18 @@
 ---
 import { IMAGES } from '../config/site';
 import IllustrativeFigure from './IllustrativeFigure.astro';
-// GBP trust module: no hard-coded rating/count until owner verifies live
-// against the Google profile. Stars are a visual cue to Google, not a score.
+// GBP trust module: no hard-coded rating/count and no star visual
+// until owner verifies the live rating against the Google profile.
+// Five stars without a verified score is a soft fake claim (audit P0).
 const readReviewsUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
 const writeReviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
 ---
 
 <section class="review-band" aria-labelledby="review-heading">
   <div class="wrap review-band-inner">
-    <IllustrativeFigure class="review-photo" src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa room" labelHi="स्पा रूम" sizes="(max-width: 760px) 100vw, 420px" />
+    <IllustrativeFigure class="review-photo" src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Treatment ambience" labelHi="ट्रीटमेंट का माहौल" sizes="(max-width: 760px) 100vw, 420px" />
     <div class="review-copy">
       <p class="eyebrow eyebrow-dark" data-hi="Google रिव्यू">Google reviews</p>
-      <p class="review-stars" aria-hidden="true">★★★★★</p>
       <h2 id="review-heading" data-hi="मेहमान Google पर क्या कहते हैं, खुद पढ़िए">Read what guests say on Google</h2>
       <p data-hi="रेटिंग और रिव्यू सीधे Google पर हैं — हम यहाँ कोई नंबर नहीं लिखते, खुद देखकर तय कीजिए। आ चुके हैं? अपना सच्चा अनुभव लिखिए।">
         The rating and reviews live on Google itself — we print no number here, see it and decide. Visited us? Write your honest experience.
@@ -26,7 +26,6 @@ const writeReviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
 </section>
 
 <style>
-  .review-stars { color: #c9a86a; font-size: 26px; letter-spacing: 6px; margin: 4px 0 8px; }
   .review-actions { display: flex; flex-direction: column; gap: 12px; }
   .review-actions .btn { justify-content: center; text-align: center; }
   @media (max-width: 860px) {

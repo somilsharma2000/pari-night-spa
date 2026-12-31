@@ -1231,3 +1231,30 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
   .hero-slide.is-active{animation:kenburns-safe 7s ease-out both}
   @keyframes kenburns-safe{from{transform:scale(1.01)}to{transform:scale(1.06)}}
 }
+
+/* P0/P1 audit fixes 1 Jan 2027 (full team audit list) */
+/* Hotel pehli screen price */
+.page-price{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1.1;margin:6px 0 8px;color:var(--ink)}
+.page-price .price-num{color:var(--gold)}
+.page-price small{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--muted)}
+/* Hero ghost glitch: fade-through-dark, dono photo ek saath half-visible nahi */
+.hero-slide{transition:opacity .7s ease}
+.hero-slides{background:#0a0806}
+/* Hero Call button: Book Spa/Room ke neeche full-width row */
+.hero-actions .hero-call{grid-column:1/-1;min-height:50px}
+.hero-inner{padding-bottom:88px}
+@media(min-width:761px){.hero-actions{grid-template-columns:1fr 1fr 1fr;max-width:640px}.hero-actions .hero-call{grid-column:auto}}
+/* Sticky bar content na dhake: neeche jagah + anchor scroll offset */
+html{scroll-padding-bottom:84px}
+@media(max-width:1199px){body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
+/* Button overlap/wrap: text centre, number ek line, card barabar height */
+.btn{text-align:center;justify-content:center;min-width:0}
+.service-cards,.therapy-cards{align-items:stretch}
+.service-card,.therapy-card{height:100%}
+.service-body,.therapy-body{display:flex;flex-direction:column}
+.service-foot,.therapy-foot{margin-top:auto}
+/* Hindi toggle tap target 44px (audit P1) */
+.lang-toggle-footer{min-height:44px;padding:8px 14px;font-size:13px}
+.hero-call,.hero-call span{color:#171310;font-weight:700}
+.phone-num{white-space:nowrap}
+@media(max-width:760px){.hero-dots{bottom:16px}}
