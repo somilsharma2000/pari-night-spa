@@ -190,7 +190,6 @@ const schema = {
           <div class="footer-location">
             <p>{SITE.addressLine}</p>
             <p class="footer-actions">
-              <a class="footer-directions" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Get directions</a>
               <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
             </p>
           </div>
@@ -317,13 +316,17 @@ const schema = {
         var bar = document.querySelector('.mobile-bar');
         var footer = document.querySelector('.site-footer');
         var booking = document.querySelector('.booking-band');
+        var hero = document.querySelector('.hero-full');
         var lastY = window.scrollY;
         function onScroll() {
           var y = window.scrollY;
           if (header) header.classList.toggle('header-shrunk', y > 80);
           if (bar) {
             var near = function (el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
-            var hide = near(footer) || near(booking) || (y > lastY + 24 && y > 420);
+            // Hero par apne Call/WhatsApp hain; sticky bar hero ke baad
+            // aaye taaki pehle scroll ka card na dhake.
+            var inHero = hero && y < hero.offsetHeight - window.innerHeight * 0.35;
+            var hide = inHero || near(footer) || near(booking) || (y > lastY + 24 && y > 420);
             bar.classList.toggle('bar-hidden', hide);
             if (Math.abs(y - lastY) > 24) lastY = y;
           }

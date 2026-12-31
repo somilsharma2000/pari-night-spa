@@ -478,3 +478,26 @@ html[lang="hi"] .hindi-box{display:block}
   .blog-card-body{padding:16px}
 }
 @media(min-width:861px){.site-footer{padding:26px 0 18px}}
+
+/* P1/P2 fix 31 Dec 2026 (checker 8.8): compact map, kam spacing.
+   Map fallback mein address + directions + call ek jagah; iframe load
+   hone tak click fallback par jata hai, khaali loading box nahi. */
+.map-frame{height:210px}
+@media(min-width:861px){.map-frame{height:260px}}
+.map-fallback{gap:4px}
+.map-fallback span{max-width:34em}
+.map-frame iframe{pointer-events:none}
+.map-frame iframe.map-loaded{pointer-events:auto}
+.directions-panel{margin-top:var(--s2)}
+@media(max-width:760px){
+  section{padding:32px 0}
+  .trust-band{padding:32px 0 4px}
+  .first-visit{padding:36px 0 4px}
+  .review-band{padding:28px 0}
+  .story .illus-figure img{height:280px}
+  .service-photo img{height:175px}
+  .gallery-six .illus-figure img{height:140px}
+  .hotel-grid .illus-figure img{height:250px}
+  .lede{margin-bottom:var(--s2)}
+  .rule{margin-bottom:var(--s2)}
+}
