@@ -647,3 +647,12 @@ html[lang="hi"] .hindi-box{display:block}
 h2{letter-spacing:.01em}
 .btn{white-space:normal}
 @media(max-width:760px){.hero-bg{object-position:32% center}.btn-row .btn{padding:12px 10px;font-size:14.5px;line-height:1.25}}
+/* pricing psychology: entry anchor + balanced step-up, price+duration together */
+.service-featured{border-color:rgba(212,175,95,.75)}
+.service-badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#171310;background:var(--gold);border-radius:999px;padding:4px 12px}
+.badge-balanced{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.service-price{display:inline-flex;align-items:baseline;gap:6px}
+.price-duration{font-size:14px;font-weight:600;color:var(--ink-soft)}
+.service-card:first-child .service-price{font-size:30px}
+.price-note{margin:18px 0 0;color:var(--ink-soft);font-size:15px;font-weight:600}
+.hero-price .price-num{color:var(--gold);font-size:1.15em;font-weight:700}

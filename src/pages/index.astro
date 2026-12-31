@@ -35,9 +35,9 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <p class="hero-place" data-hi="मानसरोवर, जयपुर। 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours</p>
         <h1 id="hero-heading" data-hi="शांत एक घंटा, रात के किसी भी समय">A quiet hour, any hour of the night</h1>
         <p class="hero-price">
-          <span data-hi={`मसाज ${minSpaPrice ? inr(minSpaPrice) : ''} से, 1 घंटा`}>Massage from {minSpaPrice ? inr(minSpaPrice) : ''}, 1 hour</span>
+          <span data-hi={`मसाज ${minSpaPrice ? inr(minSpaPrice) : ''} से, 1 घंटा`}>Massage from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span>, 1 hour</span>
           <span class="hero-price-sep" aria-hidden="true">/</span>
-          <span data-hi={`AC रूम ${inr(room.pricePerNight)}/रात, टैक्स शामिल`}>AC room {inr(room.pricePerNight)}/night, tax included</span>
+          <span data-hi={`AC रूम ${inr(room.pricePerNight)}/रात, टैक्स शामिल`}>AC room <span class="price-num">{inr(room.pricePerNight)}</span>/night, tax included</span>
         </p>
         <p class="hero-sub" data-hi="मीट मार्केट, मध्यम मार्ग। तय कीमतें, कोई मोल-भाव नहीं।">
           Meet Market, Madhyam Marg. Fixed prices, no bargaining.

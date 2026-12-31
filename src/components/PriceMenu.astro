@@ -1,12 +1,22 @@
 ---
 import { services } from '../data/content';
 import { inr, whatsappUrl, SITE, aiSrcset } from '../config/site';
+
+// Neutral guidance badges only. No "most booked" claim: no booking data
+// exists to prove it. Entry price anchors first; the mid-priced firm
+// session is framed as the balanced step-up.
+const badgeFor = (name: string) =>
+  name === 'Normal Massage'
+    ? { en: 'Easy first visit', hi: 'पहली बार के लिए आसान', cls: 'badge-entry' }
+    : name === 'Deep Tissue Massage'
+      ? { en: 'Balanced choice', hi: 'संतुलित विकल्प', cls: 'badge-balanced' }
+      : null;
 ---
 
 <ul class="service-cards">
   {
     services.map((service) => (
-      <li class="service-card">
+      <li class={`service-card${badgeFor(service.name) ? ' service-featured' : ''}`}>
         {service.image && (
           <figure class="service-photo">
             <img
@@ -23,13 +33,15 @@ import { inr, whatsappUrl, SITE, aiSrcset } from '../config/site';
           </figure>
         )}
         <div class="service-body">
+          {badgeFor(service.name) && (
+            <span class={`service-badge ${badgeFor(service.name)!.cls}`} data-hi={badgeFor(service.name)!.hi}>{badgeFor(service.name)!.en}</span>
+          )}
           <h3 class="service-name" data-hi={service.nameHi ?? service.name}>{service.name}</h3>
           <p class="service-meta">
-            <span data-hi={service.descriptionHi ?? service.description}>{service.description}</span>{' '}
-            <span data-hi={`${service.durationMinutes} मिनट।`}>{service.durationMinutes} minutes.</span>
+            <span data-hi={service.descriptionHi ?? service.description}>{service.description}</span>
           </p>
           <div class="service-foot">
-            <span class="service-price">{inr(service.price)}</span>
+            <span class="service-price">{inr(service.price)}<small class="price-duration" data-hi={`/ ${service.durationMinutes} मिनट`}>/ {service.durationMinutes} min</small></span>
             <a
               class="menu-book"
               href={whatsappUrl(
@@ -47,3 +59,4 @@ import { inr, whatsappUrl, SITE, aiSrcset } from '../config/site';
     ))
   }
 </ul>
+<p class="price-note" data-hi="दिन-रात एक ही तय कीमत। मोल-भाव नहीं, रात का extra charge नहीं।">Same fixed price day and night. No bargaining, no night surcharge.</p>
