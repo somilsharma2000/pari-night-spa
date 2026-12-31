@@ -150,7 +150,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         var date = document.getElementById('booking-date');
         var time = document.getElementById('booking-time');
         var submit = document.getElementById('booking-submit');
-        date.min = new Date().toISOString().slice(0, 10);
+        var now = new Date();
+        date.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
         function update() {
           var parts = ['Hello ' + siteName + ', I want to book ' + service.value + '.'];
           if (date.value) parts.push('Date: ' + date.value + '.');

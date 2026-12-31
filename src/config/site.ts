@@ -56,9 +56,9 @@ export function inr(amount: number): string {
  * Real consented photos uploaded in /admin replace them over time.
  */
 export const ILLUSTRATIVE_CAPTION =
-  'Illustrative image only — not a photograph of our actual property.';
+  'Illustrative image only. This is not a photograph of our actual property.';
 export const ILLUSTRATIVE_CAPTION_HI =
-  'केवल उदाहरण तस्वीर — हमारी असली जगह की फ़ोटो नहीं है।';
+  'केवल उदाहरण तस्वीर है। यह हमारी असली जगह की फ़ोटो नहीं है।';
 export const IMAGES = {
   spaRoom: `${import.meta.env.BASE_URL}images/ai/spa-room.webp`,
   hotelRoom: `${import.meta.env.BASE_URL}images/ai/hotel-room.webp`,
