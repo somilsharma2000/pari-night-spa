@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, aiSrcset } from '../../config/site';
-import { articles } from '../../data/blog';
+import { articles, formatBlogDate } from '../../data/blog';
 ---
 
 <BaseLayout
@@ -29,7 +29,7 @@ import { articles } from '../../data/blog';
                   <figcaption data-hi="केवल उदाहरण तस्वीर">Illustrative image</figcaption>
                 </figure>
                 <div class="blog-card-body">
-                  <p class="blog-date">{a.date}</p>
+                  <p class="blog-date"><time datetime={a.date}>{formatBlogDate(a.date)}</time></p>
                   <h2 data-hi={a.titleHi}>{a.title}</h2>
                   <p data-hi={a.summaryHi}>{a.summary}</p>
                   <span class="blog-read" data-hi="पढ़िए">Read the guide</span>

@@ -18,6 +18,16 @@ export interface BlogArticle {
   related: string;
 }
 
+/** Human display date, e.g. 2026-12-31 -> 31 December 2026. Schema keeps ISO. */
+export function formatBlogDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export const articles: BlogArticle[] = [
   {
     slug: 'which-massage-to-choose',

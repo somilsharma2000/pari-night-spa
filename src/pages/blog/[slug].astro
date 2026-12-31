@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, aiSrcset, generalWhatsappUrl, inr } from '../../config/site';
-import { articles } from '../../data/blog';
+import { articles, formatBlogDate } from '../../data/blog';
 import { services, room } from '../../data/content';
 
 export function getStaticPaths() {
@@ -44,7 +44,7 @@ const extraSchema = [
     </p>
     <h1>{article.title}</h1>
     <p class="blog-date">
-      <span data-hi="परी होटल एंड स्पा टीम">Pari Hotel and Spa team</span> · {article.date}
+      <span data-hi="परी होटल एंड स्पा टीम">Pari Hotel and Spa team</span> · <time datetime={article.date}>{formatBlogDate(article.date)}</time>
     </p>
     <figure class="service-photo article-photo">
       <img src={article.image} srcset={aiSrcset(article.image)} sizes="(max-width: 760px) 100vw, 860px" alt={article.imageAlt} width="1600" height="900" loading="eager" decoding="async" />
