@@ -19,6 +19,11 @@ import { SITE, directionsUrl, generalWhatsappUrl, IMAGES } from '../config/site'
     <p class="lede" data-hi="बुकिंग के लिए कॉल या WhatsApp करें। बुकिंग हमारे जवाब के बाद तय होती है।">
 Call or WhatsApp to book. Booking is confirmed after our reply.
     </p>
+    <div class="btn-row">
+      <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay}</a>
+      <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener"><span data-hi="रास्ता देखें">Get directions</span></a>
+    </div>
   </div>
 
   <div class="wrap page-banner">

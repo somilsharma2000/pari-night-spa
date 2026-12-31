@@ -25,8 +25,8 @@ const { idPrefix = 'enquiry' } = Astro.props;
   </fieldset>
 
   <label>
-    <span data-hi="आपका नाम">Your name</span>
-    <input type="text" id={`${idPrefix}-name`} name="name" autocomplete="name" required aria-describedby={`${idPrefix}-name-error`} />
+    <span data-hi="आपका नाम (वैकल्पिक)">Your name (optional)</span>
+    <input type="text" id={`${idPrefix}-name`} name="name" autocomplete="name" aria-describedby={`${idPrefix}-name-error`} />
     <span class="field-error" id={`${idPrefix}-name-error`} hidden data-hi="कृपया अपना नाम लिखिए।">Please enter your name.</span>
   </label>
 
@@ -66,13 +66,9 @@ const { idPrefix = 'enquiry' } = Astro.props;
     <textarea id={`${idPrefix}-message`} name="message" rows="3"></textarea>
   </label>
 
-  <label class="enquiry-consent">
-    <input type="checkbox" id={`${idPrefix}-consent`} required aria-describedby={`${idPrefix}-consent-error`} />
-    <span data-hi="मैं समझता/समझती हूँ कि यह सिर्फ़ enquiry है, पक्की बुकिंग नहीं। बुकिंग WhatsApp पर जवाब मिलने के बाद ही तय होगी।">
-      I understand this is an enquiry, not a confirmed booking. The booking is confirmed only after a reply on WhatsApp.
-    </span>
-  </label>
-  <span class="field-error" id={`${idPrefix}-consent-error`} hidden data-hi="आगे बढ़ने के लिए यह बॉक्स चुनिए।">Please tick this box to continue.</span>
+  <p class="enquiry-note" data-hi="यह सिर्फ़ enquiry है, पक्की बुकिंग नहीं। बुकिंग WhatsApp पर जवाब मिलने के बाद ही तय होगी।">
+    This is an enquiry, not a confirmed booking. The booking is confirmed only after a reply on WhatsApp.
+  </p>
 
   <p class="enquiry-note" data-hi="यह फ़ॉर्म कुछ सेव नहीं करता। बटन दबाने पर WhatsApp खुलेगा और enquiry पहले से लिखी मिलेगी — भेजना आपके हाथ में है।">
     This form stores nothing. The button opens WhatsApp with your enquiry already written — you review it and press send.
@@ -98,7 +94,6 @@ const { idPrefix = 'enquiry' } = Astro.props;
     var date = document.getElementById(idPrefix + '-date');
     var time = document.getElementById(idPrefix + '-time');
     var message = document.getElementById(idPrefix + '-message');
-    var consent = document.getElementById(idPrefix + '-consent');
     var status = document.getElementById(idPrefix + '-status');
     var radios = form.querySelectorAll('input[name="' + idPrefix + '-type"]');
     var now = new Date();
@@ -141,9 +136,7 @@ const { idPrefix = 'enquiry' } = Astro.props;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = true;
-      ok = setError(name, idPrefix + '-name-error', name.value.trim().length < 2) && ok;
       ok = setError(mobile, idPrefix + '-mobile-error', !validMobile(mobile.value)) && ok;
-      ok = setError(consent, idPrefix + '-consent-error', !consent.checked) && ok;
       if (!ok) {
         status.hidden = false;
         status.textContent = 'Please fix the highlighted fields, then try again.';
@@ -153,10 +146,15 @@ const { idPrefix = 'enquiry' } = Astro.props;
       }
       var parts = [
         'Hello ' + siteName + ', this is a ' + currentType().toLowerCase() + ' enquiry from your website.',
-        'Name: ' + name.value.trim() + '.',
         'Mobile: ' + mobile.value.trim() + '.',
         'I want to book ' + selection.value + '.',
       ];
+      if (name.value.trim()) parts.splice(1, 0, 'Name: ' + name.value.trim() + '.');
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var src = q.get('utm_source') || q.get('utm_campaign');
+        if (src) parts.push('(Source: ' + src + ')');
+      } catch (err) {}
       if (date.value) parts.push('Preferred date: ' + date.value + '.');
       if (time.value) parts.push('Preferred time: ' + time.value + '.');
       if (message.value.trim()) parts.push('Message: ' + message.value.trim());
