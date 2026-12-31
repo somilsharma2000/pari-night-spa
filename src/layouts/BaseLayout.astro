@@ -70,7 +70,7 @@ const schema = {
       address,
       openingHoursSpecification: openingHours,
       priceRange: '₹999–₹3,500',
-      image: `${siteRoot}/images/pari-night-spa-logo-final.jpg`,
+      image: `${siteRoot}/images/pari-hotel-and-spa-logo.jpg`,
       makesOffer: services.map((s) => ({
         '@type': 'Offer',
         name: s.name,
@@ -91,7 +91,7 @@ const schema = {
       telephone: SITE.phoneDisplay,
       address,
       openingHoursSpecification: openingHours,
-      image: `${siteRoot}/images/pari-night-spa-logo-final.jpg`,
+      image: `${siteRoot}/images/pari-hotel-and-spa-logo.jpg`,
       checkinTime: to24h(room.checkIn),
       checkoutTime: to24h(room.checkOut),
       numberOfRooms: room.roomCount,
@@ -129,7 +129,7 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:image" content={`${siteRoot}/images/og-pari-night-spa.jpg`} />
+    <meta property="og:image" content={`${siteRoot}/images/og-pari-hotel-and-spa.jpg`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${SITE.name} logo`} />
@@ -145,11 +145,11 @@ const schema = {
     }
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.name} | होम`}>
-          <img src={SITE.logoPath} alt="" width="52" height="52" />
+        <a class="brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.nameHi} | होम`}>
+          <img src={SITE.logoPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="52" height="52" />
           <span class="brand-text">
-            <span class="brand-name">{SITE.name}</span>
-            <span class="brand-name-short" aria-hidden="true">Pari Night Spa</span>
+            <span class="brand-name" data-hi={SITE.nameHi}>{SITE.name}</span>
+            <span class="brand-name-short" aria-hidden="true" data-hi={SITE.nameHi}>Pari Hotel and Spa</span>
             <span class="brand-sub" data-hi="मानसरोवर, जयपुर। 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours</span>
           </span>
         </a>
@@ -163,7 +163,7 @@ const schema = {
         <button type="button" class="lang-toggle header-extra" data-lang-toggle aria-label="Switch language" data-hi-aria="भाषा बदलें" aria-pressed="false">हिंदी</button>
         <a class="btn btn-outline header-extra" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Directions</a>
         <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
-        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.name} को कॉल करें`} data-hi="कॉल करें">Call</a>
+        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.nameHi} को कॉल करें`} data-hi="कॉल करें">Call</a>
       </div>
       <nav class="mobile-page-nav" aria-label="Pages" data-hi-aria="पेज">
         <a href={import.meta.env.BASE_URL} aria-current={path === '/' ? 'page' : undefined} data-hi="होम">Home</a>
@@ -184,9 +184,9 @@ const schema = {
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <img src={SITE.logoPath} alt="" width="76" height="76" loading="lazy" />
+            <img src={SITE.logoPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="76" height="76" loading="lazy" />
             <div>
-              <p><strong>{SITE.name}</strong><br />{SITE.addressLine}</p>
+              <p><strong data-hi={SITE.nameHi}>{SITE.name}</strong><br />{SITE.addressLine}</p>
               <p data-hi="24 घंटे खुला, हर दिन।">{SITE.hoursLabel}, every day.</p>
             </div>
           </div>
@@ -211,7 +211,7 @@ const schema = {
           </div>
         </div>
         <div class="footer-base">
-          <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <span data-hi={`© ${new Date().getFullYear()} ${SITE.nameHi}`}>© {new Date().getFullYear()} {SITE.name}</span>
           <span data-hi="इस वेबसाइट की कीमतें कॉल या WhatsApp पर बुकिंग के समय तय होती हैं।">Prices on this website are confirmed when you book on call or WhatsApp.</span>
         </div>
       </div>

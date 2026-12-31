@@ -154,7 +154,7 @@ const coreFaqs: Faq[] = [
   {
     question: 'Are you open at night?',
     questionHi: 'क्या आप रात में खुले हैं?',
-    answerHi: `हाँ। ${SITE.name} 24 घंटे खुला है। आने से पहले ${SITE.phoneDisplay} पर कॉल या WhatsApp करें ताकि उपलब्धता तय हो सके।`,
+    answerHi: `हाँ। ${SITE.nameHi} 24 घंटे खुला है। आने से पहले ${SITE.phoneDisplay} पर कॉल या WhatsApp करें ताकि उपलब्धता तय हो सके।`,
     answer: `Yes. ${SITE.name} is open 24 hours. Call or WhatsApp ${SITE.phoneDisplay} before you come so availability can be confirmed.`,
     active: true,
     order: 1,

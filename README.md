@@ -1,6 +1,6 @@
-# Pari Night Spa and Hotel — Website
+# Pari Hotel and Spa — Website
 
-Static website for **Pari Night Spa and Hotel**, Mansarovar, Jaipur
+Static website for **Pari Hotel and Spa**, Mansarovar, Jaipur
 (https://parinightspa.online). Spa price menu + hotel rooms, booking by
 tap-to-call and WhatsApp click-to-chat. No booking engine, no payment
 gateway, no database.
@@ -56,9 +56,9 @@ deliberate — an admin edit can never break name/address/phone consistency
 between the website, Google Business Profile and structured data. If any of
 these ever change, change the code and the Google profile on the same day.
 
-**Logo:** `public/images/pari-night-spa-logo-final.jpg` is the exact final
+**Logo:** `public/images/pari-hotel-and-spa-logo.jpg` is the exact final
 logo file, copied byte-identical (sha256
-`d640be3e420ef2f28f09b4a326cfc2e732688d3f1ffc915dc24ab5a0ae4aae59`).
+`7f706a47b9d6429773ea6eaabaf97cf0a3c63448f7323c066f0232c73d8562fc`).
 Do not recolour, redraw or crop it.
 
 ## Design — rich black + gold, mobile-first

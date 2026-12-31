@@ -103,7 +103,7 @@ const forbidden = [
   'sens' + 'ual',
   'cross' + ' massage',
 ];
-const smallP = /(?<![A-Za-z])pari\s+(?:Night|night)\b/;
+const smallP = /(?<![A-Za-z])pari\s+(?:Hotel|hotel|Night|night)\b/;
 const phonePattern = /(?:\+91[\s-]?)?[6-9]\d{9}\b/g;
 const allowedPhone = '7976942815';
 
@@ -118,7 +118,7 @@ function scanDir(rel) {
       for (const term of forbidden) {
         if (lower.includes(term)) fail(`${path}: forbidden term found ("${term}").`);
       }
-      if (smallP.test(text)) fail(`${path}: brand name must start with capital P ("Pari Night...").`);
+      if (smallP.test(text)) fail(`${path}: brand name must be "Pari Hotel and Spa" with capital P.`);
       for (const match of text.match(phonePattern) ?? []) {
         const digits = match.replace(/\D/g, '').slice(-10);
         if (digits !== allowedPhone) fail(`${path}: unexpected phone number "${match}" — only +91 7976942815 is allowed.`);
@@ -131,9 +131,9 @@ scanDir('public/admin');
 
 // --- Logo byte-identical ---
 const logoHash = createHash('sha256')
-  .update(readFileSync(join(root, 'public/images/pari-night-spa-logo-final.jpg')))
+  .update(readFileSync(join(root, 'public/images/pari-hotel-and-spa-logo.jpg')))
   .digest('hex');
-const expectedLogoHash = 'd640be3e420ef2f28f09b4a326cfc2e732688d3f1ffc915dc24ab5a0ae4aae59';
+const expectedLogoHash = '7f706a47b9d6429773ea6eaabaf97cf0a3c63448f7323c066f0232c73d8562fc';
 if (logoHash !== expectedLogoHash) {
   fail(`Logo file changed (sha256 ${logoHash}). The final logo must stay byte-identical.`);
 }

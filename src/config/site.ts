@@ -6,12 +6,13 @@
  * same day if any of them ever change.
  */
 export const SITE = {
-  name: 'Pari Night Spa and Hotel',
+  name: 'Pari Hotel and Spa',
+  nameHi: 'परी होटल एंड स्पा',
   domain: 'https://parinightspa.online',
   phoneDisplay: '+91 7976942815',
   phoneHref: 'tel:+917976942815',
   whatsappNumber: '917976942815',
-  logoPath: `${import.meta.env.BASE_URL}images/pari-night-spa-logo-final.jpg`,
+  logoPath: `${import.meta.env.BASE_URL}images/pari-hotel-and-spa-logo.jpg`,
   // Logo is static everywhere (user rejected logo animation).
   address: {
     street: 'Shop No. 170, Meet Market, Varun Path, Madhyam Marg, Sector 4, Mansarovar',

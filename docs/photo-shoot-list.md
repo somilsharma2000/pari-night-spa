@@ -1,4 +1,4 @@
-# Real photo shoot list — Pari Night Spa and Hotel (later, with consent)
+# Real photo shoot list — Pari Hotel and Spa (later, with consent)
 
 Goal: replace AI illustrative images with real property photos.
 Shoot on phone, daylight + warm evening, landscape 16:9, no people

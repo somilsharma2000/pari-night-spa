@@ -1,4 +1,4 @@
-# Sveltia CMS configuration (Decap format) — Pari Night Spa and Hotel
+# Sveltia CMS configuration (Decap format) — Pari Hotel and Spa
 # Repo is set below. Login is GitHub fine-grained token sign-in inside
 # Sveltia — no OAuth proxy needed. Exact owner test steps and token
 # scope: README.md, "Admin login". Never paste the token in chat.
@@ -138,7 +138,7 @@ collections:
               - name: alt
                 label: Photo description (alt text)
                 widget: string
-                hint: Short factual description, e.g. "AC room with double bed at Pari Night Spa and Hotel".
+                hint: Short factual description, e.g. "AC room with double bed at Pari Hotel and Spa".
               - name: category
                 label: Category
                 widget: select

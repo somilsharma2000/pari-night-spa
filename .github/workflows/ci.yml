@@ -49,4 +49,4 @@ jobs:
 
       - name: Logo byte-identical check
         run: |
-          echo "d640be3e420ef2f28f09b4a326cfc2e732688d3f1ffc915dc24ab5a0ae4aae59  public/images/pari-night-spa-logo-final.jpg" | sha256sum -c -
+          echo "7f706a47b9d6429773ea6eaabaf97cf0a3c63448f7323c066f0232c73d8562fc  public/images/pari-hotel-and-spa-logo.jpg" | sha256sum -c -
