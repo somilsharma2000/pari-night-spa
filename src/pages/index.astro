@@ -18,8 +18,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   <section class="hero-full" aria-labelledby="hero-heading">
     <img
       class="hero-bg"
-      src={IMAGES.spaRoom}
-      srcset={aiSrcset(IMAGES.spaRoom)}
+      src={IMAGES.heroNight}
+      srcset={aiSrcset(IMAGES.heroNight)}
       sizes="100vw"
       alt=""
       aria-hidden="true"
@@ -62,6 +62,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     <div class="wrap">
       <h2 id="why-heading" data-hi="परी ही क्यों">Why Pari</h2>
       <hr class="rule" />
+      <IllustrativeFigure class="why-photo" src={IMAGES.whyFemaleGuest} alt="Illustrative AI image of a woman guest welcomed at a calm spa reception" label="Welcome" labelHi="स्वागत है" shortCaption />
       <ul class="trust-grid">
         <li>
           <strong data-hi="महिला थेरेपिस्ट ही">Female therapists only</strong>
@@ -211,9 +212,9 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           <IllustrativeFigure src={IMAGES.targetProfessional} alt="Illustrative AI image of a working professional relaxing in a calm spa room" label="After work" labelHi="काम के बाद" shortCaption />
           <IllustrativeFigure src={IMAGES.targetTraveller} alt="Illustrative AI image of a traveller arriving in a warm AC hotel room at night" label="Late arrival" labelHi="रात को पहुँचना" shortCaption />
           <IllustrativeFigure src={IMAGES.targetCouple} alt="Illustrative AI image of a couple checking in with ID at a hotel reception" label="Check-in with ID" labelHi="ID से चेक-इन" shortCaption />
-          <IllustrativeFigure src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa" labelHi="स्पा" shortCaption />
-          <IllustrativeFigure src={IMAGES.serviceThai} alt="Illustrative AI image of Thai stretching massage on a floor mat" label="Thai" labelHi="थाई" shortCaption />
-          <IllustrativeFigure src={IMAGES.serviceFoot} alt="Illustrative AI image of feet soaking in a brass bowl with flowers" label="Foot" labelHi="पैर" shortCaption />
+          <IllustrativeFigure src={IMAGES.receptionWelcome} alt="Illustrative AI image of a spa reception desk with towels and orchids" label="Reception" labelHi="रिसेप्शन" shortCaption />
+          <IllustrativeFigure src={IMAGES.hotelRoom} alt="Illustrative AI image of a neat AC hotel room with a double bed and TV" label="AC Room" labelHi="AC रूम" shortCaption />
+          <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm hotel reception lounge at night" label="Lounge" labelHi="लाउंज" shortCaption />
         </div>
       )}
     </div>
@@ -227,10 +228,6 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         {articles.slice(0, 3).map((a) => (
           <li class="blog-card">
             <a href={`${import.meta.env.BASE_URL}blog/${a.slug}/`}>
-              <figure class="service-photo">
-                <img src={a.image} srcset={aiSrcset(a.image)} sizes="(max-width: 760px) 100vw, 380px" alt={a.imageAlt} width="1600" height="900" loading="lazy" decoding="async" />
-                <figcaption data-hi="केवल उदाहरण तस्वीर">Illustrative image</figcaption>
-              </figure>
               <div class="blog-card-body">
                 <h3 data-hi={a.titleHi}>{a.title}</h3>
                 <p data-hi={a.summaryHi}>{a.summary}</p>

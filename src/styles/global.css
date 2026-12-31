@@ -501,3 +501,12 @@ html[lang="hi"] .hindi-box{display:block}
   .lede{margin-bottom:var(--s2)}
   .rule{margin-bottom:var(--s2)}
 }
+
+/* Photo change 31 Dec: Why photo spacing, home blog text card */
+.why-photo{margin-bottom:var(--s3)}
+.why-photo img{height:240px}
+@media(min-width:861px){.why-photo img{height:340px}}
+/* Hero photo change 31 Dec: nayi photo ka bed right side hai,
+   phone crop mein bed dikhe isliye focal point right rakha. */
+@media(max-width:760px){.hero-bg{object-position:82% center}}
+@media(max-width:760px){.hero-overlay{background:linear-gradient(0deg,rgba(5,4,3,.88) 0%,rgba(5,4,3,.55) 45%,rgba(5,4,3,.15) 75%,rgba(5,4,3,.35) 100%)}}
