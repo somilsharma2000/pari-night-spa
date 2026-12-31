@@ -74,7 +74,7 @@ p{margin:0 0 var(--s2)}
 .header-call{margin-left:auto;min-height:44px;padding:8px 20px}
 .lang-toggle{background:transparent;border:1px solid var(--bronze);color:var(--ink);border-radius:999px;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 16px;cursor:pointer}
 .lang-toggle:hover{border-color:var(--ink);background:var(--card)}
-.mobile-page-nav{display:flex;gap:0;border-top:1px solid var(--line);padding:0 var(--s1)}
+.mobile-page-nav{display:flex;gap:2px;border-top:1px solid var(--line);padding:0 var(--s1)}
 .mobile-page-nav a,.mobile-page-nav .lang-toggle{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--ink-soft);border:0;border-radius:0;background:transparent}
 .mobile-page-nav a[aria-current="page"]{color:var(--bronze);font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
 @media(max-width:480px){.brand-name{display:none}.brand-name-short{display:block}.brand-sub{display:none}}
@@ -142,7 +142,7 @@ p{margin:0 0 var(--s2)}
 @media(min-width:861px){.booking-layout{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
 .booking-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:14px;box-shadow:0 12px 32px rgba(60,42,18,.07)}
 .booking-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink-soft)}
-.booking-form select,.booking-form input{font:inherit;font-size:16px;color:var(--ink);background:var(--cream-bg);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 12px;width:100%}
+.booking-form select{cursor:pointer}.booking-form select,.booking-form input{font:inherit;font-size:16px;color:var(--ink);background:var(--cream-bg);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 12px;width:100%}
 .booking-submit{width:100%}
 
 /* Hotel: one dark section for contrast, like reference banners */

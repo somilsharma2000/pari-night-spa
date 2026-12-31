@@ -17,11 +17,11 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-stage">
       <div class="hero-copy">
-        <p class="hero-place" data-hi="मानसरोवर, जयपुर · 24 घंटे खुला">Mansarovar, Jaipur · Open 24 hours</p>
+        <p class="hero-place" data-hi="मानसरोवर, जयपुर। 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours</p>
         <h1 id="hero-heading" data-hi="मानसरोवर में स्पा और ठहरना, एक ही जगह">Spa and stay in Mansarovar, one place</h1>
         <p class="hero-price">
           <span data-hi={`मसाज ${minSpaPrice ? inr(minSpaPrice) : ''} से, 1 घंटा`}>Massage from {minSpaPrice ? inr(minSpaPrice) : ''}, 1 hour</span>
-          <span class="hero-price-sep" aria-hidden="true">·</span>
+          <span class="hero-price-sep" aria-hidden="true">/</span>
           <span data-hi={`AC रूम ${inr(room.pricePerNight)}/रात, टैक्स शामिल`}>AC room {inr(room.pricePerNight)}/night, tax included</span>
         </p>
         <p class="hero-sub" data-hi="मीट मार्केट, मध्यम मार्ग। तय कीमतें, कोई मोल-भाव नहीं। महिला थेरेपिस्ट, महिला ग्राहकों का भी स्वागत है।">
@@ -112,7 +112,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <h2 id="booking-heading" data-hi="WhatsApp पर बुकिंग भेजें">Send a booking on WhatsApp</h2>
         <hr class="rule" />
         <p class="lede" data-hi="सेवा, तारीख़ और समय चुनिए। संदेश तैयार मिलेगा, बस भेजना है। बुकिंग जवाब में पुष्टि के बाद तय होगी।">
-          Pick a service, date and time. The message is written for you — just press send. Booking is confirmed after our reply.
+          Pick a service, date and time. The message is written for you. Just press send. Booking is confirmed after our reply.
         </p>
       </div>
       <form class="booking-form" id="booking-form">
@@ -120,12 +120,12 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           <span data-hi="सेवा या रूम">Service or room</span>
           <select id="booking-service" name="service">
             {services.map((s) => (
-              <option value={`${s.name} (${s.durationMinutes} minutes, ${inr(s.price)})`} data-hi={`${s.nameHi ?? s.name} — ${inr(s.price)}`}>
-                {s.name} — {inr(s.price)}
+              <option value={`${s.name} (${s.durationMinutes} minutes, ${inr(s.price)})`} data-hi={`${s.nameHi ?? s.name}: ${inr(s.price)}`}>
+                {s.name}: {inr(s.price)}
               </option>
             ))}
-            <option value={`${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()})`} data-hi={`AC रूम — ${inr(room.pricePerNight)}/रात`}>
-              AC room — {inr(room.pricePerNight)}/night
+            <option value={`${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()})`} data-hi={`AC रूम: ${inr(room.pricePerNight)}/रात`}>
+              AC room: {inr(room.pricePerNight)}/night
             </option>
           </select>
         </label>
@@ -150,6 +150,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         var date = document.getElementById('booking-date');
         var time = document.getElementById('booking-time');
         var submit = document.getElementById('booking-submit');
+        date.min = new Date().toISOString().slice(0, 10);
         function update() {
           var parts = ['Hello ' + siteName + ', I want to book ' + service.value + '.'];
           if (date.value) parts.push('Date: ' + date.value + '.');
@@ -178,7 +179,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         <div class="gallery-grid">
           {photos.slice(0, 6).map((photo) => (
             <figure>
-              <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" />
+              <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" decoding="async" />
               <figcaption data-hi={photo.categoryHi || photo.category}>{photo.category}</figcaption>
             </figure>
           ))}

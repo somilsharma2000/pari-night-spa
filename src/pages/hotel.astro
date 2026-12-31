@@ -46,7 +46,7 @@ const roomWhatsapp = whatsappUrl(
           <div class="gallery-grid">
             {roomPhotos.map((photo) => (
               <figure>
-                <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" />
+                <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" decoding="async" />
                 <figcaption data-hi={photo.categoryHi || photo.category}>{photo.category}</figcaption>
               </figure>
             ))}

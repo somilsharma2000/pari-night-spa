@@ -19,7 +19,7 @@ const qrPath = `${import.meta.env.BASE_URL}images/google-review-qr.png`;
       <p class="review-note" data-hi="फ़ोन कैमरा से QR स्कैन करके भी रिव्यू पेज खुलेगा।">You can also scan the QR code with your phone camera.</p>
     </div>
     <figure class="review-qr">
-      <img src={qrPath} alt="QR code to open the Google review page for Pari Night Spa and Hotel" width="220" height="220" loading="lazy" />
+      <img src={qrPath} alt="QR code to open the Google review page for Pari Night Spa and Hotel" width="220" height="220" loading="lazy" decoding="async" />
       <figcaption data-hi="स्कैन करके रिव्यू करें">Scan to review</figcaption>
     </figure>
   </div>
