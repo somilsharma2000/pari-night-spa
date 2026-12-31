@@ -193,7 +193,7 @@ const schema = {
         </div>
         <div class="closing-actions">
           <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
-          <a class="btn btn-outline" href={SITE.phoneHref} data-hi={`कॉल ${SITE.phoneDisplay}`}>Call {SITE.phoneDisplay}</a>
+          <a class="btn btn-outline" href={SITE.phoneHref} data-hi={`कॉल ${SITE.phoneDisplay.replace('+91 ', '')}`}>Call {SITE.phoneDisplay.replace('+91 ', '')}</a>
         </div>
       </div>
     </div>

@@ -39,7 +39,7 @@ const { showImage = true, compact = false } = Astro.props;
           <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">
             <span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span>
           </a>
-          <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay}</a>
+          <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
         </div>
         {compact && (
           <p class="hotel-more"><a href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम की पूरी जानकारी">Full room details</a></p>
@@ -53,12 +53,8 @@ const { showImage = true, compact = false } = Astro.props;
           <li><span data-hi="कीमत">Price</span><span data-hi={`${inr(room.pricePerNight)} / रात, ${room.taxNoteHi}`}>{inr(room.pricePerNight)} / night, {room.taxNote.toLowerCase()}</span></li>
           <li><span data-hi="चेक-इन">Check-in</span><span>{room.checkIn}</span></li>
           <li><span data-hi="चेक-आउट">Check-out</span><span>{room.checkOut}</span></li>
-          {room.amenities.map((item, i) => (
-            <li><span data-hi={i === 0 ? 'शामिल है' : ''}>{i === 0 ? 'Included' : ''}</span><span data-hi={room.amenitiesHi?.[i] ?? item}>{item}</span></li>
-          ))}
-          {room.rules.map((item, i) => (
-            <li><span data-hi={i === 0 ? 'ध्यान दें' : ''}>{i === 0 ? 'Please note' : ''}</span><span data-hi={room.rulesHi?.[i] ?? item}>{item}</span></li>
-          ))}
+          <li><span data-hi="शामिल है">Included</span><span data-hi={room.amenitiesHi?.join(' · ')}>{room.amenities.join(' · ')}</span></li>
+          <li><span data-hi="ध्यान दें">Please note</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
         </ul>
       </div>
       )}

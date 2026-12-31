@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import DirectionsPanel from '../components/DirectionsPanel.astro';
 import ReviewSection from '../components/ReviewSection.astro';
-import { SITE, directionsUrl, mapsSearchUrl, generalWhatsappUrl, IMAGES } from '../config/site';
+import { SITE, directionsUrl, generalWhatsappUrl, IMAGES } from '../config/site';
 ---
 
 <BaseLayout
@@ -66,8 +66,8 @@ Meet Market, Madhyam Marg, Mansarovar.
             <a class="btn btn-gold" href={directionsUrl} target="_blank" rel="noopener">
               <span data-hi="रास्ता देखें">Get directions</span>
             </a>
-            <a class="btn btn-outline" href={mapsSearchUrl} target="_blank" rel="noopener">
-              <span data-hi="Google Maps में खोलें">Open in Google Maps</span>
+            <a class="btn btn-outline" href={SITE.phoneHref}>
+              <span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}
             </a>
           </div>
           <p class="muted-note">
