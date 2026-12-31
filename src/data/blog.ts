@@ -1,0 +1,132 @@
+import { IMAGES } from '../config/site';
+
+export interface BlogArticle {
+  slug: string;
+  title: string;
+  titleHi: string;
+  description: string;
+  date: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  summaryHi: string;
+  intro: string;
+  table?: { head: string[]; rows: string[][] };
+  sections: { heading: string; body: string[] }[];
+  faqs: { q: string; a: string }[];
+  hindiSummary: string;
+  related: string;
+}
+
+export const articles: BlogArticle[] = [
+  {
+    slug: 'which-massage-to-choose',
+    title: 'Which Massage Should You Choose? Normal, Deep Tissue, Aroma or Thai',
+    titleHi: 'कौन सी मसाज चुनें?',
+    description:
+      'Normal, deep tissue, aroma or Thai massage. A simple guide to pressure, oil and price at Pari Hotel and Spa, Mansarovar, Jaipur. From ₹999 for 1 hour.',
+    date: '2026-12-31',
+    image: IMAGES.serviceThai,
+    imageAlt: 'Illustrative AI image of Thai stretching massage on a floor mat',
+    summary: 'Pressure, oil and price compared simply, so you book the right hour without confusion.',
+    summaryHi: 'दबाव, तेल और कीमत की आसान तुलना।',
+    intro:
+      'Standing at a spa menu, most people ask one question: which massage is right for me today? The honest answer depends on three things: how much pressure you like, whether you want oil, and whether your body feels tired, stiff or simply stressed. This guide explains the four main choices at Pari Hotel and Spa in Mansarovar, Jaipur, with fixed prices.',
+    table: {
+      head: ['Massage', 'Pressure', 'Oil', 'Feels best when', 'Price, 1 hour'],
+      rows: [
+        ['Normal', 'Light to medium', 'Yes', 'First visit, general relaxation', '₹999'],
+        ['Deep Tissue', 'Firm', 'Yes', 'Tight neck, shoulders or back', '₹2,000'],
+        ['Aroma', 'Light to medium', 'Scented oil', 'Stress, poor sleep, calm mood', '₹2,500'],
+        ['Thai', 'Medium to firm, stretching', 'No', 'Stiff body, want to feel stretched', '₹3,500'],
+      ],
+    },
+    sections: [
+      { heading: 'Normal massage, the safe first choice', body: ['If this is your first spa visit, or you simply want one quiet hour, start here. The pressure is gentle to medium, the pace is slow, and most guests find it easy to relax. At ₹999 for a full hour, it is also the clearest way to understand what you like before trying a stronger session.'] },
+      { heading: 'Deep tissue, firm pressure for tight areas', body: ['Desk work, long driving and gym days often leave the neck, shoulders and back feeling tight. Deep tissue uses slower, firmer pressure on those areas. It can feel intense during the session, so always tell your therapist if the pressure is too much. More pain does not mean a better session. A good therapist adjusts.'] },
+      { heading: 'Aroma massage, for stress and sleep', body: ['Aroma uses gentle strokes with scented oil. People usually choose it when the mind feels busy, sleep has been poor, or they want the calmest possible hour. If strong pressure puts you off, aroma is usually the most comfortable option.'] },
+      { heading: 'Thai massage, stretching without oil', body: ['Thai massage combines rhythmic pressure with assisted stretching, and it is done without oil. Many guests describe it as feeling stretched and lighter afterwards. Choose it when your body feels stiff from sitting, driving or travel, and you prefer to stay in loose, comfortable clothing.'] },
+      { heading: 'How to decide in 10 seconds', body: ['First visit or unsure: Normal. Specific tight spots and you like firm pressure: Deep Tissue. Stressed mind, want calm: Aroma. Stiff body, want stretching, no oil: Thai.'] },
+      { heading: 'Before you book', body: ['Massage is a relaxation service, not medical treatment. If you are pregnant, recovering from injury or surgery, have high blood pressure, a heart condition or a skin infection, please check with your doctor first and tell us before booking. At Pari Hotel and Spa, sessions are strictly professional, therapists are female, female guests are welcome, and prices are fixed with no bargaining. We are open 24 hours in Mansarovar, near Madhyam Marg.'] },
+    ],
+    faqs: [
+      { q: 'Can I change pressure during the session?', a: 'Yes. Just tell your therapist, lighter or firmer. Your comfort comes first.' },
+      { q: 'Do I need to book in advance?', a: 'A call or WhatsApp booking is better, especially at night, so your hour is kept ready.' },
+      { q: 'Is the price really fixed?', a: 'Yes. The menu price is the price you pay for that session.' },
+    ],
+    hindiSummary:
+      'पहली बार है तो Normal ₹999 सही है। गर्दन-कंधा tight है और तेज़ दबाव पसंद है तो Deep Tissue। Stress ज़्यादा है तो Aroma। शरीर अकड़ रहा है और stretch चाहिए तो Thai। कीमत तय है, बुकिंग के लिए कॉल या WhatsApp करें: 7976942815।',
+    related: 'spa-price-mansarovar-jaipur',
+  },
+  {
+    slug: 'spa-price-mansarovar-jaipur',
+    title: 'Spa Price in Mansarovar, Jaipur: What a 1-Hour Massage Should Cost',
+    titleHi: 'मानसरोवर में स्पा की कीमत',
+    description:
+      'Honest spa prices in Mansarovar, Jaipur. 1-hour massage from ₹999, fixed menu, no bargaining at Pari Hotel and Spa, open 24 hours.',
+    date: '2026-12-31',
+    image: IMAGES.spaDetail,
+    imageAlt: 'Illustrative AI image of spa towels, stones and frangipani flowers',
+    summary: 'What decides a massage price, and our fixed menu with no bargaining and no hidden charge.',
+    summaryHi: 'मसाज की कीमत किससे तय होती है, और हमारा तय मेनू।',
+    intro:
+      'Search for a spa in Mansarovar and you will see every kind of price: very low offers with conditions, high prices with a discount crossed out, and many places that show no price at all. For a customer, that creates one simple worry: what will I actually pay? This article explains what decides a massage price, and what our fixed menu is, so you can decide calmly.',
+    table: {
+      head: ['Session, 1 hour', 'Price'],
+      rows: [
+        ['Normal Massage', '₹999'],
+        ['Head & Shoulder Massage', '₹1,000'],
+        ['Foot Massage', '₹1,000'],
+        ['Scrub Massage', '₹1,300'],
+        ['Deep Tissue Massage', '₹2,000'],
+        ['Aroma Therapy Massage', '₹2,500'],
+        ['Thai Massage', '₹3,500'],
+        ['AC room, per night, tax included', '₹1,499'],
+      ],
+    },
+    sections: [
+      { heading: 'What decides the price?', body: ['Four things matter most. First, time: a 30-minute session and a 60-minute session are different products. Second, type: a gentle relaxation massage and a firm deep-tissue or Thai session need different skill and effort. Third, place: rent, hygiene, laundry and trained staff cost money in a good location. Fourth, honesty: some prices look low because the real charge appears later. A fixed menu removes that game.'] },
+      { heading: 'Why fixed price helps you', body: ['When price is fixed, you choose by need, not by bargaining skill. You know the cost before you leave home. There is no awkward discussion at the counter, and no pressure to buy a package you did not ask for. For families and first-time guests, that clarity matters as much as the massage itself.'] },
+      { heading: 'How to choose by budget', body: ['Under ₹1,000, the Normal massage at ₹999 gives a full hour of relaxation. Around ₹1,000, head-shoulder or foot sessions suit desk and driving days. If tight muscles need firm work, deep tissue at ₹2,000 is the step up. Aroma and Thai are premium choices for calm or stretching. Paying more is not always better. Paying for the right type is better.'] },
+      { heading: 'What to check anywhere you book', body: ['Is the duration written clearly? Is the final price written, or only a discount percentage? Are therapists professional and is the place clean? Is the phone number the same on Google and the website? If any answer is unclear, call and ask before going. Pari Hotel and Spa is in Sector-4, Mansarovar, near Varun Path and Madhyam Marg, open 24 hours, with free parking and Wi-Fi. Sessions are strictly professional, female therapists only, and female guests are welcome.'] },
+    ],
+    faqs: [
+      { q: 'Is there any hidden charge?', a: 'No. Menu price is the session price.' },
+      { q: 'Do you give discounts?', a: 'We keep fixed, fair prices instead of inflated prices with fake discounts.' },
+      { q: 'Can I book on WhatsApp?', a: 'Yes, message +91 7976942815 with service and time.' },
+    ],
+    hindiSummary:
+      'मानसरोवर में स्पा की कीमत अक्सर साफ़ नहीं होती। हमारा मेनू तय है, Normal ₹999 से Thai ₹3,500 तक, सब 1 घंटा। कोई मोल-भाव नहीं, कोई छुपा चार्ज नहीं। बुकिंग: 7976942815।',
+    related: 'which-massage-to-choose',
+  },
+  {
+    slug: 'first-spa-visit-guide',
+    title: 'First Spa Visit: What to Expect, What to Wear, What to Ask',
+    titleHi: 'पहली बार स्पा जाना',
+    description:
+      'First spa visit guide for Mansarovar, Jaipur: booking, clothes, pressure, hygiene and payment, explained simply by Pari Hotel and Spa.',
+    date: '2026-12-31',
+    image: IMAGES.reception,
+    imageAlt: 'Illustrative AI image of a warm hotel reception lounge at night',
+    summary: 'Booking, clothes, pressure and hygiene explained simply, so your first visit feels easy.',
+    summaryHi: 'बुकिंग, कपड़े, दबाव और सफ़ाई आसान भाषा में।',
+    intro:
+      'Many people want a massage but delay it because they do not know what happens inside. What should I wear? Will it hurt? How do I ask for less pressure? This guide answers those questions simply, so your first visit feels easy.',
+    sections: [
+      { heading: 'Step 1: Book your hour', body: ['Call or WhatsApp +91 7976942815 and say which service and what time. Booking ahead is better, especially in the evening and at night. We are open 24 hours, but a booked hour means the room and therapist are ready for you.'] },
+      { heading: 'Step 2: Arrive a few minutes early', body: ['Pari Hotel and Spa is in Sector-4, Mansarovar, near Madhyam Marg, with free parking. At reception, confirm your service and price once. Our prices are fixed, so there should be no surprise. Payment is by cash, UPI or card.'] },
+      { heading: 'Step 3: Clothes and comfort', body: ['For oil massages, you change in private and stay properly draped during the session; only the area being worked on is uncovered. For Thai massage, loose comfortable clothes are best because it includes stretching and uses no oil. If you are unsure, ask at booking and we will guide you.'] },
+      { heading: 'Step 4: Pressure is your choice', body: ['This is the most important point. Light, medium or firm, tell your therapist at the start, and speak up any time during the session. A professional therapist will adjust immediately. You do not have to tolerate pain to get a good session.'] },
+      { heading: 'Step 5: Hygiene questions are welcome', body: ['Asking about clean sheets, fresh towels and hand washing is normal and correct. A professional spa should answer calmly. Our sessions are strictly professional, therapists are female, and female guests are welcome.'] },
+      { heading: 'After the session', body: ['Sit for a minute, drink some water, and do not rush into traffic immediately if you feel sleepy. Many guests feel relaxed and light; some feel a little tender after firm deep-tissue work, which usually settles. Massage supports relaxation. It is not medical treatment. If you are pregnant, injured, recovering from surgery, or have high blood pressure or a skin infection, check with your doctor before booking. Normal massage, ₹999 for 1 hour, is the simplest start for a first visit.'] },
+    ],
+    faqs: [
+      { q: 'Can female guests come alone?', a: 'Yes, female guests are welcome and therapists are female.' },
+      { q: 'Do you provide home service?', a: 'No, sessions are only at our Mansarovar location.' },
+      { q: 'What if I am late?', a: 'Call us; we will adjust if the next booking allows.' },
+    ],
+    hindiSummary:
+      'पहली बार स्पा जा रहे हो तो बुकिंग पहले करो, कीमत तय करो, दबाव अपनी पसंद का बताओ। Normal मसाज ₹999 से शुरुआत सही है। महिला ग्राहकों के लिए महिला थेरेपिस्ट है। बुकिंग: 7976942815।',
+    related: 'which-massage-to-choose',
+  },
+];

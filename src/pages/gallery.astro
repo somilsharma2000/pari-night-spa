@@ -9,6 +9,10 @@ const illustrative = [
   { src: IMAGES.hotelRoom, label: 'AC Room', labelHi: 'AC रूम', alt: 'Illustrative AI image of a neat AC hotel room with a double bed and TV' },
   { src: IMAGES.reception, label: 'Reception', labelHi: 'रिसेप्शन', alt: 'Illustrative AI image of a warm hotel reception lounge at night' },
   { src: IMAGES.spaDetail, label: 'Spa details', labelHi: 'स्पा विवरण', alt: 'Illustrative AI image of rolled spa towels, stones and frangipani flowers' },
+  { src: IMAGES.serviceHeadShoulder, label: 'Head & Shoulder', labelHi: 'सिर और कंधे', alt: 'Illustrative AI image of a head and shoulder massage in a dark spa room' },
+  { src: IMAGES.serviceFoot, label: 'Foot', labelHi: 'पैर', alt: 'Illustrative AI image of feet soaking in a brass bowl with flowers' },
+  { src: IMAGES.serviceScrub, label: 'Scrub', labelHi: 'स्क्रब', alt: 'Illustrative AI image of a brass scrub bowl with eucalyptus and candle light' },
+  { src: IMAGES.serviceThai, label: 'Thai', labelHi: 'थाई', alt: 'Illustrative AI image of Thai stretching massage on a floor mat' },
 ];
 ---
 
@@ -35,7 +39,7 @@ const illustrative = [
 
   <section class="section-tight" aria-label="Illustrative images">
     <div class="wrap">
-      <div class="gallery-grid">
+      <div class="gallery-grid gallery-eight">
         {illustrative.map((img) => (
           <IllustrativeFigure src={img.src} alt={img.alt} label={img.label} labelHi={img.labelHi} sizes="(max-width: 760px) 50vw, 260px" />
         ))}

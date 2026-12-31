@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, aiSrcset, generalWhatsappUrl, inr } from '../../config/site';
+import { articles } from '../../data/blog';
+import { services, room } from '../../data/content';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const related = articles.find((a) => a.slug === article.related);
+const origin = (Astro.site ?? new URL(SITE.domain)).origin;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = `${origin}${basePath}/blog/${article.slug}/`;
+const extraSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    image: `${origin}${basePath}${article.image.replace(import.meta.env.BASE_URL, '/')}`,
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={`${article.title} | Pari Hotel and Spa`} description={article.description} path={`/blog/${article.slug}/`} extraSchema={extraSchema}>
+  <article class="wrap article">
+    <p class="breadcrumb">
+      <a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <a href={`${import.meta.env.BASE_URL}blog/`} data-hi="गाइड">Guide</a>
+    </p>
+    <h1>{article.title}</h1>
+    <p class="blog-date">
+      <span data-hi="परी होटल एंड स्पा टीम">Pari Hotel and Spa team</span> · {article.date}
+    </p>
+    <figure class="service-photo article-photo">
+      <img src={article.image} srcset={aiSrcset(article.image)} sizes="(max-width: 760px) 100vw, 860px" alt={article.imageAlt} width="1600" height="900" loading="eager" decoding="async" />
+      <figcaption data-hi="केवल उदाहरण तस्वीर। यह हमारी असली जगह की फ़ोटो नहीं है।">
+        Illustrative image only. This is not a photograph of our actual property.
+      </figcaption>
+    </figure>
+    <p class="article-intro">{article.intro}</p>
+    {
+      article.table && (
+        <div class="table-scroll">
+          <table class="article-table">
+            <thead>
+              <tr>{article.table.head.map((h) => <th>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {article.table.rows.map((row) => (
+                <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+    {
+      article.sections.map((s) => (
+        <section class="article-section">
+          <h2>{s.heading}</h2>
+          {s.body.map((p) => <p>{p}</p>)}
+        </section>
+      ))
+    }
+    <aside class="price-box" aria-label="Fixed prices">
+      <h2 data-hi="तय कीमतें, सब 1 घंटा">Fixed prices, all 1 hour</h2>
+      <ul>
+        {services.map((s) => (
+          <li>
+            <span data-hi={s.nameHi ?? s.name}>{s.name}</span>
+            <strong>{inr(s.price)}</strong>
+          </li>
+        ))}
+        <li>
+          <span data-hi="AC रूम, प्रति रात, टैक्स शामिल">AC room, per night, tax included</span>
+          <strong>{inr(room.pricePerNight)}</strong>
+        </li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-dark" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
+        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
+      </div>
+    </aside>
+    <section class="article-section" aria-labelledby="article-faq">
+      <h2 id="article-faq" data-hi="आम सवाल">Common questions</h2>
+      <div class="faq-list">
+        {
+          article.faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+    <aside class="hindi-box" aria-label="Hindi summary">
+      <h2>हिंदी सारांश</h2>
+      <p>{article.hindiSummary}</p>
+    </aside>
+    <nav class="related-links" aria-label="Related pages">
+      <a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा कीमतें देखें">See spa prices</a>
+      <a href={`${import.meta.env.BASE_URL}hotel/`} data-hi="AC रूम देखें">See AC rooms</a>
+      {related && <a href={`${import.meta.env.BASE_URL}blog/${related.slug}/`}>{related.title}</a>}
+    </nav>
+  </article>
+</BaseLayout>

@@ -15,6 +15,8 @@ export interface Service {
   description: string;
   active: boolean;
   order: number;
+  image?: string;
+  imageAlt?: string;
 }
 export interface Room {
   name: string;
@@ -75,7 +77,14 @@ const serviceHi: Record<string, { nameHi: string; descriptionHi: string }> = {
 export const services: Service[] = ((servicesData.services ?? []) as Service[])
   .filter((s) => s.active && s.name && Number.isFinite(s.price) && s.price > 0)
   .sort(byOrder)
-  .map((s) => ({ ...s, ...(serviceHi[s.name] ?? {}) }));
+  .map((s) => ({
+    ...s,
+    ...(serviceHi[s.name] ?? {}),
+    image:
+      s.image && s.image.startsWith('/') && !s.image.startsWith(import.meta.env.BASE_URL)
+        ? `${import.meta.env.BASE_URL}${s.image.slice(1)}`
+        : s.image,
+  }));
 
 export const rooms: Room[] = ((roomsData.rooms ?? []) as Room[])
   .filter((r) => r.active && r.name && Number.isFinite(r.pricePerNight) && r.pricePerNight > 0)

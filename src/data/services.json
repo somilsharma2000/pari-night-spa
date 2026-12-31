@@ -6,7 +6,9 @@
       "durationMinutes": 60,
       "name": "Normal Massage",
       "order": 1,
-      "price": 999
+      "price": 999,
+      "image": "/images/ai/spa-room.webp",
+      "imageAlt": "Illustrative AI image of a calm spa treatment room with warm light"
     },
     {
       "active": true,
@@ -14,7 +16,9 @@
       "durationMinutes": 60,
       "name": "Head & Shoulder Massage",
       "order": 2,
-      "price": 1000
+      "price": 1000,
+      "image": "/images/ai/service-head-shoulder.webp",
+      "imageAlt": "Illustrative AI image of a head and shoulder massage in a dark spa room"
     },
     {
       "active": true,
@@ -22,7 +26,9 @@
       "durationMinutes": 60,
       "name": "Foot Massage",
       "order": 3,
-      "price": 1000
+      "price": 1000,
+      "image": "/images/ai/service-foot.webp",
+      "imageAlt": "Illustrative AI image of feet soaking in a brass bowl with flowers"
     },
     {
       "active": true,
@@ -30,7 +36,9 @@
       "durationMinutes": 60,
       "name": "Scrub Massage",
       "order": 4,
-      "price": 1300
+      "price": 1300,
+      "image": "/images/ai/service-scrub.webp",
+      "imageAlt": "Illustrative AI image of a brass scrub bowl with eucalyptus and candle light"
     },
     {
       "active": true,
@@ -38,7 +46,9 @@
       "durationMinutes": 60,
       "name": "Deep Tissue Massage",
       "order": 5,
-      "price": 2000
+      "price": 2000,
+      "image": "/images/ai/service-deep-tissue.webp",
+      "imageAlt": "Illustrative AI image of firm pressure massage with cream towel draping"
     },
     {
       "active": true,
@@ -46,7 +56,9 @@
       "durationMinutes": 60,
       "name": "Aroma Therapy Massage",
       "order": 6,
-      "price": 2500
+      "price": 2500,
+      "image": "/images/ai/spa-detail.webp",
+      "imageAlt": "Illustrative AI image of spa towels, stones and frangipani flowers"
     },
     {
       "active": true,
@@ -54,7 +66,9 @@
       "durationMinutes": 60,
       "name": "Thai Massage",
       "order": 7,
-      "price": 3500
+      "price": 3500,
+      "image": "/images/ai/service-thai.webp",
+      "imageAlt": "Illustrative AI image of Thai stretching massage on a floor mat"
     }
   ]
 }

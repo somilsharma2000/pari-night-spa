@@ -1,28 +1,49 @@
 ---
 import { services } from '../data/content';
-import { inr, whatsappUrl, SITE } from '../config/site';
+import { inr, whatsappUrl, SITE, aiSrcset } from '../config/site';
 ---
 
-<ul class="menu">
+<ul class="service-cards">
   {
     services.map((service) => (
-      <li>
-        <span class="menu-name" data-hi={service.nameHi ?? service.name}>{service.name}</span>
-        <p class="menu-meta"><span data-hi={service.descriptionHi ?? service.description}>{service.description}</span> <span data-hi={`${service.durationMinutes} मिनट।`}>{service.durationMinutes} minutes.</span></p>
-        <span class="menu-side-col">
-          <span class="menu-price">{inr(service.price)}</span>
-          <a
-            class="menu-book"
-            href={whatsappUrl(
-              `Hello ${SITE.name}, I want to book ${service.name} (${service.durationMinutes} minutes, ${inr(service.price)}). Please confirm availability. My preferred time is: `,
-            )}
-            target="_blank"
-            rel="noopener"
-            aria-label={`Book ${service.name} on WhatsApp`}
-          >
-            <span data-hi="बुक करें">Book</span>
-          </a>
-        </span>
+      <li class="service-card">
+        {service.image && (
+          <figure class="service-photo">
+            <img
+              src={service.image}
+              srcset={aiSrcset(service.image)}
+              sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 380px"
+              alt={service.imageAlt ?? `Illustrative AI image for ${service.name}`}
+              data-hi-alt={(service.imageAlt ?? '').replace('Illustrative AI image', 'उदाहरण AI तस्वीर')}
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption data-hi="केवल उदाहरण तस्वीर">Illustrative image</figcaption>
+          </figure>
+        )}
+        <div class="service-body">
+          <h3 class="service-name" data-hi={service.nameHi ?? service.name}>{service.name}</h3>
+          <p class="service-meta">
+            <span data-hi={service.descriptionHi ?? service.description}>{service.description}</span>{' '}
+            <span data-hi={`${service.durationMinutes} मिनट।`}>{service.durationMinutes} minutes.</span>
+          </p>
+          <div class="service-foot">
+            <span class="service-price">{inr(service.price)}</span>
+            <a
+              class="menu-book"
+              href={whatsappUrl(
+                `Hello ${SITE.name}, I want to book ${service.name} (${service.durationMinutes} minutes, ${inr(service.price)}). Please confirm availability. My preferred time is: `,
+              )}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Book ${service.name} on WhatsApp`}
+            >
+              <span data-hi="बुक करें">Book</span>
+            </a>
+          </div>
+        </div>
       </li>
     ))
   }

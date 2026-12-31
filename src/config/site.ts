@@ -65,4 +65,14 @@ export const IMAGES = {
   hotelRoom: `${import.meta.env.BASE_URL}images/ai/hotel-room.webp`,
   reception: `${import.meta.env.BASE_URL}images/ai/reception.webp`,
   spaDetail: `${import.meta.env.BASE_URL}images/ai/spa-detail.webp`,
+  serviceHeadShoulder: `${import.meta.env.BASE_URL}images/ai/service-head-shoulder.webp`,
+  serviceFoot: `${import.meta.env.BASE_URL}images/ai/service-foot.webp`,
+  serviceScrub: `${import.meta.env.BASE_URL}images/ai/service-scrub.webp`,
+  serviceDeepTissue: `${import.meta.env.BASE_URL}images/ai/service-deep-tissue.webp`,
+  serviceThai: `${import.meta.env.BASE_URL}images/ai/service-thai.webp`,
 } as const;
+
+/** Responsive srcset for the AI illustrative images (480/800/1200/1600w). */
+export function aiSrcset(src: string): string {
+  return [480, 800, 1200].map((w) => `${src.replace(/\.webp$/, `-${w}.webp`)} ${w}w`).join(', ') + `, ${src} 1600w`;
+}

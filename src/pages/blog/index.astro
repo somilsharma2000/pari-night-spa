@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, aiSrcset } from '../../config/site';
+import { articles } from '../../data/blog';
+---
+
+<BaseLayout
+  title="Spa and Hotel Guide, Mansarovar Jaipur | Pari Hotel and Spa"
+  description={`Simple guides on massage choice, spa prices and first visits in Mansarovar, Jaipur. Fixed prices from ₹999, open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
+  path="/blog/"
+>
+  <div class="wrap page-head">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="गाइड">Guide</span></p>
+    <h1 data-hi="स्पा और होटल गाइड">Spa and hotel guide</h1>
+    <hr class="rule" />
+    <p class="lede" data-hi="साफ़ जवाब, तय कीमतें, कोई झूठा दावा नहीं। बुकिंग से पहले पढ़िए।">
+      Clear answers, fixed prices, no false claims. Read before you book.
+    </p>
+  </div>
+  <section class="section-tight" aria-label="Articles">
+    <div class="wrap">
+      <ul class="blog-cards">
+        {
+          articles.map((a) => (
+            <li class="blog-card">
+              <a href={`${import.meta.env.BASE_URL}blog/${a.slug}/`}>
+                <figure class="service-photo">
+                  <img src={a.image} srcset={aiSrcset(a.image)} sizes="(max-width: 760px) 100vw, 380px" alt={a.imageAlt} width="1600" height="900" loading="lazy" decoding="async" />
+                  <figcaption data-hi="केवल उदाहरण तस्वीर">Illustrative image</figcaption>
+                </figure>
+                <div class="blog-card-body">
+                  <p class="blog-date">{a.date}</p>
+                  <h2 data-hi={a.titleHi}>{a.title}</h2>
+                  <p data-hi={a.summaryHi}>{a.summary}</p>
+                  <span class="blog-read" data-hi="पढ़िए">Read the guide</span>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

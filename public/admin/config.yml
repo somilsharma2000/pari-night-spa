@@ -66,6 +66,12 @@ collections:
                 label: One-line description
                 widget: string
                 hint: Plain factual wording only. No medical claims, no invented details.
+              - name: image
+                label: Service photo
+                widget: image
+                required: false
+                hint: Real photo of this service when available. Illustrative AI image is shown until then, with a caption.
+              - { name: imageAlt, label: Photo description (alt text), widget: string, required: false }
               - { name: active, label: Show on website, widget: boolean, default: true }
               - { name: order, label: Display order, widget: number, value_type: int, default: 1 }
 
