@@ -507,7 +507,7 @@ html[lang="hi"] .hindi-box{display:block}
 @media(min-width:861px){.why-photo img{height:340px}}
 /* Hero photo change 31 Dec: nayi photo ka bed right side hai,
    phone crop mein bed dikhe isliye focal point right rakha. */
-@media(max-width:760px){.hero-bg{object-position:82% center}}
+@media(max-width:760px){.hero-bg{object-position:68% center}}
 @media(max-width:760px){.hero-overlay{background:linear-gradient(0deg,rgba(5,4,3,.88) 0%,rgba(5,4,3,.55) 45%,rgba(5,4,3,.15) 75%,rgba(5,4,3,.35) 100%)}}
 
 /* Premium complete footer 31 Dec 2026 (agency framework): closing CTA
@@ -645,7 +645,7 @@ html[lang="hi"] .hindi-box{display:block}
 .lede{line-height:1.65}
 h2{letter-spacing:.01em}
 .btn{white-space:normal}
-@media(max-width:760px){.hero-bg{object-position:32% center}.btn-row .btn{padding:12px 10px;font-size:14.5px;line-height:1.25}}
+@media(max-width:760px){.hero-bg{object-position:68% center}.btn-row .btn{padding:12px 10px;font-size:14.5px;line-height:1.25}}
 /* pricing psychology: entry anchor + balanced step-up, price+duration together */
 .service-featured{border-color:rgba(212,175,95,.75)}
 .service-badge{align-self:flex-start;font-size:12px;font-weight:700;color:#171310;background:var(--gold);border-radius:999px;padding:4px 12px}

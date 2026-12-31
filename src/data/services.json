@@ -7,8 +7,8 @@
       "name": "Normal Massage",
       "order": 1,
       "price": 999,
-      "image": "/images/ai/spa-room.webp",
-      "imageAlt": "Illustrative AI image of a calm spa treatment room with warm light"
+      "image": "/images/ai/service-normal.webp",
+      "imageAlt": "Illustrative AI image of a professional back massage by a female therapist in a dark spa room"
     },
     {
       "active": true,
