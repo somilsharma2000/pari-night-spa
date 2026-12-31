@@ -180,28 +180,80 @@ const schema = {
       <slot />
     </main>
 
+    <!-- Closing CTA band + premium complete footer (agency framework:
+         CTA band, brand+trust+social, visit/NAP, spa & stay prices,
+         explore links, legal base line). Har page par, BaseLayout se. -->
+    <div class="closing-cta">
+      <div class="wrap closing-inner">
+        <div class="closing-copy">
+          <p class="closing-line" data-hi="एक शांत घंटा, रात के किसी भी पहर।">A quiet hour, any hour of the night.</p>
+          <p class="closing-sub" data-hi="स्पा ₹999 से · रूम ₹1,499/रात · 24 घंटे खुला">Spa from ₹999 · Rooms ₹1,499/night · Open 24 hours</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+          <a class="btn btn-outline" href={SITE.phoneHref} data-hi={`कॉल ${SITE.phoneDisplay}`}>Call {SITE.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+
     <footer class="site-footer">
       <div class="wrap">
-        <div class="footer-top">
-          <a class="footer-brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`}>
-            <img src={SITE.logoPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="40" height="40" loading="lazy" />
-            <span><strong data-hi={SITE.nameHi}>{SITE.name}</strong><small data-hi="मानसरोवर, जयपुर। 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours</small></span>
-          </a>
-          <div class="footer-location">
-            <p>{SITE.addressLine}</p>
-            <p class="footer-actions">
-              <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+        <div class="footer-cols">
+          <div class="footer-brandcol">
+            <a class="footer-brand" href={import.meta.env.BASE_URL} aria-label={`${SITE.name} | home`} data-hi-aria={`${SITE.nameHi} | होम`}>
+              <img src={SITE.logoPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="56" height="56" loading="lazy" />
+              <strong data-hi={SITE.nameHi}>{SITE.name}</strong>
+            </a>
+            <p class="footer-tagline" data-hi="मानसरोवर, जयपुर में प्रोफेशनल स्पा और स्टे। तय कीमत, कोई मोलभाव नहीं।">Professional spa and stay in Mansarovar, Jaipur. Fixed prices, no bargaining.</p>
+            <p class="footer-trust" data-hi="महिला थेरेपिस्ट · मुफ़्त पार्किंग/Wi-Fi · कैश/UPI/कार्ड">Female therapists · Free parking/Wi-Fi · Cash/UPI/card</p>
+            <p class="footer-social">
+              <a href="https://www.instagram.com/parihotelandspa/" target="_blank" rel="noopener" aria-label="Instagram @parihotelandspa">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+                <span>Instagram @parihotelandspa</span>
+              </a>
+              <a href="https://www.facebook.com/parihotelandspa" target="_blank" rel="noopener" aria-label="Facebook Pari Hotel and Spa">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.5l.5-3.5h-3V9a1 1 0 0 1 1-1z"/></svg>
+                <span>Facebook Pari Hotel and Spa</span>
+              </a>
             </p>
           </div>
+
+          <div class="footer-col footer-visitcol">
+            <h3 class="footer-head" data-hi="विज़िट">Visit</h3>
+            <address class="footer-address">{SITE.addressLine}</address>
+            <p class="footer-visit-actions">
+              <a class="footer-chip footer-chip-gold" href={directionsUrl} target="_blank" rel="noopener" data-hi="रास्ता देखें">Get directions</a>
+              <a class="footer-chip" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+            </p>
+            <p class="footer-visit-line">
+              <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+              <span class="footer-hours" data-hi="हर दिन 24 घंटे खुला">Open 24 hours, every day</span>
+            </p>
+          </div>
+
+          <nav class="footer-col footer-linkcol" aria-label="Spa and stay" data-hi-aria="स्पा और स्टे">
+            <h3 class="footer-head" data-hi="स्पा और स्टे">Spa &amp; Stay</h3>
+            <ul>
+              <li><a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा सेवा · 60 मिनट · ₹999 से">Spa services · 60 min · from ₹999</a></li>
+              <li class="footer-note">Normal ₹999 · Deep Tissue ₹2,000 · Thai ₹3,500</li>
+              <li><a href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम ₹1,499/रात">Rooms ₹1,499/night</a></li>
+              <li class="footer-note" data-hi="सुबह 11 बजे चेक-इन / चेक-आउट">11 AM check-in / check-out</li>
+              <li><a href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col footer-linkcol" aria-label="Explore" data-hi-aria="और देखें">
+            <h3 class="footer-head" data-hi="और देखें">Explore</h3>
+            <ul>
+              <li><a href={`${import.meta.env.BASE_URL}gallery/`} data-hi="गैलरी">Gallery</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}blog/`} data-hi="गाइड">Guide</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a></li>
+              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener" data-hi="Google पर रिव्यू दें">Review on Google</a></li>
+            </ul>
+          </nav>
         </div>
-        <nav class="footer-links" aria-label="Footer" data-hi-aria="फ़ुटर">
-          <a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा">Spa</a>
-          <a href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम">Rooms</a>
-          <a href={`${import.meta.env.BASE_URL}gallery/`} data-hi="गैलरी">Gallery</a>
-          <a href={`${import.meta.env.BASE_URL}blog/`} data-hi="गाइड">Guide</a>
-          <a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a>
-          <a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a>
-        </nav>
+
         <div class="footer-base">
           <span data-hi={`© ${new Date().getFullYear()} ${SITE.nameHi}`}>© {new Date().getFullYear()} {SITE.name}</span>
           <span class="footer-legal">
