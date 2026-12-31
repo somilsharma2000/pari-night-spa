@@ -1087,5 +1087,5 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
 .stay-spa-prices .stay-spa-plus{font-family:var(--serif);font-size:34px;font-weight:600;color:#d8c49a;line-height:1}
 .enquiry-form .enquiry-type-option{display:flex}
 @media(min-width:861px){.why-list{grid-template-columns:1fr 1fr}}
-.illus-label{background:rgba(10,7,4,.55);padding:3px 9px;border-radius:999px;text-shadow:none}
+.illus-label{background:rgba(10,7,4,.82);padding:3px 9px;border-radius:999px;text-shadow:none}
 .therapy-name a,.service-name a{display:inline-flex;align-items:center;min-height:44px}
