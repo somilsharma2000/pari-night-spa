@@ -1,26 +1,13 @@
 ---
 const reviewUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
-const qrPath = `${import.meta.env.BASE_URL}images/google-review-qr.png`;
 ---
 
-<section class="review-section" aria-labelledby="review-heading">
-  <div class="wrap review-layout">
+<section class="review-band" aria-labelledby="review-heading">
+  <div class="wrap review-band-inner">
     <div>
-      <h2 id="review-heading" data-hi="Google पर रिव्यू करें">Review us on Google</h2>
-      <hr class="rule" />
-      <p class="lede" data-hi="स्पा या रूम के लिए आए थे? अपना सच्चा अनुभव लिखिए, अच्छा हो या बुरा।">
-        Visited for spa or a room? Write your honest experience, good or bad.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href={reviewUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू करें">
-          Review on Google
-        </a>
-      </div>
-      <p class="review-note" data-hi="फ़ोन कैमरा से QR स्कैन करके भी रिव्यू पेज खुलेगा।">You can also scan the QR code with your phone camera.</p>
+      <h2 id="review-heading" data-hi="Google पर रिव्यू करें">Visited us? Review on Google</h2>
+      <p data-hi="अपना सच्चा अनुभव लिखिए, अच्छा हो या बुरा।">Write your honest experience, good or bad.</p>
     </div>
-    <figure class="review-qr">
-      <img src={qrPath} alt="QR code to open the Google review page for Pari Hotel and Spa" width="220" height="220" loading="lazy" decoding="async" />
-      <figcaption data-hi="स्कैन करके रिव्यू करें">Scan to review</figcaption>
-    </figure>
+    <a class="btn btn-gold" href={reviewUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू करें">Review on Google</a>
   </div>
 </section>

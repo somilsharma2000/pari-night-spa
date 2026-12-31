@@ -139,4 +139,91 @@ export const articles: BlogArticle[] = [
       'पहली बार स्पा जा रहे हो तो बुकिंग पहले करो, कीमत तय करो, दबाव अपनी पसंद का बताओ। Normal मसाज ₹999 से शुरुआत सही है। महिला ग्राहकों के लिए महिला थेरेपिस्ट है। बुकिंग: 7976942815।',
     related: 'which-massage-to-choose',
   },
+
+  {
+    slug: 'head-shoulder-foot-massage',
+    title: 'Head, Shoulder and Foot Massage: Small Sessions for Desk and Driving Days',
+    titleHi: 'सिर, कंधा और पैर मसाज',
+    description:
+      'Head and shoulder or foot massage in Mansarovar, Jaipur, for desk work, driving and standing all day. Fixed ₹1,000 for 1 hour at Pari Hotel and Spa.',
+    date: '2026-12-31',
+    image: IMAGES.targetProfessional,
+    imageAlt: 'Illustrative AI image of a working professional relaxing in a calm spa room',
+    summary: 'Neck and shoulders heavy, or feet tired? Pick the small session that fits your day.',
+    summaryHi: 'गर्दन-कंधा भारी है या पैर थके हैं, सही छोटा सत्र चुनिए।',
+    intro:
+      'Some days the whole body does not feel tired. Only the neck and shoulders feel heavy from a screen, or the feet ache from driving and standing. On those days, a focused session can be a better choice than a full-body massage. At Pari Hotel and Spa in Mansarovar, Jaipur, Head & Shoulder massage and Foot massage are each ₹1,000 for a full hour, with fixed prices and no bargaining.',
+    sections: [
+      { heading: 'Head and shoulder, for desk and screen days', body: ['Long hours at a laptop, a phone held to the ear, or a long drive with hands fixed on the steering wheel often leave the neck, shoulders and upper back feeling tight. A head and shoulder session focuses the full hour on that area, with pressure adjusted to your comfort. Many guests choose it after work, before going home.'] },
+      { heading: 'Foot massage, for driving and standing days', body: ['Sales work, shop duty, delivery rounds, long drives and travel days load the feet and calves. A foot session works slowly on the feet and lower legs, and many people find it deeply relaxing. If your job keeps you standing, or you have driven into Jaipur and your legs feel heavy, this is usually the right small session.'] },
+      { heading: 'Which one should you pick?', body: ['Ask where the tiredness sits. Above the shoulders, choose Head & Shoulder. Below the knees, choose Foot. If everything feels tired, a Normal full-body massage at ₹999 for 1 hour may suit you better. There is no wrong answer, only the area that needs attention today.'] },
+      { heading: 'What to expect', body: ['Sessions are strictly professional, therapists are female, and female guests are welcome. Tell your therapist the pressure you like, light, medium or firm, and speak up any time. We are open 24 hours near Madhyam Marg, Mansarovar, with free parking, so an after-work or late-evening session is easy to fit in.'] },
+      { heading: 'A note on health', body: ['Massage is a relaxation service, not medical treatment. If you have a recent injury, swelling, varicose veins, a skin infection, high blood pressure, or you are pregnant, please check with your doctor before booking and tell us in advance. Persistent pain should always be shown to a doctor first.'] },
+    ],
+    faqs: [
+      { q: 'Can I combine head and foot in one session?', a: 'Tell us at booking; we will guide you honestly on what fits in your hour.' },
+      { q: 'Is oil used?', a: 'A small amount may be used for smooth strokes; tell us if you prefer otherwise.' },
+      { q: 'Can I come late at night?', a: 'Yes, we are open 24 hours. A call before coming helps us keep your hour ready.' },
+    ],
+    hindiSummary:
+      'Desk या driving से गर्दन-कंधा भारी है तो Head & Shoulder, पैर थके हैं तो Foot massage। दोनों ₹1,000, पूरा 1 घंटा, कीमत तय। बुकिंग: 7976942815।',
+    related: 'which-massage-to-choose',
+  },
+  {
+    slug: 'hotel-room-mansarovar-jaipur',
+    title: 'Staying in Mansarovar: AC Room at ₹1,499, Check-in, ID and Parking',
+    titleHi: 'मानसरोवर में AC रूम',
+    description:
+      'AC hotel room in Mansarovar, Jaipur at ₹1,499 per night, tax included. 11 AM check-in, free parking and Wi-Fi at Pari Hotel and Spa.',
+    date: '2026-12-31',
+    image: IMAGES.targetCouple,
+    imageAlt: 'Illustrative AI image of a couple checking in with ID at a hotel reception',
+    summary: 'Room price, check-in time, ID and parking, written clearly before you book.',
+    summaryHi: 'रूम कीमत, चेक-इन, ID और पार्किंग साफ़ लिखा है।',
+    intro:
+      'Mansarovar is one of Jaipur\u2019s large residential areas, and many guests need a simple, clean room here: family visiting relatives, work in the western part of the city, or a late arrival when driving further does not make sense. Pari Hotel and Spa, in Sector-4 near Varun Path and Madhyam Marg, offers 8 AC rooms at ₹1,499 per night, tax included, with the price written clearly before you book.',
+    sections: [
+      { heading: 'What the room includes', body: ['Each room is air-conditioned with TV and geyser, and the stay includes free parking and free Wi-Fi. Payment is by cash, UPI or card. We keep the promise simple: a clean AC room, a fair fixed price, and no surprise charges at checkout. If you need anything specific, ask on call before booking and we will answer honestly.'] },
+      { heading: 'Check-in, check-out and ID', body: ['Check-in and check-out are at 11 AM. Couples are welcome with valid government ID, as is standard practice for hotels. Please carry ID for all adult guests; it makes check-in quick and smooth. If you expect to arrive very late at night, call us in advance. We are open 24 hours, and a short call helps us keep your room ready.'] },
+      { heading: 'Why stay in Mansarovar?', body: ['Staying near your work or family saves daily travel across the city. Mansarovar connects well to the rest of Jaipur, and being inside a residential area usually means quieter nights than a highway stop. Free on-site parking matters if you are driving your own car, which many of our guests are.'] },
+      { heading: 'Spa and stay in one place', body: ['Because the spa is in the same building, many guests take a one-hour massage after a long drive and then sleep in the room. Normal massage starts at ₹999. There is no need to search for two places at night. Both prices are fixed and written on our website, so you know the full cost before you arrive.'] },
+      { heading: 'Before you book', body: ['Rooms are only 8, so on busy days a call or WhatsApp booking is strongly recommended. Tell us your date, arrival time and number of guests, and we will confirm availability honestly. If we are full, we will say so clearly rather than keep you waiting.'] },
+    ],
+    faqs: [
+      { q: 'Is ₹1,499 the final price?', a: 'Yes, tax is included in the room price.' },
+      { q: 'Are couples allowed?', a: 'Yes, with valid government ID.' },
+      { q: 'Can I check in late at night?', a: 'Yes, we are open 24 hours. Please call before arriving so the room is ready.' },
+    ],
+    hindiSummary:
+      'मानसरोवर में AC रूम ₹1,499 प्रति रात, टैक्स शामिल, पार्किंग और Wi-Fi मुफ़्त। चेक-इन 11 बजे, कपल्स के लिए वैध ID ज़रूरी। बुकिंग: 7976942815।',
+    related: 'spa-price-mansarovar-jaipur',
+  },
+  {
+    slug: '24-hours-spa-hotel-jaipur',
+    title: 'Open 24 Hours Spa and Hotel in Jaipur: When a Late-Night Booking Helps',
+    titleHi: '24 घंटे खुला स्पा और होटल',
+    description:
+      '24 hours spa and hotel in Mansarovar, Jaipur. Late-night massage from ₹999 and AC room ₹1,499 at Pari Hotel and Spa. Call before you come.',
+    date: '2026-12-31',
+    image: IMAGES.targetTraveller,
+    imageAlt: 'Illustrative AI image of a traveller arriving in a warm AC hotel room at night',
+    summary: 'Late train, long drive, night shift: fixed night prices, no surcharge games.',
+    summaryHi: 'रात को भी वही तय कीमत, कोई extra चार्ज नहीं।',
+    intro:
+      'Jaipur does not always run on office hours. A train arrives late, a drive from another city ends after midnight, a night shift finishes when the body is tired but the mind is still awake. For those hours, Pari Hotel and Spa in Mansarovar stays open 24 hours: spa sessions and AC rooms, with fixed prices written on our website.',
+    sections: [
+      { heading: 'When a late-night hour helps', body: ['After long driving, the neck, shoulders and legs often feel heavy; a one-hour massage before sleep can help you unwind. After a night shift, a quiet session can mark the end of the working day. And if you reach Jaipur too late to continue travelling, an AC room at ₹1,499 for the night is safer than driving tired.'] },
+      { heading: 'How late-night booking works', body: ['Call or WhatsApp +91 7976942815 before you come. Tell us the service or room you need and your expected arrival time. We will confirm availability honestly and keep your hour or room ready. Prices at night are the same fixed prices as the day: Normal massage ₹999 for 1 hour, Head & Shoulder and Foot ₹1,000, Deep Tissue ₹2,000, Aroma ₹2,500, Thai ₹3,500, and AC rooms ₹1,499 per night tax included. No night surcharge games, no bargaining at 2 AM.'] },
+      { heading: 'Safety and professionalism', body: ['Night hours demand more clarity, not less. Our sessions are strictly professional at all hours, therapists are female, and female guests are welcome. The location is in Sector-4, Mansarovar, near Madhyam Marg, with free parking on site. For hotel stays, valid ID is required at check-in, as with any hotel.'] },
+      { heading: 'A few honest notes', body: ['We have 8 rooms and a limited number of therapists, so a late-night walk-in without calling may mean a wait. Massage supports relaxation; it is not medical treatment, and if you are unwell, injured or pregnant, please check with a doctor first. If you feel too sleepy to drive, please do not drive. Call, rest, and continue in the morning.'] },
+    ],
+    faqs: [
+      { q: 'Is the price higher at night?', a: 'No. Fixed prices apply day and night.' },
+      { q: 'Can I book a room after midnight?', a: 'Yes, subject to availability. Call first so we can confirm and keep it ready.' },
+      { q: 'Is home service available at night?', a: 'No, sessions are only at our Mansarovar location.' },
+    ],
+    hindiSummary:
+      'रात को देर से पहुँचने पर स्पा ₹999 से और AC रूम ₹1,499 में, कीमत दिन-रात एक ही तय। आने से पहले कॉल कर लो: 7976942815।',
+    related: 'first-spa-visit-guide',
+  },
 ];

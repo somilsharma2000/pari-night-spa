@@ -15,8 +15,8 @@ const { showImage = true, compact = false } = Astro.props;
       <div>
         {showImage && (
         <IllustrativeFigure
-          src={IMAGES.hotelRoom}
-          alt="Illustrative AI image of a neat AC hotel room with a double bed and TV"
+          src={IMAGES.targetTraveller}
+          alt="Illustrative AI image of a traveller arriving in a warm AC hotel room at night"
           label="AC Room" labelHi="AC रूम"
         />
         )}
@@ -29,8 +29,8 @@ const { showImage = true, compact = false } = Astro.props;
           Check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
           Call or WhatsApp to confirm a room before you travel.
         </p>
+        <p class="combo-line" data-hi="लंबी ड्राइव के बाद पहले एक घंटा स्पा, फिर AC रूम में नींद। दोनों एक ही पते पर।">After a long drive, one quiet spa hour, then sleep in an AC room. Both at one address.</p>
         <ul class="trust-chips">
-          <li data-hi="24 घंटे खुला">Open 24 hours</li>
           <li data-hi="मुफ़्त पार्किंग">Free parking</li>
           <li data-hi="मुफ़्त Wi-Fi">Free Wi-Fi</li>
           <li data-hi="वैध ID के साथ कपल्स का स्वागत है">Couples welcome with valid ID</li>

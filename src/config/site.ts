@@ -70,6 +70,9 @@ export const IMAGES = {
   serviceScrub: `${import.meta.env.BASE_URL}images/ai/service-scrub.webp`,
   serviceDeepTissue: `${import.meta.env.BASE_URL}images/ai/service-deep-tissue.webp`,
   serviceThai: `${import.meta.env.BASE_URL}images/ai/service-thai.webp`,
+  targetTraveller: `${import.meta.env.BASE_URL}images/ai/target-traveller-room.webp`,
+  targetProfessional: `${import.meta.env.BASE_URL}images/ai/target-professional-spa.webp`,
+  targetCouple: `${import.meta.env.BASE_URL}images/ai/target-couple-checkin.webp`,
 } as const;
 
 /** Responsive srcset for the AI illustrative images (480/800/1200/1600w). */

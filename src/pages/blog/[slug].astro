@@ -48,9 +48,7 @@ const extraSchema = [
     </p>
     <figure class="service-photo article-photo">
       <img src={article.image} srcset={aiSrcset(article.image)} sizes="(max-width: 760px) 100vw, 860px" alt={article.imageAlt} width="1600" height="900" loading="eager" decoding="async" />
-      <figcaption data-hi="केवल उदाहरण तस्वीर। यह हमारी असली जगह की फ़ोटो नहीं है।">
-        Illustrative image only. This is not a photograph of our actual property.
-      </figcaption>
+      <figcaption data-hi="केवल उदाहरण तस्वीर">Illustrative image</figcaption>
     </figure>
     <p class="article-intro">{article.intro}</p>
     {
@@ -92,8 +90,8 @@ const extraSchema = [
         </li>
       </ul>
       <div class="btn-row">
-        <a class="btn btn-dark" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
-        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</a>
+        <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+        <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
       </div>
     </aside>
     <section class="article-section" aria-labelledby="article-faq">
