@@ -1,12 +1,15 @@
 ---
+import { IMAGES } from '../config/site';
+import IllustrativeFigure from './IllustrativeFigure.astro';
 // GBP trust module (brief v2 §18 Option 1): link only, no hard-coded
 // rating/count until owner verifies against the Google profile.
-const reviewUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
+const reviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
 ---
 
 <section class="review-band" aria-labelledby="review-heading">
   <div class="wrap review-band-inner">
-    <div>
+    <IllustrativeFigure class="review-photo" src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Spa room" labelHi="स्पा रूम" sizes="(max-width: 760px) 100vw, 420px" />
+    <div class="review-copy">
       <p class="eyebrow eyebrow-dark" data-hi="Google रिव्यू">Google reviews</p>
       <h2 id="review-heading" data-hi="मेहमान Google पर क्या कहते हैं, खुद पढ़िए">Read what guests say on Google</h2>
       <p data-hi="रिव्यू सीधे Google पर हैं — हम यहाँ कोई रेटिंग नहीं लिखते। आ चुके हैं? अपना सच्चा अनुभव लिखिए, अच्छा हो या बुरा।">

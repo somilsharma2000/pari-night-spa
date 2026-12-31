@@ -121,6 +121,38 @@ if (!reduced) {
       },
     });
   });
+  // 7) Har page consistent motion (1 Jan 2027): jo section data-reveal
+  // nahi hai wo bhi shaant reveal, heading line, image mask reveal.
+  document.querySelectorAll('main section:not(.hero-full):not([data-reveal])').forEach((el) => {
+    if (el.getBoundingClientRect().top < vh * 0.92) return;
+    gsap.fromTo(el, { opacity: 0, y: 26 }, {
+      opacity: 1, y: 0, duration: 0.8, ease, immediateRender: false, clearProps: 'transform',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+    });
+  });
+  document.querySelectorAll('main h2.section-title, main .page-head h1').forEach((el) => {
+    if (el.getBoundingClientRect().top < vh * 0.9) return;
+    gsap.fromTo(el, { opacity: 0, y: 18 }, {
+      opacity: 1, y: 0, duration: 0.7, ease, immediateRender: false, clearProps: 'transform',
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+    });
+  });
+  document.querySelectorAll('main figure.illus-figure, main .blog-card-photo, main .section-photo, main .review-photo, main .faq-photo').forEach((fig) => {
+    if (fig.getBoundingClientRect().top < vh * 0.9) return;
+    gsap.fromTo(fig, { clipPath: 'inset(6% 4% 6% 4% round 14px)', opacity: 0.4 }, {
+      clipPath: 'inset(0% 0% 0% 0% round 14px)', opacity: 1, duration: 0.95, ease, immediateRender: false, clearProps: 'clipPath',
+      scrollTrigger: { trigger: fig, start: 'top 90%', once: true },
+    });
+  });
+  ['.therapy-cards', '.feature-panels', '.gallery-mosaic', '.faq-list', '.trust-strip-list'].forEach((sel) => {
+    const wrap = document.querySelector(sel);
+    if (!wrap || !wrap.children.length) return;
+    if (wrap.getBoundingClientRect().top < vh * 0.86) return;
+    gsap.fromTo(wrap.children, { opacity: 0, y: 24 }, {
+      opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.07, immediateRender: false, clearProps: 'transform',
+      scrollTrigger: { trigger: wrap, start: 'top 88%', once: true },
+    });
+  });
 }
 
   // 6) Card tilt subtle (desktop fine-pointer only, max 4deg).

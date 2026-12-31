@@ -46,18 +46,25 @@ const badgeFor = (name: string) =>
   <section class="hero-full" aria-labelledby="hero-heading">
     <div class="hero-slides" aria-hidden="true">
       {HERO_SLIDES.map((src, i) => (
-        <img
-          class={`hero-bg hero-slide${i === 0 ? ' is-active' : ''}`}
-          src={src}
-          srcset={aiSrcset(src)}
-          sizes="(max-width: 760px) 280vw, 100vw"
-          alt=""
-          width="1920"
-          height="1080"
-          loading={i === 0 ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchpriority={i === 0 ? 'high' : 'low'}
-        />
+        <picture class={`hero-slide-wrap${i === 0 ? ' is-active' : ''}`}>
+          <source
+            media="(max-width: 760px)"
+            srcset={`${src.replace(/\.webp$/, '-portrait-480.webp')} 480w, ${src.replace(/\.webp$/, '-portrait.webp')} 720w`}
+            sizes="100vw"
+          />
+          <img
+            class={`hero-bg hero-slide${i === 0 ? ' is-active' : ''}`}
+            src={src}
+            srcset={aiSrcset(src)}
+            sizes="100vw"
+            alt=""
+            width="1920"
+            height="1080"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchpriority={i === 0 ? 'high' : 'low'}
+          />
+        </picture>
       ))}
     </div>
     <div class="hero-dots" aria-hidden="true">
@@ -86,33 +93,19 @@ const badgeFor = (name: string) =>
       })();
     </script>
     <div class="hero-overlay" aria-hidden="true"></div>
-    <p class="hero-caption" data-hi="उदाहरण तस्वीर">Illustrative image</p>
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="hero-place" data-hi="होटल और स्पा · मानसरोवर, जयपुर · 24 घंटे खुला">Hotel &amp; Spa · Mansarovar, Jaipur · Open 24 hours</p>
         <h1 id="hero-heading" data-hi="शांत एक घंटा, रात के किसी भी समय">A quiet hour, any hour of the night</h1>
         <p class="hero-price">
-          <span data-hi={`मसाज ${minSpaPrice ? inr(minSpaPrice) : ''} से, 1 घंटा`}>Massage from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span>, 1 hour</span>
-          <span class="hero-price-sep" aria-hidden="true">/</span>
-          <span data-hi={`AC रूम ${inr(room.pricePerNight)}/रात, टैक्स शामिल`}>AC room <span class="price-num">{inr(room.pricePerNight)}</span>/night, tax included</span>
+          <span data-hi={`स्पा ${minSpaPrice ? inr(minSpaPrice) : ''} से`}>Spa from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span></span>
+          <span class="hero-price-sep" aria-hidden="true">·</span>
+          <span data-hi={`रूम ${inr(room.pricePerNight)}/रात`}>Room <span class="price-num">{inr(room.pricePerNight)}</span>/night</span>
         </p>
-        <p class="hero-sub" data-hi="मीट मार्केट, मध्यम मार्ग। तय कीमतें, कोई मोल-भाव नहीं।">
-          Meet Market, Madhyam Marg. Fixed prices, no bargaining.
-        </p>
-        {settings.todayNote && <p class="hero-sub" data-hi={settings.todayNoteHi || settings.todayNote}>{settings.todayNote}</p>}
         <div class="btn-row hero-actions">
-          <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="रूम बुक करें">Book a Room</span></a>
-          <a class="btn btn-outline" href={spaWhatsapp} target="_blank" rel="noopener"><span data-hi="स्पा बुक करें">Book a Spa</span></a>
+          <a class="btn btn-wa" href={spaWhatsapp} target="_blank" rel="noopener"><span data-hi="स्पा बुक करें">Book a Spa</span></a>
+          <a class="btn btn-outline" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="रूम बुक करें">Book a Room</span></a>
         </div>
-        <p class="hero-call">
-          <span data-hi="या सीधे">Or simply</span>{' '}
-          <a href={SITE.phoneHref}><span data-hi="कॉल करें">call</span>&nbsp;{SITE.phoneDisplay}</a>
-        </p>
       </div>
-      <a class="scroll-cue" href="#trust" aria-label="Scroll to Pari Hotel and Spa details" data-hi-aria="परी होटल एंड स्पा की जानकारी तक स्क्रॉल करें">
-        <span data-hi="नीचे देखें">Scroll</span>
-        <span class="scroll-line" aria-hidden="true"></span>
-      </a>
     </div>
   </section>
 
@@ -364,7 +357,6 @@ const badgeFor = (name: string) =>
           <IllustrativeFigure src={IMAGES.targetCouple} alt="Illustrative AI image of a couple checking in with ID at a hotel reception" label="Check-in with ID" labelHi="ID से चेक-इन" sizes="(max-width: 760px) 100vw, 620px" />
         </div>
       )}
-      <p class="gallery-note" data-hi="ये उदाहरण तस्वीरें हैं, असली जगह की फ़ोटो नहीं।">These are illustrative images, not photographs of the actual property.</p>
     </div>
   </section>
 
@@ -428,6 +420,9 @@ const badgeFor = (name: string) =>
         {articles.slice(0, 3).map((a) => (
           <li class="blog-card">
             <a href={`${import.meta.env.BASE_URL}blog/${a.slug}/`}>
+              <figure class="blog-card-photo">
+                <img src={a.image} srcset={aiSrcset(a.image)} sizes="(max-width: 760px) 100vw, 380px" alt={a.imageAlt} width="1600" height="900" loading="lazy" decoding="async" />
+              </figure>
               <div class="blog-card-body">
                 <h3 data-hi={a.titleHi}>{a.title}</h3>
                 <p data-hi={a.summaryHi}>{a.summary}</p>
@@ -460,6 +455,8 @@ const badgeFor = (name: string) =>
     <div class="wrap">
       <p class="eyebrow" data-hi="सवाल-जवाब">FAQs</p>
       <h2 id="faq-heading" class="section-title" data-hi="आने से पहले">Before you come</h2>
+      <div class="faq-layout">
+      <IllustrativeFigure class="faq-photo" src={IMAGES.gallerySpaDetail} alt="Illustrative AI image of spa towels, stones and flowers" label="Spa details" labelHi="स्पा की तैयारी" sizes="(max-width: 860px) 100vw, 420px" />
       <div class="faq-list">
         {faqs.slice(0, 4).map((faq) => (
           <details class="faq-item">
@@ -467,6 +464,7 @@ const badgeFor = (name: string) =>
             <p data-hi={faq.answerHi ?? faq.answer}>{faq.answer}</p>
           </details>
         ))}
+      </div>
       </div>
       <a class="text-link" href={`${import.meta.env.BASE_URL}faq/`} data-hi="सारे सवाल देखें">See all questions</a>
     </div>

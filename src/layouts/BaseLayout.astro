@@ -69,7 +69,7 @@ function to24h(t: string): string {
   return `${String(h).padStart(2, '0')}:${m[2] ?? '00'}`;
 }
 const socialSameAs = [
-  'https://share.google/vkpNVIpFayRIZVwRJ',
+  'https://g.page/r/CeIId-W6edmUEBM/review',
   'https://www.instagram.com/parihotelandspa/',
   'https://www.facebook.com/parihotelandspa',
 ];
@@ -133,13 +133,25 @@ const schema = {
 
 <!doctype html>
 <html lang="en">
-  <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('pari-lang')==='hi')document.documentElement.lang='hi'}catch(e){}</script>
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    (function(){try{
+      var saved=localStorage.getItem('pari-lang');
+      var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+      var auto=langs.some(function(l){return /^hi\b/i.test(l||'')})?'hi':'en';
+      var lang=(saved==='hi'||saved==='en')?saved:auto;
+      document.documentElement.lang=lang;
+      if(lang==='hi'){document.documentElement.classList.add('lang-pending');
+        setTimeout(function(){document.documentElement.classList.remove('lang-pending')},1500);}
+    }catch(e){}})();
+  </script>
+  <style>html.lang-pending body{visibility:hidden}</style>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0908" />
     <title>{title}</title>
-    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-1200.webp`} imagesrcset={`${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-480.webp 480w, ${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-800.webp 800w, ${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-1200.webp 1200w, ${import.meta.env.BASE_URL}images/ai/hero-slide-welcome.webp 1600w`} imagesizes="(max-width: 760px) 280vw, 100vw" fetchpriority="high" />}
+    {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-1200.webp`} imagesrcset={`${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-480.webp 480w, ${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-800.webp 800w, ${import.meta.env.BASE_URL}images/ai/hero-slide-welcome-1200.webp 1200w, ${import.meta.env.BASE_URL}images/ai/hero-slide-welcome.webp 1600w`} imagesizes="100vw" fetchpriority="high" />}
     <link rel="preload" as="font" type="font/woff2" href={cormorant500} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={inter400} crossorigin />
     <meta name="description" content={description} />
@@ -189,7 +201,6 @@ const schema = {
           <a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a>
           <a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a>
         </nav>
-        <button type="button" class="lang-toggle" data-lang-toggle aria-label="EN हिंदी — switch language" data-hi-aria="EN हिंदी — भाषा बदलें" aria-pressed="false"><span class="lang-en">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-hi">हिंदी</span></button>
         <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
         <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.nameHi} को कॉल करें`} data-hi="कॉल करें">Call</a>
       </div>
@@ -275,14 +286,15 @@ const schema = {
               <li><a href={`${import.meta.env.BASE_URL}blog/`} data-hi="गाइड">Guide</a></li>
               <li><a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a></li>
               <li><a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a></li>
-              <li><a href="https://share.google/vkpNVIpFayRIZVwRJ" target="_blank" rel="noopener" data-hi="Google पर रिव्यू दें">Review on Google</a></li>
+              <li><a href="https://g.page/r/CeIId-W6edmUEBM/review" target="_blank" rel="noopener" data-hi="Google पर रिव्यू दें">Review on Google</a></li>
             </ul>
           </nav>
         </div>
 
         <div class="footer-base">
           <span data-hi={`© ${new Date().getFullYear()} ${SITE.nameHi}`}>© {new Date().getFullYear()} {SITE.name}</span>
-          <span class="footer-disclosure" data-hi="तस्वीरें माहौल दिखाने के लिए हैं; असली फ़ोटो जल्द आएँगी।">Images show the mood of the place; real property photos coming soon.</span>
+          <span class="footer-disclosure" data-hi="इस वेबसाइट की तस्वीरें AI से बनी उदाहरण तस्वीरें हैं, असली जगह की फ़ोटो नहीं। असली फ़ोटो आने पर बदल दी जाएँगी।">Images on this website are AI-generated illustrative images, not photographs of the actual property. They will be replaced when real property photos are available.</span>
+          <button type="button" class="lang-toggle lang-toggle-footer" data-lang-toggle aria-label="EN हिंदी — switch language" data-hi-aria="EN हिंदी — भाषा बदलें" aria-pressed="false"><span class="lang-en">EN</span><span class="lang-sep" aria-hidden="true">|</span><span class="lang-hi">हिंदी</span></button>
           <span class="footer-legal">
             <a href={`${import.meta.env.BASE_URL}privacy-policy/`} data-hi="गोपनीयता नीति">Privacy policy</a>
             <a href={`${import.meta.env.BASE_URL}terms/`} data-hi="शर्तें">Terms</a>
@@ -322,7 +334,10 @@ const schema = {
         }
         var saved = null;
         try { saved = localStorage.getItem(KEY); } catch (e) {}
-        if (saved === 'hi') apply('hi');
+        var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        var auto = langs.some(function (l) { return /^hi\b/i.test(l || ''); }) ? 'hi' : 'en';
+        apply(saved === 'hi' || saved === 'en' ? saved : auto);
+        document.documentElement.classList.remove('lang-pending');
         document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
           b.addEventListener('click', function () {
             var next = document.documentElement.lang === 'hi' ? 'en' : 'hi';

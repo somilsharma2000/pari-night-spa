@@ -7,7 +7,7 @@
 
 <dialog class="lightbox" id="gallery-lightbox" aria-label="Gallery image viewer">
   <figure class="lightbox-figure">
-    <img class="lightbox-img" alt="" />
+    <img class="lightbox-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
     <figcaption class="lightbox-caption"></figcaption>
   </figure>
   <button type="button" class="lightbox-btn lightbox-close" aria-label="Close image viewer">&times;</button>
@@ -57,7 +57,7 @@
       var item = items[index];
       img.src = item.src;
       img.alt = item.alt;
-      caption.textContent = item.label ? item.label + ' · Illustrative image' : 'Illustrative image';
+      caption.textContent = item.label || '';
     }
     function step(d) {
       index = (index + d + items.length) % items.length;
