@@ -1,5 +1,5 @@
 ---
-import { services } from '../data/content';
+import { services, serviceSlug } from '../data/content';
 import { inr, whatsappUrl, SITE, aiSrcset } from '../config/site';
 
 // Neutral guidance badges only. No "most booked" claim: no booking data
@@ -39,7 +39,7 @@ const badgeFor = (name: string) =>
           {badgeFor(service.name) && (
             <span class={`service-badge ${badgeFor(service.name)!.cls}`} data-hi={badgeFor(service.name)!.hi}>{badgeFor(service.name)!.en}</span>
           )}
-          <Heading class="service-name" data-hi={service.nameHi ?? service.name}>{service.name}</Heading>
+          <Heading class="service-name"><a href={`${import.meta.env.BASE_URL}therapies/${serviceSlug(service.name)}/`} data-hi={service.nameHi ?? service.name}>{service.name}</a></Heading>
           <p class="service-meta">
             <span data-hi={service.descriptionHi ?? service.description}>{service.description}</span>
           </p>

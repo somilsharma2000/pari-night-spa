@@ -1,11 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IllustrativeFigure from '../components/IllustrativeFigure.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { SITE, IMAGES, directionsUrl, generalWhatsappUrl } from '../config/site';
 import { photos } from '../data/content';
 
 const illustrative = [
-  { src: IMAGES.heroNight, label: 'Your quiet hour', labelHi: 'आपका शांत घंटा', alt: 'Guest relaxing before a spa session with our therapist' },
+  { src: IMAGES.heroNight, label: 'Your quiet hour', labelHi: 'आपका शांत घंटा', alt: 'Illustrative AI image of a professional back massage in a warm candlelit spa room' },
+  { src: IMAGES.therapistPortrait, label: 'Professional therapists', labelHi: 'प्रोफ़ेशनल थेरेपिस्ट', alt: 'Illustrative AI image of a professional spa therapist in a black and gold uniform' },
+  { src: IMAGES.spaPanel, label: 'Spa', labelHi: 'स्पा', alt: 'Illustrative AI image of a relaxing professional shoulder massage for a female guest' },
+  { src: IMAGES.roomEditorial, label: 'AC Room', labelHi: 'AC रूम', alt: 'Illustrative AI image of a premium air-conditioned hotel room with ivory bedding' },
+  { src: IMAGES.towelsOils, label: 'Spa details', labelHi: 'स्पा की तैयारी', alt: 'Illustrative AI image of folded ivory towels, aromatherapy oils, orchid and candle' },
   { src: IMAGES.whyFemaleGuest, label: 'A warm welcome', labelHi: 'गर्मजोशी से स्वागत', alt: 'Guest welcomed by our team at reception' },
   { src: IMAGES.serviceDeepTissue, label: 'Deep tissue', labelHi: 'डीप टिशू', alt: 'Deep tissue massage by a professional therapist' },
   { src: IMAGES.galleryRoomNight, label: 'AC Room', labelHi: 'AC रूम', alt: 'AC room ready for the night' },
@@ -29,9 +34,9 @@ const illustrative = [
     <p class="lede" data-hi="स्पा, रूम और रात की शांति। एक झलक।">Spa, rooms and a quiet night. A first look.</p>
   </div>
 
-  <section class="section-tight" aria-label="Gallery">
+  <section class="section-ivory" aria-label="Gallery">
     <div class="wrap">
-      <div class="gallery-grid gallery-eight">
+      <div class="gallery-grid gallery-eight" data-lightbox>
         {illustrative.map((img) => (
           <IllustrativeFigure src={img.src} alt={img.alt} label={img.label} labelHi={img.labelHi} sizes="(max-width: 760px) 50vw, 260px" />
         ))}
@@ -41,7 +46,7 @@ const illustrative = [
           <>
             <h2 data-hi="जगह की असली फ़ोटो">Photos from the property</h2>
             <hr class="rule" />
-            <div class="gallery-grid">
+            <div class="gallery-grid" data-lightbox>
               {photos.map((photo) => (
                 <figure>
                   <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" decoding="async" />
@@ -56,10 +61,11 @@ const illustrative = [
         <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener">
           <span data-hi="WhatsApp पर पूछें">Ask on WhatsApp</span>
         </a>
-        <a class="btn btn-outline" href={directionsUrl} target="_blank" rel="noopener">
+        <a class="btn btn-outline btn-outline-ivory" href={directionsUrl} target="_blank" rel="noopener">
           <span data-hi="रास्ता देखें">Get directions</span>
         </a>
       </div>
     </div>
   </section>
+  <Lightbox />
 </BaseLayout>

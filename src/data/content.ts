@@ -286,3 +286,12 @@ export const settings = settingsData as {
   todayNote: string;
   todayNoteHi?: string;
 };
+
+/** URL slug for a therapy detail page, e.g. "Head & Shoulder Massage" -> "head-and-shoulder-massage". */
+export function serviceSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}

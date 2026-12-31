@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import DirectionsPanel from '../components/DirectionsPanel.astro';
 import ReviewSection from '../components/ReviewSection.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
 import { SITE, directionsUrl, generalWhatsappUrl, IMAGES } from '../config/site';
 ---
 
@@ -76,6 +77,18 @@ Meet Market, Madhyam Marg, Mansarovar.
         </div>
       </div>
       <DirectionsPanel />
+    </div>
+  </section>
+  <section class="section-ivory" aria-labelledby="contact-enquiry-heading">
+    <div class="wrap booking-layout">
+      <div>
+        <p class="eyebrow" data-hi="Enquiry">Enquiry</p>
+        <h2 id="contact-enquiry-heading" class="section-title" data-hi="रूम या स्पा के लिए पूछिए">Ask about a room or spa</h2>
+        <p class="lede" data-hi="फ़ॉर्म WhatsApp में enquiry तैयार करेगा। यह enquiry है, पक्की बुकिंग नहीं; बुकिंग हमारे जवाब के बाद तय होती है।">
+          The form prepares your enquiry in WhatsApp. This is an enquiry, not a confirmed booking; the booking is confirmed after our reply.
+        </p>
+      </div>
+      <EnquiryForm idPrefix="contact-enquiry" />
     </div>
   </section>
   <ReviewSection />

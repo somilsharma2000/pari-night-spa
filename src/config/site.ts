@@ -77,7 +77,17 @@ export const IMAGES = {
   targetTraveller: `${import.meta.env.BASE_URL}images/ai/target-traveller-room.webp`,
   targetProfessional: `${import.meta.env.BASE_URL}images/ai/target-professional-spa.webp`,
   targetCouple: `${import.meta.env.BASE_URL}images/ai/target-couple-checkin.webp`,
-  heroNight: `${import.meta.env.BASE_URL}images/ai/hero-target.webp`,
+  // HERO IMAGE (easily swappable): change this one filename to replace
+  // the homepage hero. Current: hero-cinematic.webp (1920x1080, subject
+  // right, dark copy space left, focal point x=68% y=45% per photo
+  // manifest 1 Jan 2027). Responsive -480/-800/-1200 variants sit
+  // beside it in public/images/ai/.
+  heroNight: `${import.meta.env.BASE_URL}images/ai/hero-cinematic.webp`,
+  // New editorial scenes, 1 Jan 2027 handoff (illustrative, captioned).
+  therapistPortrait: `${import.meta.env.BASE_URL}images/ai/therapist-portrait.webp`,
+  spaPanel: `${import.meta.env.BASE_URL}images/ai/spa-panel.webp`,
+  roomEditorial: `${import.meta.env.BASE_URL}images/ai/room-editorial.webp`,
+  towelsOils: `${import.meta.env.BASE_URL}images/ai/towels-oils.webp`,
   whyFemaleGuest: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,
   hotelRoomNight: `${import.meta.env.BASE_URL}images/ai/hotel-room-night.webp`,
   receptionWelcome: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,

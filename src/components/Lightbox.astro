@@ -1,0 +1,80 @@
+---
+// Lightweight gallery lightbox (brief v2 §16/§17G). Progressive
+// enhancement only: without JS the gallery is a plain grid. Enhances
+// figures inside [data-lightbox] containers. Native <dialog> gives
+// Esc-to-close and focus handling; prev/next + arrow keys added here.
+---
+
+<dialog class="lightbox" id="gallery-lightbox" aria-label="Gallery image viewer">
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" alt="" />
+    <figcaption class="lightbox-caption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox-btn lightbox-close" aria-label="Close image viewer">&times;</button>
+  <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous image">&#8592;</button>
+  <button type="button" class="lightbox-btn lightbox-next" aria-label="Next image">&#8594;</button>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('gallery-lightbox');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    var img = dialog.querySelector('.lightbox-img');
+    var caption = dialog.querySelector('.lightbox-caption');
+    var items = [];
+    var index = 0;
+    var lastTrigger = null;
+
+    document.querySelectorAll('[data-lightbox] figure').forEach(function (figure) {
+      var thumb = figure.querySelector('img');
+      if (!thumb) return;
+      var labelEl = figure.querySelector('.illus-label, figcaption');
+      var item = {
+        src: thumb.getAttribute('src'),
+        alt: thumb.getAttribute('alt') || '',
+        label: labelEl ? labelEl.textContent.trim() : '',
+      };
+      var i = items.length;
+      items.push(item);
+      thumb.classList.add('lightbox-thumb');
+      thumb.setAttribute('tabindex', '0');
+      thumb.setAttribute('role', 'button');
+      thumb.setAttribute('aria-label', 'View larger: ' + (item.label || item.alt || 'gallery image'));
+      function open() {
+        index = i;
+        lastTrigger = thumb;
+        show();
+        dialog.showModal();
+      }
+      thumb.addEventListener('click', open);
+      thumb.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+    if (!items.length) return;
+
+    function show() {
+      var item = items[index];
+      img.src = item.src;
+      img.alt = item.alt;
+      caption.textContent = item.label ? item.label + ' · Illustrative image' : 'Illustrative image';
+    }
+    function step(d) {
+      index = (index + d + items.length) % items.length;
+      show();
+    }
+    dialog.querySelector('.lightbox-close').addEventListener('click', function () { dialog.close(); });
+    dialog.querySelector('.lightbox-prev').addEventListener('click', function () { step(-1); });
+    dialog.querySelector('.lightbox-next').addEventListener('click', function () { step(1); });
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      if (lastTrigger) lastTrigger.focus();
+    });
+  })();
+</script>

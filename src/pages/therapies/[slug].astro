@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, whatsappUrl, inr, aiSrcset } from '../../config/site';
+import { services, serviceSlug, room } from '../../data/content';
+import type { Service } from '../../data/content';
+
+// Data-driven therapy detail template (brief v2 §16): one template,
+// every active therapy in services.json gets a page. Verified price,
+// duration and description only — no invented benefits or facilities.
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: serviceSlug(service.name) },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const related = services.filter((s) => s.name !== service.name).slice(0, 3);
+const bookWhatsapp = whatsappUrl(
+  `Hello ${SITE.name}, I want to book ${service.name} (${service.durationMinutes} minutes, ${inr(service.price)}). Please confirm availability. My preferred time is: `,
+);
+---
+
+<BaseLayout
+  title={`${service.name} in Mansarovar, Jaipur | ${inr(service.price)} / ${service.durationMinutes} min | Pari Hotel and Spa`}
+  description={`${service.name} at ${SITE.name}, Mansarovar, Jaipur: ${inr(service.price)} for ${service.durationMinutes} minutes, fixed price, open 24 hours. WhatsApp or call ${SITE.phoneDisplay} to book.`}
+  path={`/therapies/${serviceSlug(service.name)}/`}
+>
+  <div class="wrap page-head">
+    <p class="breadcrumb">
+      <a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> /
+      <a href={`${import.meta.env.BASE_URL}spa/`} data-hi="स्पा">Spa</a> /
+      <span data-hi={service.nameHi ?? service.name}>{service.name}</span>
+    </p>
+    <h1 data-hi={service.nameHi ?? service.name}>{service.name}</h1>
+    <hr class="rule" />
+    <p class="therapy-detail-price">
+      {inr(service.price)} <small data-hi={`/ ${service.durationMinutes} मिनट · तय कीमत · 24 घंटे खुला`}>/ {service.durationMinutes} minutes · fixed price · open 24 hours</small>
+    </p>
+  </div>
+
+  <section class="section-ivory therapy-detail" aria-labelledby="therapy-about">
+    <div class="wrap therapy-detail-grid">
+      {service.image && (
+        <figure class="therapy-detail-photo">
+          <img
+            src={service.image}
+            srcset={aiSrcset(service.image)}
+            sizes="(max-width: 860px) 100vw, 620px"
+            alt={service.imageAlt ?? `Illustrative AI image for ${service.name}`}
+            data-hi-alt={(service.imageAlt ?? '').replace('Illustrative AI image', 'उदाहरण AI तस्वीर')}
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption data-hi="उदाहरण तस्वीर">Illustrative image</figcaption>
+        </figure>
+      )}
+      <div>
+        <h2 id="therapy-about" data-hi="यह ट्रीटमेंट क्या है">About this treatment</h2>
+        <p class="lede" data-hi={service.descriptionHi ?? service.description}>{service.description}</p>
+        <h3 data-hi="क्या उम्मीद रखें">What to expect</h3>
+        <ul class="expect-list">
+          <li data-hi={`पूरा सत्र ${service.durationMinutes} मिनट का है, कीमत ${inr(service.price)} तय है — मोल-भाव नहीं, रात का extra charge नहीं।`}>
+            The full session is {service.durationMinutes} minutes at a fixed {inr(service.price)} — no bargaining, no night surcharge.
+          </li>
+          <li data-hi="सिर्फ़ महिला थेरेपिस्ट। महिला ग्राहकों का भी स्वागत है। दबाव हल्का या तेज़ चाहिए तो सत्र के बीच में भी बोल सकते हैं।">
+            Female therapists only. Female guests are welcome too. If you want lighter or firmer pressure, you can speak up during the session.
+          </li>
+          <li data-hi="WhatsApp पर सेवा और समय भेजिए। बुकिंग हमारे जवाब के बाद ही तय होती है। जगह पर मुफ़्त पार्किंग है, भुगतान नकद, UPI या कार्ड से।">
+            Send the service and time on WhatsApp. Your booking is confirmed only after our reply. Free parking at the property; pay by cash, UPI or card.
+          </li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-wa" href={bookWhatsapp} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+          <a class="btn btn-outline btn-outline-ivory" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
+        </div>
+        <p class="muted-note" data-hi={`रुकना भी है? उसी पते पर AC रूम ${inr(room.pricePerNight)}/रात, ${room.taxNoteHi}।`}>
+          Staying over too? AC rooms at the same address are {inr(room.pricePerNight)}/night, {room.taxNote.toLowerCase()}.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading" class="section-title" data-hi="दूसरे ट्रीटमेंट">Other treatments</h2>
+      <ul class="therapy-cards therapy-cards-dark">
+        {related.map((s) => (
+          <li class="therapy-card">
+            <div class="therapy-body">
+              <h3 class="therapy-name">
+                <a href={`${import.meta.env.BASE_URL}therapies/${serviceSlug(s.name)}/`} data-hi={s.nameHi ?? s.name}>{s.name}</a>
+              </h3>
+              <p class="therapy-meta" data-hi={s.descriptionHi ?? s.description}>{s.description}</p>
+              <div class="therapy-foot">
+                <span class="therapy-price">{inr(s.price)}<small data-hi={`/ ${s.durationMinutes} मिनट`}>/ {s.durationMinutes} min</small></span>
+                <a class="menu-book" href={`${import.meta.env.BASE_URL}therapies/${serviceSlug(s.name)}/`} data-hi="जानकारी">Details</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="btn-row btn-row-spaced">
+        <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}spa/`} data-hi="सारे ट्रीटमेंट और कीमतें">All treatments and prices</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

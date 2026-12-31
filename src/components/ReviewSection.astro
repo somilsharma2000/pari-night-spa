@@ -1,13 +1,18 @@
 ---
+// GBP trust module (brief v2 §18 Option 1): link only, no hard-coded
+// rating/count until owner verifies against the Google profile.
 const reviewUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
 ---
 
 <section class="review-band" aria-labelledby="review-heading">
   <div class="wrap review-band-inner">
     <div>
-      <h2 id="review-heading" data-hi="Google पर रिव्यू करें">Visited us? Review on Google</h2>
-      <p data-hi="अपना सच्चा अनुभव लिखिए, अच्छा हो या बुरा।">Write your honest experience, good or bad.</p>
+      <p class="eyebrow eyebrow-dark" data-hi="Google रिव्यू">Google reviews</p>
+      <h2 id="review-heading" data-hi="मेहमान Google पर क्या कहते हैं, खुद पढ़िए">Read what guests say on Google</h2>
+      <p data-hi="रिव्यू सीधे Google पर हैं — हम यहाँ कोई रेटिंग नहीं लिखते। आ चुके हैं? अपना सच्चा अनुभव लिखिए, अच्छा हो या बुरा।">
+        Reviews live on Google itself — we print no rating here. Visited us? Write your honest experience, good or bad.
+      </p>
     </div>
-    <a class="btn btn-gold" href={reviewUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू करें">Review on Google</a>
+    <a class="btn btn-gold" href={reviewUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू देखें">See reviews on Google</a>
   </div>
 </section>

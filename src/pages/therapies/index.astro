@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceMenu from '../../components/PriceMenu.astro';
+import { SITE, generalWhatsappUrl, inr } from '../../config/site';
+import { services, minSpaPrice } from '../../data/content';
+
+// Therapies catalogue (brief v2 §16). Same verified data as /spa/;
+// each card links to its data-driven detail page.
+---
+
+<BaseLayout
+  title={`Spa Therapies & Prices, Mansarovar Jaipur${minSpaPrice ? ` | From ${inr(minSpaPrice)}` : ''} | Pari Hotel and Spa`}
+  description={`${services.length} spa therapies in Mansarovar, Jaipur, each 1 hour${minSpaPrice ? `, from ${inr(minSpaPrice)}` : ''}. Fixed prices, open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
+  path="/therapies/"
+>
+  <div class="wrap page-head">
+    <p class="breadcrumb"><a href={import.meta.env.BASE_URL} data-hi="होम">Home</a> / <span data-hi="ट्रीटमेंट">Therapies</span></p>
+    <h1 data-hi="स्पा ट्रीटमेंट और कीमतें">Spa therapies &amp; prices</h1>
+    <hr class="rule" />
+    <p class="lede" data-hi={`${services.length} ट्रीटमेंट, हर एक 1 घंटा, ${minSpaPrice ? inr(minSpaPrice) : ''} से शुरू। तय कीमतें, 24 घंटे खुला।`}>
+      {services.length} treatments, each 1 hour, from {minSpaPrice && inr(minSpaPrice)}. Fixed prices, open 24 hours.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+      <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
+    </div>
+  </div>
+
+  <section class="section-ivory" aria-label="Therapies catalogue">
+    <div class="wrap">
+      <PriceMenu headingTag="h2" />
+      <p class="muted-note" data-hi="भुगतान नकद, UPI या कार्ड से। जगह पर मुफ़्त पार्किंग। बुकिंग हमारे जवाब के बाद तय होती है।">
+        Payment by cash, UPI or card. Free parking at the property. Booking is confirmed after our reply.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

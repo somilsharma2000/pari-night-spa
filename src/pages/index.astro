@@ -1,14 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PriceMenu from '../components/PriceMenu.astro';
-import HotelBlock from '../components/HotelBlock.astro';
 import IllustrativeFigure from '../components/IllustrativeFigure.astro';
 import DirectionsPanel from '../components/DirectionsPanel.astro';
 import ReviewSection from '../components/ReviewSection.astro';
 import FirstVisitTrust from '../components/FirstVisitTrust.astro';
-import { SITE, IMAGES, generalWhatsappUrl, inr, aiSrcset } from '../config/site';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { SITE, IMAGES, generalWhatsappUrl, whatsappUrl, inr, aiSrcset } from '../config/site';
 import { articles } from '../data/blog';
-import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } from '../data/content';
+import { services, room, faqs, photos, activeOffers, settings, minSpaPrice, serviceSlug } from '../data/content';
+
+// Handoff redesign, 1 Jan 2027 (brief v2): cinematic dark hero, then
+// alternating warm-ivory / espresso editorial sections. Verified facts
+// only: one AC room type, 7 therapies at fixed 60-minute prices, no
+// packages, no invented reviews or facilities. Hero image is swappable
+// via IMAGES.heroNight in src/config/site.ts (hero-cinematic.webp).
+const roomWhatsapp = whatsappUrl(
+  `Hello ${SITE.name}, I want to book an ${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}). Please confirm availability. Arrival date/time and number of guests: `,
+);
+const spaWhatsapp = whatsappUrl(
+  `Hello ${SITE.name}, I want to book a spa session${minSpaPrice ? ` (from ${inr(minSpaPrice)} for 1 hour)` : ''}. Please confirm availability. My preferred time is: `,
+);
+const comboWhatsapp = whatsappUrl(
+  `Hello ${SITE.name}, I want to enquire about a room (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}) and a spa session${minSpaPrice ? ` (from ${inr(minSpaPrice)} for 1 hour)` : ''}. Please confirm availability for both.`,
+);
+const signatureNames = ['Normal Massage', 'Deep Tissue Massage', 'Aroma Therapy Massage', 'Thai Massage'];
+const signature = signatureNames
+  .map((name) => services.find((s) => s.name === name))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+const badgeFor = (name: string) =>
+  name === 'Normal Massage'
+    ? { en: 'Easy first visit', hi: 'पहली बार के लिए आसान' }
+    : name === 'Deep Tissue Massage'
+      ? { en: 'Balanced choice', hi: 'संतुलित विकल्प' }
+      : null;
 ---
 
 <BaseLayout
@@ -16,6 +41,8 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
   description={`${minSpaPrice ? `Spa from ${inr(minSpaPrice)} (1 hour) and ` : ''}AC rooms at ${inr(room.pricePerNight)}/night, ${room.taxNote.toLowerCase()}, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/"
 >
+  <!-- 1. Cinematic hero. Image: IMAGES.heroNight (hero-cinematic.webp,
+       subject right, copy space left, focal x=68% y=45%). -->
   <section class="hero-full" aria-labelledby="hero-heading">
     <img
       class="hero-bg"
@@ -24,16 +51,17 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
       sizes="(max-width: 760px) 280vw, 100vw"
       alt=""
       aria-hidden="true"
-      width="1600"
-      height="900"
+      width="1920"
+      height="1080"
       loading="eager"
       decoding="async"
       fetchpriority="high"
     />
     <div class="hero-overlay" aria-hidden="true"></div>
+    <p class="hero-caption" data-hi="उदाहरण तस्वीर">Illustrative image</p>
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="hero-place" data-hi="मानसरोवर, जयपुर। 24 घंटे खुला">Mansarovar, Jaipur. Open 24 hours</p>
+        <p class="hero-place" data-hi="होटल और स्पा · मानसरोवर, जयपुर · 24 घंटे खुला">Hotel &amp; Spa · Mansarovar, Jaipur · Open 24 hours</p>
         <h1 id="hero-heading" data-hi="शांत एक घंटा, रात के किसी भी समय">A quiet hour, any hour of the night</h1>
         <p class="hero-price">
           <span data-hi={`मसाज ${minSpaPrice ? inr(minSpaPrice) : ''} से, 1 घंटा`}>Massage from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span>, 1 hour</span>
@@ -45,40 +73,48 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
         </p>
         {settings.todayNote && <p class="hero-sub" data-hi={settings.todayNoteHi || settings.todayNote}>{settings.todayNote}</p>}
         <div class="btn-row hero-actions">
-          <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
-          <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
+          <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="रूम बुक करें">Book a Room</span></a>
+          <a class="btn btn-outline" href={spaWhatsapp} target="_blank" rel="noopener"><span data-hi="स्पा बुक करें">Book a Spa</span></a>
         </div>
+        <p class="hero-call">
+          <span data-hi="या सीधे">Or simply</span>{' '}
+          <a href={SITE.phoneHref}><span data-hi="कॉल करें">call</span>&nbsp;{SITE.phoneDisplay}</a>
+        </p>
       </div>
-      <a class="scroll-cue" href="#why" aria-label="Scroll to why Pari" data-hi-aria="परी ही क्यों तक स्क्रॉल करें">
+      <a class="scroll-cue" href="#trust" aria-label="Scroll to Pari Hotel and Spa details" data-hi-aria="परी होटल एंड स्पा की जानकारी तक स्क्रॉल करें">
         <span data-hi="नीचे देखें">Scroll</span>
         <span class="scroll-line" aria-hidden="true"></span>
       </a>
     </div>
   </section>
 
-
-
-  <section class="trust-band" id="why" aria-labelledby="why-heading" data-reveal>
+  <!-- 2. Ivory trust strip: verified facts only -->
+  <section class="trust-strip" id="trust" aria-label="Key facts">
     <div class="wrap">
-      <h2 id="why-heading" data-hi="परी ही क्यों">Why Pari</h2>
-      <hr class="rule" />
-      <IllustrativeFigure class="why-photo" src={IMAGES.whyFemaleGuest} alt="Guest welcomed by our team at reception" label="A warm welcome" labelHi="गर्मजोशी से स्वागत" shortCaption />
-      <ul class="trust-grid">
+      <ul class="trust-strip-list">
         <li>
-          <strong data-hi="महिला थेरेपिस्ट ही">Female therapists only</strong>
-          <span data-hi="महिला ग्राहकों का भी स्वागत है। होम सर्विस नहीं है।">Female guests welcome too. No home service.</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span data-hi="मानसरोवर, जयपुर">Mansarovar, Jaipur</span>
         </li>
         <li>
-          <strong data-hi="तय कीमत, मोल-भाव नहीं">Fixed price, no bargaining</strong>
-          <span data-hi="जो लिखा है वही लगेगा।">What is written is what you pay.</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span data-hi="24 घंटे खुला">Open 24 hours</span>
         </li>
         <li>
-          <strong data-hi="24 घंटे खुला">Open 24 hours</strong>
-          <span data-hi="रात को भी कॉल या WhatsApp करें।">Call or WhatsApp any time, day or night.</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20c-4 0-7-2.5-8-6 2.5.3 4.5 1.4 6 3-1-3-.5-6.5 2-9 2.5 2.5 3 6 2 9 1.5-1.6 3.5-2.7 6-3-1 3.5-4 6-8 6z"/></svg>
+          <span data-hi={`स्पा ${minSpaPrice ? inr(minSpaPrice) : ''} से, 60 मिनट`}>Spa from {minSpaPrice ? inr(minSpaPrice) : ''}, 60 min</span>
         </li>
         <li>
-          <strong data-hi="स्पा और रूम एक ही जगह">Spa and stay in one place</strong>
-          <span data-hi="मुफ़्त पार्किंग और Wi-Fi। नकद, UPI या कार्ड।">Free parking and Wi-Fi. Cash, UPI or card.</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 18h18M5 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg>
+          <span data-hi={`रूम ${inr(room.pricePerNight)}/रात, टैक्स शामिल`}>Room {inr(room.pricePerNight)}/night, tax included</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor"/></svg>
+          <span data-hi="मुफ़्त Wi-Fi">Free Wi-Fi</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 16.5v-9h3a2.7 2.7 0 0 1 0 5.4h-3"/></svg>
+          <span data-hi="मुफ़्त पार्किंग">Free parking</span>
         </li>
       </ul>
     </div>
@@ -86,7 +122,7 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
 
   {
     activeOffers.length > 0 && (
-      <section class="offers" aria-labelledby="offers-heading">
+      <section class="offers section-ivory" aria-labelledby="offers-heading">
         <div class="wrap">
           <h2 id="offers-heading" data-hi="ऑफ़र">Offers</h2>
           {activeOffers.map((offer) => (
@@ -104,93 +140,171 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     )
   }
 
-  <section class="section-menu" aria-labelledby="menu-heading" data-reveal>
-    <div class="wrap menu-layout">
-      <div class="menu-side">
-        <h2 id="menu-heading" data-hi="स्पा कीमतें, सब 1 घंटा">Spa prices, all 1 hour</h2>
-        <hr class="rule" />
-        <p class="lede" data-hi="हर सत्र 1 घंटे का है। बुकिंग हमारे जवाब के बाद तय होती है।">
-          Every session is 1 hour. Booking is confirmed after our reply.
-        </p>
-      </div>
-      <PriceMenu />
-    </div>
-  </section>
-
-  <div data-reveal>
-    <FirstVisitTrust guideLink />
-  </div>
-
-  <section class="booking-band" aria-labelledby="booking-heading" data-reveal>
-    <div class="wrap booking-layout">
-      <div>
-        <h2 id="booking-heading" data-hi="एक संदेश में बुकिंग">Book in one message</h2>
-        <hr class="rule" />
-        <p class="lede" data-hi="सेवा और समय चुनिए, संदेश तैयार मिलेगा।">
-          Pick a service and time. The message is written for you.
-        </p>
-      </div>
-      <form class="booking-form" id="booking-form">
-        <label>
-          <span data-hi="सेवा या रूम">Service or room</span>
-          <select id="booking-service" name="service">
-            {services.map((s) => (
-              <option value={`${s.name} (${s.durationMinutes} minutes, ${inr(s.price)})`} data-hi={`${s.nameHi ?? s.name}: ${inr(s.price)}`}>
-                {s.name}: {inr(s.price)}
-              </option>
-            ))}
-            <option value={`${room.name} (${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()})`} data-hi={`AC रूम: ${inr(room.pricePerNight)}/रात`}>
-              AC room: {inr(room.pricePerNight)}/night
-            </option>
-          </select>
-        </label>
-        <label>
-          <span data-hi="तारीख़">Date</span>
-          <input type="date" id="booking-date" name="date" />
-        </label>
-        <label>
-          <span data-hi="पसंद का समय">Preferred time</span>
-          <input type="time" id="booking-time" name="time" />
-        </label>
-        <a class="btn btn-wa booking-submit" id="booking-submit" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर भेजें">Send on WhatsApp</span></a>
-      </form>
-    </div>
-    <script is:inline define:vars={{ whatsappNumber: SITE.whatsappNumber, siteName: SITE.name }}>
-      (function () {
-        var form = document.getElementById('booking-form');
-        if (!form) return;
-        var service = document.getElementById('booking-service');
-        var date = document.getElementById('booking-date');
-        var time = document.getElementById('booking-time');
-        var submit = document.getElementById('booking-submit');
-        var now = new Date();
-        date.min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-        function update() {
-          var parts = ['Hello ' + siteName + ', I want to book ' + service.value + '.'];
-          if (date.value) parts.push('Date: ' + date.value + '.');
-          if (time.value) parts.push('Preferred time: ' + time.value + '.');
-          parts.push('Please confirm availability.');
-          submit.href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(parts.join(' '));
-        }
-        [service, date, time].forEach(function (el) {
-          el.addEventListener('change', update);
-          el.addEventListener('input', update);
-        });
-        update();
-      })();
-    </script>
-  </section>
-
-  <div data-reveal>
-    <HotelBlock showImage compact />
-  </div>
-
-  <section aria-labelledby="gallery-heading" data-reveal>
+  <!-- 3. Hotel / Spa feature panels -->
+  <section class="section-ivory" aria-labelledby="feature-heading" data-reveal>
     <div class="wrap">
-      <h2 id="gallery-heading" data-hi={photos.length > 0 ? 'जगह की असली फ़ोटो' : 'जगह का माहौल'}>{photos.length > 0 ? 'Photos from the property' : 'The feel of the place'}</h2>
-      <hr class="rule" />
+      <p class="eyebrow" data-hi="एक पता, दो आराम">One address, two kinds of rest</p>
+      <h2 id="feature-heading" class="section-title" data-hi="ठहरिए, या एक शांत घंटा लीजिए">Stay the night, or take the quiet hour</h2>
+      <div class="feature-panels">
+        <article class="feature-panel">
+          <div class="feature-copy">
+            <p class="feature-kicker" data-hi="होटल">The Hotel</p>
+            <h3 data-hi="आरामदायक AC रूम, पूरी रात">Comfortable AC rooms, all night</h3>
+            <p data-hi={`${room.roomCount} AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। मुफ़्त पार्किंग और Wi-Fi, वैध ID के साथ कपल्स का स्वागत है।`}>
+              {room.roomCount} AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Free parking and Wi-Fi, couples welcome with valid ID.
+            </p>
+            <p class="feature-price">{inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small></p>
+            <a class="btn btn-gold" href={`${import.meta.env.BASE_URL}hotel/`}><span data-hi="रूम देखें">Explore Rooms</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
+          </div>
+          <IllustrativeFigure class="feature-photo" src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="AC Room" labelHi="AC रूम" sizes="(max-width: 860px) 100vw, 560px" />
+        </article>
+        <article class="feature-panel">
+          <div class="feature-copy">
+            <p class="feature-kicker" data-hi="स्पा">The Spa</p>
+            <h3 data-hi="शरीर और मन, दोनों को आराम">Rest for body and mind</h3>
+            <p data-hi={`${services.length} ट्रीटमेंट, हर एक 60 मिनट, महिला थेरेपिस्ट। तय कीमतें, दिन-रात एक जैसी।`}>
+              {services.length} treatments, each 60 minutes, with female therapists. Fixed prices, the same day and night.
+            </p>
+            <p class="feature-price">{minSpaPrice ? inr(minSpaPrice) : ''} <small data-hi="से शुरू, 60 मिनट">from, 60 minutes</small></p>
+            <a class="btn btn-gold" href={`${import.meta.env.BASE_URL}spa/`}><span data-hi="स्पा देखें">Explore Spa</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
+          </div>
+          <IllustrativeFigure class="feature-photo" src={IMAGES.spaPanel} alt="Illustrative AI image of a relaxing professional shoulder massage for a female guest in a candlelit spa room" label="Spa" labelHi="स्पा" sizes="(max-width: 860px) 100vw, 560px" />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Featured room: ONE verified room type only -->
+  <section class="section-dark room-feature" aria-labelledby="room-heading" data-reveal>
+    <div class="wrap room-feature-grid">
+      <IllustrativeFigure class="room-feature-photo" src={IMAGES.hotelRoomNight} alt="Illustrative AI image of a clean AC hotel room at night with warm lamp light" label="AC Room" labelHi="AC रूम" sizes="(max-width: 860px) 100vw, 620px" />
+      <div class="room-feature-copy">
+        <p class="eyebrow eyebrow-dark" data-hi="हमारा रूम">Our room</p>
+        <h2 id="room-heading" class="section-title" data-hi={`मानसरोवर में ${room.roomCount} AC रूम`}>{room.roomCount} AC rooms in Mansarovar</h2>
+        <p class="hotel-price">
+          {inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small>
+        </p>
+        <p class="lede" data-hi={`चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। 24 घंटे खुला। यात्रा से पहले कॉल या WhatsApp करके रूम तय करें।`}>
+          Check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
+          Call or WhatsApp to confirm a room before you travel.
+        </p>
+        <ul class="spec-list">
+          <li><span data-hi="शामिल है">Included</span><span data-hi={room.amenitiesHi?.join(' · ')}>{room.amenities.join(' · ')}</span></li>
+          <li><span data-hi="ध्यान दें">Please note</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span></a>
+          <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम की पूरी जानकारी">Full room details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Signature therapies: 4 cards, verified prices -->
+  <section class="section-ivory" aria-labelledby="therapies-heading" data-reveal>
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow" data-hi="स्पा ट्रीटमेंट">Spa therapies</p>
+          <h2 id="therapies-heading" class="section-title" data-hi="आराम। संतुलन। ताज़गी।">Relax. Restore. Rejuvenate.</h2>
+          <p class="lede" data-hi="हर सत्र 60 मिनट का है। बुकिंग हमारे जवाब के बाद तय होती है।">
+            Every session is 60 minutes. Booking is confirmed after our reply.
+          </p>
+        </div>
+        <a class="text-link" href={`${import.meta.env.BASE_URL}spa/`} data-hi="सारे ट्रीटमेंट देखें">View all therapies &rarr;</a>
+      </div>
+      <ul class="therapy-cards">
+        {signature.map((s) => (
+          <li class="therapy-card">
+            {s.image && (
+              <figure class="service-photo">
+                <img
+                  src={s.image}
+                  srcset={aiSrcset(s.image)}
+                  sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 300px"
+                  alt={s.imageAlt ?? `Illustrative AI image for ${s.name}`}
+                  data-hi-alt={(s.imageAlt ?? '').replace('Illustrative AI image', 'उदाहरण AI तस्वीर')}
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  fetchpriority="low"
+                />
+              </figure>
+            )}
+            <div class="therapy-body">
+              {badgeFor(s.name) && (
+                <span class="service-badge" data-hi={badgeFor(s.name)!.hi}>{badgeFor(s.name)!.en}</span>
+              )}
+              <h3 class="therapy-name">
+                <a href={`${import.meta.env.BASE_URL}therapies/${serviceSlug(s.name)}/`} data-hi={s.nameHi ?? s.name}>{s.name}</a>
+              </h3>
+              <p class="therapy-meta" data-hi={s.descriptionHi ?? s.description}>{s.description}</p>
+              <div class="therapy-foot">
+                <span class="therapy-price">{inr(s.price)}<small data-hi={`/ ${s.durationMinutes} मिनट`}>/ {s.durationMinutes} min</small></span>
+                <a
+                  class="menu-book"
+                  href={whatsappUrl(`Hello ${SITE.name}, I want to book ${s.name} (${s.durationMinutes} minutes, ${inr(s.price)}). Please confirm availability. My preferred time is: `)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Book ${s.name} on WhatsApp`}
+                >
+                  <span data-hi="बुक करें">Book</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="price-note" data-hi="दिन-रात एक ही तय कीमत। मोल-भाव नहीं, रात का extra charge नहीं।">Same fixed price day and night. No bargaining, no night surcharge.</p>
+    </div>
+  </section>
+
+  <!-- 6. Stay + spa editorial banner: separate verified prices, no package -->
+  <section class="stay-spa" aria-labelledby="stay-spa-heading" data-reveal>
+    <img
+      class="stay-spa-bg"
+      src={IMAGES.towelsOils}
+      srcset={aiSrcset(IMAGES.towelsOils)}
+      sizes="(max-width: 760px) 100vw, 60vw"
+      alt=""
+      aria-hidden="true"
+      width="1024"
+      height="1280"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="stay-spa-overlay" aria-hidden="true"></div>
+    <div class="wrap stay-spa-inner">
+      <p class="eyebrow eyebrow-dark" data-hi="रूम + स्पा, एक ही पता">Stay + spa, one address</p>
+      <h2 id="stay-spa-heading" class="section-title" data-hi="रात रुकिए। शांत घंटा भी लीजिए।">Stay the night. Take the quiet hour too.</h2>
+      <p class="lede" data-hi="लंबी ड्राइव के बाद पहले एक घंटा स्पा, फिर AC रूम में नींद। रूम और स्पा अलग-अलग बुक होते हैं, नीचे दी कीमतों पर ही — कोई छिपा package नहीं।">
+        After a long drive, one quiet spa hour, then sleep in an AC room. Room and spa are booked separately, at the prices shown here — no hidden package.
+      </p>
+      <div class="stay-spa-prices">
+        <p><strong>{inr(room.pricePerNight)}</strong><span data-hi={`AC रूम / रात, ${room.taxNoteHi}`}>AC room / night, {room.taxNote.toLowerCase()}</span></p>
+        <span class="stay-spa-plus" aria-hidden="true">+</span>
+        <p><strong>{minSpaPrice ? inr(minSpaPrice) : ''}</strong><span data-hi="स्पा से शुरू / 60 मिनट">Spa from / 60 minutes</span></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-wa" href={comboWhatsapp} target="_blank" rel="noopener"><span data-hi="WhatsApp पर दोनों पूछें">Ask about both on WhatsApp</span></a>
+        <a class="btn btn-outline" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Gallery, varied ratios + lightbox -->
+  <section class="section-ivory" aria-labelledby="gallery-heading" data-reveal>
+    <div class="wrap">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow" data-hi="गैलरी">Gallery</p>
+          <h2 id="gallery-heading" class="section-title" data-hi={photos.length > 0 ? 'जगह की असली फ़ोटो' : 'जगह का माहौल'}>{photos.length > 0 ? 'Photos from the property' : 'The feel of the place'}</h2>
+        </div>
+        <a class="text-link" href={`${import.meta.env.BASE_URL}gallery/`} data-hi="पूरी गैलरी देखें">View gallery &rarr;</a>
+      </div>
       {photos.length > 0 ? (
-        <div class="gallery-grid">
+        <div class="gallery-mosaic" data-lightbox>
           {photos.slice(0, 6).map((photo) => (
             <figure>
               <img src={photo.image} alt={photo.alt} data-hi-alt={photo.altHi || photo.alt} width="1200" height="900" loading="lazy" decoding="async" />
@@ -199,22 +313,75 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
           ))}
         </div>
       ) : (
-        <div class="gallery-grid gallery-six">
-          <IllustrativeFigure src={IMAGES.targetProfessional} alt="Illustrative AI image of a working professional relaxing in a calm spa room" label="After work" labelHi="काम के बाद" shortCaption />
-          <IllustrativeFigure src={IMAGES.targetTraveller} alt="Illustrative AI image of a traveller arriving in a warm AC hotel room at night" label="Late arrival" labelHi="रात को पहुँचना" shortCaption />
-          <IllustrativeFigure src={IMAGES.targetCouple} alt="Illustrative AI image of a couple checking in with ID at a hotel reception" label="Check-in with ID" labelHi="ID से चेक-इन" shortCaption />
-          <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm reception lounge at night" label="Reception" labelHi="रिसेप्शन" shortCaption />
-          <IllustrativeFigure src={IMAGES.gallerySpaDetail} alt="Illustrative AI image of spa towels, candles and marigold petals" label="Spa details" labelHi="स्पा की तैयारी" shortCaption />
-          <IllustrativeFigure src={IMAGES.galleryRoomNight} alt="Illustrative AI image of an AC room ready for the night" label="AC Room" labelHi="AC रूम" shortCaption />
+        <div class="gallery-mosaic" data-lightbox>
+          <IllustrativeFigure class="mosaic-wide" src={IMAGES.heroNight} alt="Illustrative AI image of a professional back massage in a warm candlelit spa room" label="Your quiet hour" labelHi="आपका शांत घंटा" sizes="(max-width: 760px) 100vw, 620px" />
+          <IllustrativeFigure class="mosaic-tall" src={IMAGES.therapistPortrait} alt="Illustrative AI image of a professional spa therapist in a black and gold uniform" label="Our therapists" labelHi="हमारी थेरेपिस्ट" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure src={IMAGES.roomEditorial} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="AC Room" labelHi="AC रूम" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure class="mosaic-tall" src={IMAGES.towelsOils} alt="Illustrative AI image of folded ivory spa towels, amber aromatherapy oil bottles, orchid and a lit candle" label="Spa details" labelHi="स्पा की तैयारी" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm reception lounge at night" label="Reception" labelHi="रिसेप्शन" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure src={IMAGES.targetCouple} alt="Illustrative AI image of a couple checking in with ID at a hotel reception" label="Check-in with ID" labelHi="ID से चेक-इन" sizes="(max-width: 760px) 100vw, 620px" />
         </div>
       )}
+      <p class="gallery-note" data-hi="ये उदाहरण तस्वीरें हैं, असली जगह की फ़ोटो नहीं।">These are illustrative images, not photographs of the actual property.</p>
     </div>
   </section>
 
-  <section aria-labelledby="blog-heading" data-reveal>
+  <!-- 8. Why choose Pari: verified benefits only -->
+  <section class="section-dark why-section" id="why" aria-labelledby="why-heading" data-reveal>
+    <div class="wrap why-grid">
+      <div>
+        <p class="eyebrow eyebrow-dark" data-hi="परी ही क्यों">Why Pari</p>
+        <h2 id="why-heading" class="section-title" data-hi="सीधी बात, तय कीमत, कोई हैरानी नहीं">Plain dealing, fixed prices, no surprises</h2>
+        <ul class="trust-grid why-list">
+          <li>
+            <strong data-hi="महिला थेरेपिस्ट ही">Female therapists only</strong>
+            <span data-hi="महिला ग्राहकों का भी स्वागत है। होम सर्विस नहीं है।">Female guests welcome too. No home service.</span>
+          </li>
+          <li>
+            <strong data-hi="तय कीमत, मोल-भाव नहीं">Fixed price, no bargaining</strong>
+            <span data-hi="जो लिखा है वही लगेगा।">What is written is what you pay.</span>
+          </li>
+          <li>
+            <strong data-hi="24 घंटे खुला">Open 24 hours</strong>
+            <span data-hi="रात को भी कॉल या WhatsApp करें।">Call or WhatsApp any time, day or night.</span>
+          </li>
+          <li>
+            <strong data-hi="स्पा और रूम एक ही जगह">Spa and stay in one place</strong>
+            <span data-hi="मुफ़्त पार्किंग और Wi-Fi। नकद, UPI या कार्ड।">Free parking and Wi-Fi. Cash, UPI or card.</span>
+          </li>
+        </ul>
+      </div>
+      <IllustrativeFigure class="why-portrait" src={IMAGES.therapistPortrait} alt="Illustrative AI image of a professional spa therapist in a black and gold uniform smiling" label="Professional therapists" labelHi="प्रोफ़ेशनल थेरेपिस्ट" sizes="(max-width: 860px) 100vw, 420px" />
+    </div>
+  </section>
+
+  <div data-reveal>
+    <FirstVisitTrust guideLink />
+  </div>
+
+  <!-- 9. Enquiry: WhatsApp primary, call secondary, form third -->
+  <section class="section-ivory" aria-labelledby="booking-heading" data-reveal>
+    <div class="wrap booking-layout">
+      <div>
+        <p class="eyebrow" data-hi="Enquiry">Enquiry</p>
+        <h2 id="booking-heading" class="section-title" data-hi="एक संदेश में बुकिंग पूछिए">Ask in one message</h2>
+        <p class="lede" data-hi="सबसे तेज़ तरीका WhatsApp है। कॉल भी कर सकते हैं। या यह छोटा फ़ॉर्म भरिए — यह WhatsApp में enquiry तैयार कर देगा। यह enquiry है, पक्की बुकिंग नहीं; बुकिंग हमारे जवाब के बाद तय होती है।">
+          WhatsApp is the fastest way. You can also call. Or fill this short form — it prepares your enquiry in WhatsApp. This is an enquiry, not a confirmed booking; the booking is confirmed after our reply.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-wa" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+          <a class="btn btn-outline btn-outline-ivory" href={SITE.phoneHref}><span data-hi="कॉल करें">Call</span>&nbsp;{SITE.phoneDisplay.replace('+91 ', '')}</a>
+        </div>
+      </div>
+      <EnquiryForm idPrefix="home-enquiry" />
+    </div>
+  </section>
+
+  <!-- 10. Guide -->
+  <section class="section-dark" aria-labelledby="blog-heading" data-reveal>
     <div class="wrap">
-      <h2 id="blog-heading" data-hi="बुकिंग से पहले गाइड">Guide before you book</h2>
-      <hr class="rule" />
+      <p class="eyebrow eyebrow-dark" data-hi="गाइड">Guide</p>
+      <h2 id="blog-heading" class="section-title" data-hi="बुकिंग से पहले गाइड">Guide before you book</h2>
       <ul class="blog-cards">
         {articles.slice(0, 3).map((a) => (
           <li class="blog-card">
@@ -231,14 +398,26 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     </div>
   </section>
 
+  <!-- 11. Google reviews trust module: link only, no hard-coded score -->
   <div data-reveal>
     <ReviewSection />
   </div>
 
-  <section aria-labelledby="faq-heading" class="section-flush" data-reveal>
+  <!-- 12. Location -->
+  <section class="section-ivory" aria-labelledby="visit-heading" data-reveal>
     <div class="wrap">
-      <h2 id="faq-heading" data-hi="आने से पहले">Before you come</h2>
-      <hr class="rule" />
+      <p class="eyebrow" data-hi="पता">Location</p>
+      <h2 id="visit-heading" class="section-title" data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</h2>
+      <p class="lede" data-hi="सेक्टर-4, वरुण पथ और मध्यम मार्ग के पास। मुफ़्त पार्किंग जगह पर ही है, रात को भी खुला है।">Sector-4, near Varun Path and Madhyam Marg. Free parking on site, open all night.</p>
+      <DirectionsPanel />
+    </div>
+  </section>
+
+  <!-- 13. FAQ -->
+  <section aria-labelledby="faq-heading" class="section-ivory section-ivory-deep" data-reveal>
+    <div class="wrap">
+      <p class="eyebrow" data-hi="सवाल-जवाब">FAQs</p>
+      <h2 id="faq-heading" class="section-title" data-hi="आने से पहले">Before you come</h2>
       <div class="faq-list">
         {faqs.slice(0, 4).map((faq) => (
           <details class="faq-item">
@@ -251,12 +430,5 @@ import { services, room, faqs, photos, activeOffers, settings, minSpaPrice } fro
     </div>
   </section>
 
-  <section aria-labelledby="visit-heading" data-reveal>
-    <div class="wrap">
-      <h2 id="visit-heading" data-hi="मानसरोवर में हमारा पता">Find us in Mansarovar</h2>
-      <hr class="rule" />
-      <p class="lede" data-hi="सेक्टर-4, वरुण पथ और मध्यम मार्ग के पास। मुफ़्त पार्किंग जगह पर ही है, रात को भी खुला है।">Sector-4, near Varun Path and Madhyam Marg. Free parking on site, open all night.</p>
-      <DirectionsPanel />
-    </div>
-  </section>
+  <Lightbox />
 </BaseLayout>
