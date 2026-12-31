@@ -1189,3 +1189,21 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
 .menu-book{min-height:48px;min-width:92px;background:var(--gold);color:#171310;border-color:var(--gold);font-weight:700}
 .menu-book:hover{background:#b08f4e}
 .menu-book,.menu-book span{color:#171310}
+
+/* WhatsApp button dark 1 Jan 2027 (user order): gold par WhatsApp
+   button dikh nahi raha tha. Deep green rakha — gold CTA se alag
+   saaf dikhta hai, premium black/gold palette se takrata nahi.
+   White text on #0b3d2e = 12.2:1 contrast (AA/AAA pass).
+   Saare pages/sections/sticky bar/footer mein ek hi treatment. */
+:root{--wa-deep:#0b3d2e;--wa-deep-hover:#0f5240}
+.btn-wa,.hero-actions .btn-wa,.menu-book,.section-ivory .menu-book{
+  background:var(--wa-deep);border-color:var(--wa-deep);color:#ffffff;font-weight:700}
+.btn-wa:hover,.menu-book:hover,.section-ivory .menu-book:hover{
+  background:var(--wa-deep-hover);border-color:var(--wa-deep-hover);color:#ffffff}
+.btn-wa span,.menu-book span{color:#ffffff}
+.btn-wa::before,.mobile-bar .bar-wa::before{background:#ffffff}
+.mobile-bar .bar-wa{background:var(--wa-deep);color:#ffffff;font-weight:700}
+.mobile-bar .bar-wa span{color:#ffffff}
+.footer-chip-wa{background:var(--wa-deep);border-color:var(--wa-deep);color:#ffffff;font-weight:700}
+.footer-chip-wa:hover{background:var(--wa-deep-hover);border-color:var(--wa-deep-hover)}
+.footer-chip-wa span{color:#ffffff}
