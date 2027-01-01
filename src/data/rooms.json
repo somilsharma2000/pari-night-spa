@@ -4,8 +4,6 @@
       "active": true,
       "amenities": [
         "Air conditioning",
-        "TV",
-        "Geyser",
         "Free Wi-Fi",
         "Free parking"
       ],
@@ -17,7 +15,6 @@
       "roomCount": 8,
       "rules": [
         "Couples welcome with valid ID",
-        "Valid ID required at check-in",
         "Payment by cash, UPI or card"
       ],
       "taxNote": "Tax included",

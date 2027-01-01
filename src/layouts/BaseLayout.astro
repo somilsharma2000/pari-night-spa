@@ -200,8 +200,10 @@ const schema = {
           <a href={`${import.meta.env.BASE_URL}faq/`} data-hi="सवाल-जवाब">FAQ</a>
           <a href={`${import.meta.env.BASE_URL}contact/`} data-hi="संपर्क">Contact</a>
         </nav>
-        <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
-        <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.nameHi} को कॉल करें`} data-hi="कॉल करें">Call</a>
+        <div class="header-actions">
+          <a class="btn btn-wa header-extra" href={generalWhatsappUrl} target="_blank" rel="noopener" aria-label={`Book on WhatsApp, ${SITE.name}`} data-hi-aria={`WhatsApp पर बुक करें, ${SITE.nameHi}`}><span class="header-wa-label" data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
+          <a class="btn btn-gold header-call" href={SITE.phoneHref} aria-label={`Call ${SITE.name}`} data-hi-aria={`${SITE.nameHi} को कॉल करें`} data-hi="कॉल करें">Call</a>
+        </div>
       </div>
       <nav class="mobile-page-nav" aria-label="Pages" data-hi-aria="पेज">
         <a href={`${import.meta.env.BASE_URL}spa/`} aria-current={path === '/spa/' ? 'page' : undefined} data-hi="स्पा">Spa</a>
@@ -240,7 +242,7 @@ const schema = {
               <img src={SITE.logoSmallPath} alt="Pari Hotel and Spa logo" data-hi-alt="परी होटल एंड स्पा लोगो" width="56" height="56" loading="lazy" />
               <strong data-hi={SITE.nameHi}>{SITE.name}</strong>
             </a>
-            <p class="footer-tagline" data-hi="मानसरोवर, जयपुर में प्रोफेशनल स्पा और स्टे। तय कीमत, कोई मोलभाव नहीं।">Professional spa and stay in Mansarovar, Jaipur. Fixed prices, no bargaining.</p>
+            <p class="footer-tagline" data-hi="मानसरोवर, जयपुर में प्रोफेशनल स्पा और स्टे। तय कीमत, दिन-रात एक जैसी।">Professional spa and stay in Mansarovar, Jaipur. Fixed prices, day and night.</p>
             <p class="footer-trust" data-hi="महिला थेरेपिस्ट, मुफ़्त पार्किंग और Wi-Fi, कैश/UPI/कार्ड">Female therapists, free parking and Wi-Fi, cash/UPI/card</p>
             <p class="footer-social">
               <a href="https://www.instagram.com/parihotelandspa/" target="_blank" rel="noopener" aria-label="Instagram @parihotelandspa">

@@ -53,7 +53,7 @@ const { showImage = true, compact = false } = Astro.props;
           <li><span data-hi="चेक-इन">Check-in</span><span>{room.checkIn}</span></li>
           <li><span data-hi="चेक-आउट">Check-out</span><span>{room.checkOut}</span></li>
           <li><span data-hi="शामिल है">Included</span><span data-hi={room.amenitiesHi?.join(' · ')}>{room.amenities.join(' · ')}</span></li>
-          <li><span data-hi="ध्यान दें">Please note</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
+          <li><span data-hi="जानकारी">Good to know</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
         </ul>
       </div>
       )}

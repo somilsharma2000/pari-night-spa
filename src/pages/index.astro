@@ -113,7 +113,7 @@ const badgeFor = (name: string) =>
           <span class="hero-line" data-hi="प्रोफेशनल सेवा, पूरी प्राइवेसी">Professional care, complete privacy</span>
           <span class="hero-line" data-hi="आज रात आराम, बिना प्लान किए">Rest tonight, without planning it</span>
           <span class="hero-line" data-hi="मानसरोवर में पूरी रात खुला">Open all night in Mansarovar</span>
-          <span class="hero-line" data-hi="तय कीमत, मोल-भाव नहीं">Fixed prices, no bargaining</span>
+          <span class="hero-line" data-hi="तय कीमत, दिन-रात एक जैसी">Fixed prices, day and night</span>
         </p>
         <p class="hero-price">
           <span data-hi={`स्पा ${minSpaPrice ? inr(minSpaPrice) : ''} से`}>Spa from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span></span>
@@ -169,7 +169,7 @@ const badgeFor = (name: string) =>
           <span>Open 24 hours</span><i>✦</i><span>Spa from ₹999 · 60 min</span><i>✦</i>
           <span>AC room ₹1,499/night · tax included</span><i>✦</i><span>Female therapists</span><i>✦</i>
           <span>Mansarovar, Jaipur</span><i>✦</i><span>Free parking · Free Wi-Fi</span><i>✦</i>
-          <span>Fixed prices, no bargaining</span><i>✦</i><span>Direct booking, no middleman</span><i>✦</i>
+          <span>Fixed prices, day and night</span><i>✦</i><span>Direct booking, no middleman</span><i>✦</i>
         </span>
       ))}
     </div>
@@ -243,7 +243,7 @@ const badgeFor = (name: string) =>
         </p>
         <ul class="spec-list">
           <li><span data-hi="शामिल है">Included</span><span data-hi={room.amenitiesHi?.join(' · ')}>{room.amenities.join(' · ')}</span></li>
-          <li><span data-hi="ध्यान दें">Please note</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
+          <li><span data-hi="जानकारी">Good to know</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
         </ul>
         <div class="btn-row">
           <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span></a>
@@ -258,9 +258,9 @@ const badgeFor = (name: string) =>
     <div class="wrap">
       <div class="section-head-row">
         <div>
-          <h2 id="therapies-heading" class="section-title" data-hi="आराम। संतुलन। ताज़गी।">Relax. Restore. Rejuvenate.</h2>
-          <p class="lede" data-hi="हर सत्र 60 मिनट का है। बुकिंग हमारे जवाब के बाद तय होती है।">
-            Every session is 60 minutes. Booking is confirmed after our reply.
+          <h2 id="therapies-heading" class="section-title" data-hi="थेरेपी, कीमत के साथ">Therapies, with prices</h2>
+          <p class="lede" data-hi="हर सत्र 60 मिनट का है।">
+            Every session is 60 minutes.
           </p>
         </div>
         <a class="text-link" href={`${import.meta.env.BASE_URL}spa/`} data-hi="सारे ट्रीटमेंट देखें">View all therapies &rarr;</a>
@@ -308,8 +308,8 @@ const badgeFor = (name: string) =>
           </li>
         ))}
       </ul>
-      <p class="price-note" data-hi="जो कीमत लिखी है, काउंटर पर वही देनी है — ऊपर से कोई extra charge नहीं। दिन-रात एक ही तय कीमत, मोल-भाव नहीं।">The price written here is the amount you pay at the counter — nothing extra on top. Same fixed price day and night, no bargaining.</p>
-      <p class="combo-line"><span data-hi="रूम + स्पा दोनों चाहिए? दोनों अलग-अलग बुक होते हैं, इन्हीं कीमतों पर।">Want a room and a spa session? Both are booked separately, at these same prices.</span> <a class="text-link" href={comboWhatsapp} target="_blank" rel="noopener" data-hi="WhatsApp पर दोनों पूछें">Ask about both on WhatsApp &rarr;</a></p>
+      <p class="price-note" data-hi="जो कीमत लिखी है, काउंटर पर वही देनी है — ऊपर से कोई extra charge नहीं। दिन-रात एक ही तय कीमत।">The price written here is the amount you pay at the counter. Same fixed price, day and night.</p>
+      <p class="combo-line"><span data-hi="रूम + स्पा दोनों चाहिए? एक ही WhatsApp संदेश में दोनों बुक करें, इन्हीं कीमतों पर।">Want a room and a spa session? Book both in one WhatsApp message, at these same prices.</span> <a class="text-link" href={comboWhatsapp} target="_blank" rel="noopener" data-hi="WhatsApp पर दोनों पूछें">Ask about both on WhatsApp &rarr;</a></p>
     </div>
   </section>
 
@@ -352,10 +352,10 @@ const badgeFor = (name: string) =>
         <ul class="trust-grid why-list">
           <li>
             <strong data-hi="महिला थेरेपिस्ट ही">Female therapists only</strong>
-            <span data-hi="महिला ग्राहकों का भी स्वागत है। होम सर्विस नहीं है।">Female guests welcome too. No home service.</span>
+            <span data-hi="महिला ग्राहकों का स्वागत है।">Female guests welcome.</span>
           </li>
           <li>
-            <strong data-hi="तय कीमत, मोल-भाव नहीं">Fixed price, no bargaining</strong>
+            <strong data-hi="तय कीमत, साफ़ बात">Fixed price, plainly stated</strong>
             <span data-hi="जो लिखा है वही लगेगा।">What is written is what you pay.</span>
           </li>
           <li>
@@ -386,8 +386,8 @@ const badgeFor = (name: string) =>
     <div class="wrap booking-layout">
       <div>
         <h2 id="booking-heading" class="section-title" data-hi="एक संदेश में बुकिंग पूछिए">Ask in one message</h2>
-        <p class="lede" data-hi="सबसे तेज़ तरीका WhatsApp है। कॉल भी कर सकते हैं। या यह छोटा फ़ॉर्म भरिए — यह WhatsApp में enquiry तैयार कर देगा। यह enquiry है, पक्की बुकिंग नहीं; बुकिंग हमारे जवाब के बाद तय होती है।">
-          WhatsApp is the fastest way. You can also call. Or fill this short form — it prepares your enquiry in WhatsApp. This is an enquiry, not a confirmed booking; the booking is confirmed after our reply.
+        <p class="lede" data-hi="सबसे तेज़ तरीका WhatsApp है। कॉल भी कर सकते हैं। या यह छोटा फ़ॉर्म भरिए — यह WhatsApp में enquiry तैयार कर देगा। हमारे जवाब से बुकिंग तय होगी।">
+          WhatsApp is the fastest way. You can also call. Or fill this short form — it prepares your enquiry in WhatsApp. Our reply confirms your booking.
         </p>
         <ol class="steps booking-steps">
           <li><span class="step-num" aria-hidden="true">1</span><span data-hi="WhatsApp या कॉल पर समय बताइए">Tell us your time on WhatsApp or call</span></li>

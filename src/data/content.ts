@@ -109,10 +109,9 @@ const fallbackRoom: Room = {
   roomCount: 8,
   checkIn: '11 AM',
   checkOut: '11 AM',
-  amenities: ['Air conditioning', 'TV', 'Geyser', 'Free Wi-Fi', 'Free parking'],
+  amenities: ['Air conditioning', 'Free Wi-Fi', 'Free parking'],
   rules: [
     'Couples welcome with valid ID',
-    'Valid ID required at check-in',
     'Payment by cash, UPI or card',
   ],
   active: true,

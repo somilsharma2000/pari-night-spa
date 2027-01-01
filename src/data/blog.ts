@@ -80,7 +80,7 @@ export const articles: BlogArticle[] = [
     date: '2026-12-31',
     image: IMAGES.spaDetail,
     imageAlt: 'Illustrative AI image of spa towels, stones and frangipani flowers',
-    summary: 'What decides a massage price, and our fixed menu with no bargaining and no hidden charge.',
+    summary: 'What decides a massage price, and our fixed menu, stated plainly.',
     summaryHi: 'मसाज की कीमत किससे तय होती है, और हमारा तय मेनू।',
     intro:
       'Search for a spa in Mansarovar and you will see every kind of price: very low offers with conditions, high prices with a discount crossed out, and many places that show no price at all. For a customer, that creates one simple worry: what will I actually pay? This article explains what decides a massage price, and what our fixed menu is, so you can decide calmly.',
