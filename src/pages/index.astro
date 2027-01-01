@@ -195,7 +195,6 @@ const badgeFor = (name: string) =>
       <div class="feature-panels">
         <article class="feature-panel">
           <div class="feature-copy">
-            <p class="feature-kicker" data-hi="होटल">The Hotel</p>
             <h3 data-hi="आरामदायक AC रूम, पूरी रात">Comfortable AC rooms, all night</h3>
             <p data-hi={`AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। मुफ़्त पार्किंग और Wi-Fi, वैध ID के साथ कपल्स का स्वागत है।`}>
               AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Free parking and Wi-Fi, couples welcome with valid ID.
@@ -203,11 +202,10 @@ const badgeFor = (name: string) =>
             <p class="feature-price">{inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small></p>
             <a class="btn btn-gold" href={`${import.meta.env.BASE_URL}hotel/`}><span data-hi="रूम देखें">Explore Rooms</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
           </div>
-          <IllustrativeFigure class="feature-photo" src={IMAGES.roomDetail} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 860px) 100vw, 560px" />
+          <IllustrativeFigure class="feature-photo" src={IMAGES.roomDetail} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="AC room" labelHi="AC रूम" sizes="(max-width: 860px) 100vw, 560px" />
         </article>
         <article class="feature-panel">
           <div class="feature-copy">
-            <p class="feature-kicker" data-hi="स्पा">The Spa</p>
             <h3 data-hi="शरीर और मन, दोनों को आराम">Rest for body and mind</h3>
             <p data-hi={`${services.length} ट्रीटमेंट, हर एक 60 मिनट, महिला थेरेपिस्ट। तय कीमतें, दिन-रात एक जैसी।`}>
               {services.length} treatments, each 60 minutes, with female therapists. Fixed prices, the same day and night.
@@ -224,7 +222,7 @@ const badgeFor = (name: string) =>
   <!-- 4. Featured room: ONE verified room type only -->
   <section class="section-dark room-feature" aria-labelledby="room-heading" data-reveal>
     <div class="wrap room-feature-grid">
-      <IllustrativeFigure class="room-feature-photo" src={IMAGES.hotelRoomNight} alt="Illustrative AI image of a clean AC hotel room at night with warm lamp light" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 860px) 100vw, 620px" />
+      <IllustrativeFigure class="room-feature-photo" src={IMAGES.hotelRoomNight} alt="Illustrative AI image of a clean AC hotel room at night with warm lamp light" label="Room at night" labelHi="रात में रूम" sizes="(max-width: 860px) 100vw, 620px" />
       <div class="room-feature-copy">
         <h2 id="room-heading" class="section-title" data-hi={`मानसरोवर में AC रूम`}>AC rooms in Mansarovar</h2>
         <p class="hotel-price">
@@ -327,8 +325,8 @@ const badgeFor = (name: string) =>
       ) : (
         <div class="gallery-mosaic" data-lightbox>
           <IllustrativeFigure class="mosaic-wide" src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Treatment ambience" labelHi="ट्रीटमेंट का माहौल" sizes="(max-width: 760px) 100vw, 620px" />
-          <IllustrativeFigure class="mosaic-tall" src={IMAGES.targetProfessional} alt="Illustrative AI image of a calm premium spa lounge" label="Spa ambience" labelHi="स्पा का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
-          <IllustrativeFigure src={IMAGES.galleryRoomNight} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure class="mosaic-tall" src={IMAGES.targetProfessional} alt="Illustrative AI image of a calm premium spa lounge" label="Lounge ambience" labelHi="लाउंज का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
+          <IllustrativeFigure src={IMAGES.galleryRoomNight} alt="Illustrative AI image of a premium air-conditioned hotel room with warm lighting and ivory bedding" label="Stay ambience" labelHi="ठहरने का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
           <IllustrativeFigure class="mosaic-tall" src={IMAGES.towelsOils} alt="Illustrative AI image of folded ivory spa towels, amber aromatherapy oil bottles, orchid and a lit candle" label="Spa details" labelHi="स्पा की तैयारी" sizes="(max-width: 760px) 50vw, 300px" />
           <IllustrativeFigure src={IMAGES.reception} alt="Illustrative AI image of a warm reception lounge at night" label="Reception ambience" labelHi="रिसेप्शन का माहौल" sizes="(max-width: 760px) 50vw, 300px" />
           <IllustrativeFigure src={IMAGES.targetCouple} alt="Illustrative AI image of a premium hotel reception lounge" label="Check-in with ID" labelHi="ID से चेक-इन" sizes="(max-width: 760px) 100vw, 620px" />
