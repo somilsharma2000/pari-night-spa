@@ -13,6 +13,7 @@ import '../styles/global.css';
 // page afterwards. Other weights load normally.
 import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import type { Graph } from 'schema-dts';
 import { SITE, directionsUrl, generalWhatsappUrl, inr } from '../config/site';
 import { services, room, settings } from '../data/content';
 
@@ -75,7 +76,8 @@ const socialSameAs = [
 ];
 const spaPrices = services.map((s) => s.price);
 const spaPriceRange = spaPrices.length ? `${inr(Math.min(...spaPrices))}–${inr(Math.max(...spaPrices))}` : undefined;
-const schema = {
+// schema-dts (Apache-2.0) type guard: schema shape checked in editor/CI.
+const schema: Graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
