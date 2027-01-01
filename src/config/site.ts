@@ -98,14 +98,17 @@ export const IMAGES = {
   serviceAroma: `${import.meta.env.BASE_URL}images/ai/service-aroma.webp`,
 } as const;
 
-/** Hero slideshow (1 Jan 2027): 5 attractive professional scenes,
- * crossfade + slow Ken Burns. First slide preloads, rest lazy. */
+/** Hero slideshow (1 Jan 2027, therapy angles): therapy in action from
+ * three angles first (back, head, seated shoulder), then welcome and
+ * room. Modern open-hair therapist, short-sleeve fitted uniform,
+ * policy-safe. Faces sit well below the top edge so the header never
+ * cuts them. First slide preloads, rest lazy. */
 export const HERO_SLIDES = [
+  `${import.meta.env.BASE_URL}images/ai/hero-therapy-back.webp`,
+  `${import.meta.env.BASE_URL}images/ai/hero-therapy-head.webp`,
+  `${import.meta.env.BASE_URL}images/ai/hero-therapy-shoulder.webp`,
   `${import.meta.env.BASE_URL}images/ai/hero-slide-welcome.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-slide-therapy.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-slide-portrait.webp`,
   `${import.meta.env.BASE_URL}images/ai/hero-slide-room.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-cinematic.webp`,
 ] as const;
 
 /** Responsive srcset for the AI illustrative images (480/800/1200/1600w). */
