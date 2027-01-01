@@ -87,6 +87,9 @@ const schema = {
       address,
       openingHoursSpecification: openingHours,
       priceRange: spaPriceRange,
+      areaServed: 'Mansarovar, Jaipur',
+      currenciesAccepted: 'INR',
+      paymentAccepted: 'Cash, UPI, Card',
       image: `${siteRoot}/images/pari-hotel-and-spa-logo.jpg`,
       makesOffer: services.map((s) => ({
         '@type': 'Offer',
@@ -114,6 +117,9 @@ const schema = {
       checkoutTime: to24h(room.checkOut),
       numberOfRooms: room.roomCount,
       priceRange: inr(room.pricePerNight),
+      areaServed: 'Mansarovar, Jaipur',
+      currenciesAccepted: 'INR',
+      paymentAccepted: 'Cash, UPI, Card',
       amenityFeature: room.amenities.map((a) => ({
         '@type': 'LocationFeatureSpecification',
         name: a,

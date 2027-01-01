@@ -1477,3 +1477,35 @@ html{scroll-padding-bottom:84px}
   .page-head .btn-row{gap:10px}
   .page-head .btn-row .btn{font-size:13px;padding:10px 6px}
 }
+
+/* More premium 1 Jan 2027 (user order): restraint pass.
+   - Photo caption pills hataye (AI tell; disclosure footer/Terms mein hai)
+   - Marquee ticker band (local feel; trust strip wahi baat kehta hai)
+   - Section rhythm zyada saans, heading tracking tight, lede shaant
+   - Steps/trust card box kam, hairline editorial zyada
+   Photo/naam/price locked, kuch nahi badla. */
+.illus-label{display:none}
+.marquee{display:none}
+section{padding:64px 0}
+@media(min-width:861px){section{padding:104px 0}}
+h2,.section-title{letter-spacing:-.012em;line-height:1.1}
+.lede{font-size:17.5px;line-height:1.65;max-width:38em}
+.section-head-row{margin-bottom:20px}
+.trust-grid{gap:0;border-top:1px solid rgba(194,161,92,.35)}
+.trust-grid li{background:none;border:0;border-radius:0;border-bottom:1px solid rgba(243,234,217,.12);padding:22px 18px 22px 0}
+.trust-grid li:hover{transform:none}
+@media(min-width:861px){.trust-grid li{padding:26px 28px 26px 0}.trust-grid li+li{padding-left:28px;border-left:1px solid rgba(243,234,217,.12)}}
+.steps{gap:0}
+.steps li{display:flex;align-items:center;gap:16px;background:none;border:0;border-radius:0;border-top:1px solid rgba(124,90,26,.28);padding:18px 4px;font-size:16.5px;line-height:1.5}
+.steps li:last-child{border-bottom:1px solid rgba(124,90,26,.28)}
+.steps li:hover{transform:none}
+.step-num{flex:none;width:38px;height:38px;margin:0;font-family:var(--serif);font-size:19px;font-weight:600}
+.feature-panel{border-radius:20px}
+.therapy-card,.enquiry-form{border-radius:20px;box-shadow:0 18px 44px rgba(60,42,18,.08)}
+.gallery-mosaic .illus-figure,.gallery-mosaic .illus-figure img{border-radius:18px}
+.footer-legal{line-height:1.65}
+@media(prefers-reduced-motion:no-preference){
+  .hero-slide{transition:opacity 3.4s ease-in-out}
+}
+.section-ivory .steps li{background:none;border:0;border-radius:0;border-top:1px solid rgba(124,90,26,.28);box-shadow:none}
+.section-ivory .steps li:last-child{border-bottom:1px solid rgba(124,90,26,.28)}
