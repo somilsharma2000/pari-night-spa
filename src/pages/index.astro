@@ -28,6 +28,11 @@ const signatureNames = ['Normal Massage', 'Deep Tissue Massage', 'Aroma Therapy 
 const signature = signatureNames
   .map((name) => services.find((s) => s.name === name))
   .filter((s): s is NonNullable<typeof s> => Boolean(s));
+const faqSchema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.slice(0, 4).map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+}];
 const badgeFor = (name: string) =>
   name === 'Normal Massage'
     ? { en: 'Easy first visit', hi: 'पहली बार के लिए आसान' }
@@ -41,6 +46,7 @@ const badgeFor = (name: string) =>
   titleHi="स्पा और होटल, मानसरोवर जयपुर | 24 घंटे खुला | परी होटल एंड स्पा"
   description={`${minSpaPrice ? `Spa from ${inr(minSpaPrice)} (1 hour) and ` : ''}AC rooms at ${inr(room.pricePerNight)}/night, ${room.taxNote.toLowerCase()}, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/"
+  extraSchema={faqSchema}
 >
   <!-- 1. Cinematic hero. Image: IMAGES.heroNight (hero-cinematic.webp,
        subject right, copy space left, focal x=68% y=45%). -->
@@ -155,6 +161,13 @@ const badgeFor = (name: string) =>
     </div>
   </section>
 
+  <noscript>
+    <div class="wrap" style="padding:16px 20px">
+      <p><strong>Spa prices (1 hour each):</strong> {services.map((sv) => `${sv.name} ${inr(sv.price)}`).join(' · ')}</p>
+      <p><strong>AC room:</strong> {inr(room.pricePerNight)}/night, tax included. Open 24 hours, Mansarovar, Jaipur. Call or WhatsApp {SITE.phoneDisplay}.</p>
+    </div>
+  </noscript>
+
   {
     activeOffers.length > 0 && (
       <section class="offers section-ivory" aria-labelledby="offers-heading">
@@ -234,7 +247,7 @@ const badgeFor = (name: string) =>
   </section>
 
   <!-- 5. Signature therapies: 4 cards, verified prices -->
-  <section class="section-ivory" aria-labelledby="therapies-heading" data-reveal>
+  <section class="section-ivory" id="prices" aria-labelledby="therapies-heading" data-reveal>
     <div class="wrap">
       <div class="section-head-row">
         <div>
