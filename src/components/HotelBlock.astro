@@ -21,7 +21,7 @@ const { showImage = true, compact = false } = Astro.props;
         />
         )}
         <div class="hotel-copy">
-        <h2 id="hotel-heading" data-hi={`मानसरोवर में ${room.roomCount} AC रूम`}>{room.roomCount} AC rooms in Mansarovar</h2>
+        <h2 id="hotel-heading" data-hi={`मानसरोवर में AC रूम`}>AC rooms in Mansarovar</h2>
         <p class="hotel-price">
           {inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small>
         </p>
@@ -49,7 +49,7 @@ const { showImage = true, compact = false } = Astro.props;
       {!compact && (
       <div>
         <ul class="spec-list">
-          <li><span data-hi="रूम">Rooms</span><span data-hi={`${room.roomCount} AC रूम`}>{room.roomCount} AC rooms</span></li>
+          <li><span data-hi="रूम">Rooms</span><span data-hi={`AC रूम`}>AC rooms</span></li>
           <li><span data-hi="चेक-इन">Check-in</span><span>{room.checkIn}</span></li>
           <li><span data-hi="चेक-आउट">Check-out</span><span>{room.checkOut}</span></li>
           <li><span data-hi="शामिल है">Included</span><span data-hi={room.amenitiesHi?.join(' · ')}>{room.amenities.join(' · ')}</span></li>

@@ -24,7 +24,7 @@ export const GET: APIRoute = ({ site }) => {
 Address: ${SITE.addressLine}
 Phone / WhatsApp: ${SITE.phoneDisplay}
 Hours: Open 24 hours, every day
-${room ? `Rooms: ${room.roomCount} AC rooms, check-in ${room.checkIn}, check-out ${room.checkOut}, couples welcome with valid ID, free parking and Wi-Fi, payment by cash, UPI or card.` : ''}
+${room ? `Rooms: $AC rooms, check-in ${room.checkIn}, check-out ${room.checkOut}, couples welcome with valid ID, free parking and Wi-Fi, payment by cash, UPI or card.` : ''}
 
 Spa prices (60 minutes each):
 ${priceLines}

@@ -13,7 +13,7 @@ const roomWhatsapp = whatsappUrl(
 
 <BaseLayout
   title={`Hotel in Mansarovar, Jaipur | AC Room ${inr(room.pricePerNight)} | Pari Hotel and Spa`}
-  description={`${room.roomCount} AC rooms in Mansarovar, Jaipur at ${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}. Check-in ${room.checkIn}, check-out ${room.checkOut}. Free parking and Wi-Fi. Call ${SITE.phoneDisplay}.`}
+  description={`$AC rooms in Mansarovar, Jaipur at ${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}. Check-in ${room.checkIn}, check-out ${room.checkOut}. Free parking and Wi-Fi. Call ${SITE.phoneDisplay}.`}
   path="/hotel/"
 >
   <div class="wrap page-head">
@@ -21,8 +21,8 @@ const roomWhatsapp = whatsappUrl(
     <h1 data-hi="मानसरोवर, जयपुर में ठहरें">Stay in Mansarovar, Jaipur</h1>
     <hr class="rule" />
     <p class="page-price"><span class="price-num">{inr(room.pricePerNight)}</span> <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small></p>
-    <p class="lede" data-hi={`${room.roomCount} AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। 24 घंटे खुला।`}>
-      {room.roomCount} AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
+    <p class="lede" data-hi={`AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। 24 घंटे खुला।`}>
+      AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Open 24 hours.
     </p>
     <div class="btn-row">
       <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener">

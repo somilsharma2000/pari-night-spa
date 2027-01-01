@@ -204,8 +204,8 @@ const badgeFor = (name: string) =>
           <div class="feature-copy">
             <p class="feature-kicker" data-hi="होटल">The Hotel</p>
             <h3 data-hi="आरामदायक AC रूम, पूरी रात">Comfortable AC rooms, all night</h3>
-            <p data-hi={`${room.roomCount} AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। मुफ़्त पार्किंग और Wi-Fi, वैध ID के साथ कपल्स का स्वागत है।`}>
-              {room.roomCount} AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Free parking and Wi-Fi, couples welcome with valid ID.
+            <p data-hi={`AC रूम, चेक-इन ${room.checkIn}, चेक-आउट ${room.checkOut}। मुफ़्त पार्किंग और Wi-Fi, वैध ID के साथ कपल्स का स्वागत है।`}>
+              AC rooms, check-in {room.checkIn}, check-out {room.checkOut}. Free parking and Wi-Fi, couples welcome with valid ID.
             </p>
             <p class="feature-price">{inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small></p>
             <a class="btn btn-gold" href={`${import.meta.env.BASE_URL}hotel/`}><span data-hi="रूम देखें">Explore Rooms</span><span aria-hidden="true">&nbsp;&rarr;</span></a>
@@ -233,7 +233,7 @@ const badgeFor = (name: string) =>
     <div class="wrap room-feature-grid">
       <IllustrativeFigure class="room-feature-photo" src={IMAGES.hotelRoomNight} alt="Illustrative AI image of a clean AC hotel room at night with warm lamp light" label="Room ambience" labelHi="रूम का माहौल" sizes="(max-width: 860px) 100vw, 620px" />
       <div class="room-feature-copy">
-        <h2 id="room-heading" class="section-title" data-hi={`मानसरोवर में ${room.roomCount} AC रूम`}>{room.roomCount} AC rooms in Mansarovar</h2>
+        <h2 id="room-heading" class="section-title" data-hi={`मानसरोवर में AC रूम`}>AC rooms in Mansarovar</h2>
         <p class="hotel-price">
           {inr(room.pricePerNight)} <small data-hi={`प्रति रात, ${room.taxNoteHi}`}>per night, {room.taxNote.toLowerCase()}</small>
         </p>
