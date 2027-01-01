@@ -59,7 +59,7 @@ export const articles: BlogArticle[] = [
       { heading: 'Aroma massage, the calmest hour', body: ['Aroma uses gentle strokes with scented oil at a slower, quieter pace than Normal. People usually choose it when they want the calmest possible hour. If strong pressure puts you off, aroma is usually the most comfortable option.'] },
       { heading: 'Thai massage, stretching without oil', body: ['Thai massage combines rhythmic pressure with assisted stretching, and it is done without oil. Many guests describe it as feeling stretched and lighter afterwards. Choose it when your body feels stiff from sitting, driving or travel, and you prefer to stay in loose, comfortable clothing.'] },
       { heading: 'How to decide in 10 seconds', body: ['First visit or unsure: Normal. Specific tight spots and you like firm pressure: Deep Tissue. Stressed mind, want calm: Aroma. Stiff body, want stretching, no oil: Thai.'] },
-      { heading: 'Before you book', body: ['Massage is a relaxation service, not medical treatment. If you are pregnant, recovering from injury or surgery, have high blood pressure, a heart condition or a skin infection, please check with your doctor first and tell us before booking. At Pari Hotel and Spa, sessions are strictly professional, therapists are female, female guests are welcome, and prices are fixed with no bargaining. We are open 24 hours in Mansarovar, near Madhyam Marg.'] },
+      { heading: 'Before you book', body: ['Massage is a relaxation service, not medical treatment. If you are pregnant, recovering from injury or surgery, have high blood pressure, a heart condition or a skin infection, please check with your doctor first and tell us before booking. At Pari Hotel and Spa, sessions are strictly professional, therapists are female, female guests are welcome, and prices are fixed, day and night. We are open 24 hours in Mansarovar, near Madhyam Marg.'] },
     ],
     faqs: [
       { q: 'Can I change pressure during the session?', a: 'Yes. Just tell your therapist, lighter or firmer. Your comfort comes first.' },
@@ -76,7 +76,7 @@ export const articles: BlogArticle[] = [
     seoTitle: 'Spa Prices in Mansarovar, Jaipur: 1-Hour Menu',
     titleHi: 'मानसरोवर में स्पा की कीमत',
     description:
-      'Honest spa prices in Mansarovar, Jaipur. 1-hour massage from ₹999, fixed menu, no bargaining at Pari Hotel and Spa, open 24 hours.',
+      'Honest spa prices in Mansarovar, Jaipur. 1-hour massage from ₹999, fixed menu at Pari Hotel and Spa, open 24 hours.',
     date: '2026-12-31',
     image: IMAGES.spaDetail,
     imageAlt: 'Illustrative AI image of spa towels, stones and frangipani flowers',
@@ -99,7 +99,7 @@ export const articles: BlogArticle[] = [
     },
     sections: [
       { heading: 'What decides the price?', body: ['Four things matter most. First, time: a 30-minute session and a 60-minute session are different products. Second, type: a gentle relaxation massage and a firm deep-tissue or Thai session need different skill and effort. Third, place: rent, hygiene, laundry and trained staff cost money in a good location. Fourth, honesty: some prices look low because the real charge appears later. A fixed menu removes that game.'] },
-      { heading: 'Why fixed price helps you', body: ['When price is fixed, you choose by need, not by bargaining skill. You know the cost before you leave home. There is no awkward discussion at the counter, and no pressure to buy a package you did not ask for. For families and first-time guests, that clarity matters as much as the massage itself.'] },
+      { heading: 'Why fixed price helps you', body: ['When price is fixed, you choose by need, not by guesswork. You know the cost before you leave home. There is no awkward discussion at the counter, and no pressure to buy a package you did not ask for. For families and first-time guests, that clarity matters as much as the massage itself.'] },
       { heading: 'How to choose by budget', body: ['At ₹999, Normal, head-shoulder and foot sessions each give a full hour — pick by need: full body, neck-shoulders, or tired feet. If tight muscles need firm work, deep tissue at ₹1,999 is the step up. Aroma and Thai are premium choices for calm or stretching. Paying more is not always better. Paying for the right type is better.'] },
       { heading: 'What to check anywhere you book', body: ['Is the duration written clearly? Is the final price written, or only a discount percentage? Are therapists professional and is the place clean? Is the phone number the same on Google and the website? If any answer is unclear, call and ask before going. Pari Hotel and Spa is in Sector-4, Mansarovar, near Varun Path and Madhyam Marg, open 24 hours, with free parking and Wi-Fi. Sessions are strictly professional, female therapists only, and female guests are welcome.'] },
     ],
@@ -109,7 +109,7 @@ export const articles: BlogArticle[] = [
       { q: 'Can I book on WhatsApp?', a: 'Yes, message +91 7976942815 with service and time.' },
     ],
     hindiSummary:
-      'मानसरोवर में स्पा की कीमत अक्सर साफ़ नहीं होती। हमारा मेनू तय है, Normal ₹999 से Thai ₹3,499 तक, सब 1 घंटा। कोई मोल-भाव नहीं, कोई छुपा चार्ज नहीं। बुकिंग: 7976942815।',
+      'मानसरोवर में स्पा की कीमत अक्सर साफ़ नहीं होती। हमारा मेनू तय है, Normal ₹999 से Thai ₹3,499 तक, सब 1 घंटा। कोई छुपा चार्ज नहीं। बुकिंग: 7976942815।',
     related: 'which-massage-to-choose',
   },
   {
@@ -157,7 +157,7 @@ export const articles: BlogArticle[] = [
     summary: 'Neck and shoulders heavy, or feet tired? Pick the small session that fits your day.',
     summaryHi: 'गर्दन-कंधा भारी है या पैर थके हैं, सही छोटा सत्र चुनिए।',
     intro:
-      'Some days the whole body does not feel tired. Only the neck and shoulders feel heavy from a screen, or the feet ache from driving and standing. On those days, a focused session can be a better choice than a full-body massage. At Pari Hotel and Spa in Mansarovar, Jaipur, Head & Shoulder massage and Foot massage are each ₹999 for a full hour, with fixed prices and no bargaining.',
+      'Some days the whole body does not feel tired. Only the neck and shoulders feel heavy from a screen, or the feet ache from driving and standing. On those days, a focused session can be a better choice than a full-body massage. At Pari Hotel and Spa in Mansarovar, Jaipur, Head & Shoulder massage and Foot massage are each ₹999 for a full hour, with fixed prices, day and night.',
     sections: [
       { heading: 'Head and shoulder, for desk and screen days', body: ['Long hours at a laptop, a phone held to the ear, or a long drive with hands fixed on the steering wheel often leave the neck, shoulders and upper back feeling tight. A head and shoulder session focuses the full hour on that area, with pressure adjusted to your comfort. Many guests choose it after work, before going home.'] },
       { heading: 'Foot massage, for driving and standing days', body: ['Sales work, shop duty, delivery rounds, long drives and travel days load the feet and calves. A foot session works slowly on the feet and lower legs, and many people find it deeply relaxing. If your job keeps you standing, or you have driven into Jaipur and your legs feel heavy, this is usually the right small session.'] },
@@ -189,11 +189,11 @@ export const articles: BlogArticle[] = [
     intro:
       'Mansarovar is one of Jaipur\u2019s large residential areas, and many guests need a simple, clean room here: family visiting relatives, work in the western part of the city, or a late arrival when driving further does not make sense. Pari Hotel and Spa, in Sector-4 near Varun Path and Madhyam Marg, offers AC rooms at ₹1,499 per night, tax included, with the price written clearly before you book.',
     sections: [
-      { heading: 'What the room includes', body: ['Each room is air-conditioned with TV and geyser, and the stay includes free parking and free Wi-Fi. Payment is by cash, UPI or card. We keep the promise simple: a clean AC room, a fair fixed price, and no surprise charges at checkout. If you need anything specific, ask on call before booking and we will answer honestly.'] },
+      { heading: 'What the room includes', body: ['Each room is air-conditioned, and the stay includes free parking and free Wi-Fi. Payment is by cash, UPI or card. We keep the promise simple: a clean AC room, a fair fixed price, and no surprise charges at checkout. If you need anything specific, ask on call before booking and we will answer honestly.'] },
       { heading: 'Check-in, check-out and ID', body: ['Check-in and check-out are at 11 AM. Couples are welcome with valid government ID, as is standard practice for hotels. Please carry ID for all adult guests; it makes check-in quick and smooth. If you expect to arrive very late at night, call us in advance. We are open 24 hours, and a short call helps us keep your room ready.'] },
       { heading: 'Why stay in Mansarovar?', body: ['Staying near your work or family saves daily travel across the city. Mansarovar connects well to the rest of Jaipur, and being inside a residential area usually means quieter nights than a highway stop. Free on-site parking matters if you are driving your own car, which many of our guests are.'] },
       { heading: 'Spa and stay in one place', body: ['Because the spa is in the same building, many guests take a one-hour massage after a long drive and then sleep in the room. Normal massage starts at ₹999. There is no need to search for two places at night. Both prices are fixed and written on our website, so you know the full cost before you arrive.'] },
-      { heading: 'Before you book', body: ['Rooms are only 8, so on busy days a call or WhatsApp booking is strongly recommended. Tell us your date, arrival time and number of guests, and we will confirm availability honestly. If we are full, we will say so clearly rather than keep you waiting.'] },
+      { heading: 'Before you book', body: ['Rooms fill up on busy days, so a call or WhatsApp booking is strongly recommended. Tell us your date, arrival time and number of guests, and we will confirm availability honestly. If we are full, we will say so clearly rather than keep you waiting.'] },
     ],
     faqs: [
       { q: 'Is ₹1,499 the final price?', a: 'Yes, tax is included in the room price.' },
@@ -220,7 +220,7 @@ export const articles: BlogArticle[] = [
       'Jaipur does not always run on office hours. A train arrives late, a drive from another city ends after midnight, a night shift finishes when the body is tired but the mind is still awake. For those hours, Pari Hotel and Spa in Mansarovar stays open 24 hours: spa sessions and AC rooms, with fixed prices written on our website.',
     sections: [
       { heading: 'When a late-night hour helps', body: ['After long driving, the neck, shoulders and legs often feel heavy; a one-hour massage before sleep can help you unwind. After a night shift, a quiet session can mark the end of the working day. And if you reach Jaipur too late to continue travelling, an AC room at ₹1,499 for the night is safer than driving tired.'] },
-      { heading: 'How late-night booking works', body: ['Call or WhatsApp +91 7976942815 before you come. Tell us the service or room you need and your expected arrival time. We will confirm availability honestly and keep your hour or room ready. Prices at night are the same fixed prices as the day: Normal massage ₹999 for 1 hour, Head & Shoulder and Foot ₹999, Deep Tissue ₹1,999, Aroma ₹2,499, Thai ₹3,499, and AC rooms ₹1,499 per night tax included. No night surcharge games, no bargaining at 2 AM.'] },
+      { heading: 'How late-night booking works', body: ['Call or WhatsApp +91 7976942815 before you come. Tell us the service or room you need and your expected arrival time. We will confirm availability honestly and keep your hour or room ready. Prices at night are the same fixed prices as the day: Normal massage ₹999 for 1 hour, Head & Shoulder and Foot ₹999, Deep Tissue ₹1,999, Aroma ₹2,499, Thai ₹3,499, and AC rooms ₹1,499 per night tax included. Same fixed price at night, no surcharge.'] },
       { heading: 'Safety and professionalism', body: ['Night hours demand more clarity, not less. Our sessions are strictly professional at all hours, therapists are female, and female guests are welcome. The location is in Sector-4, Mansarovar, near Madhyam Marg, with free parking on site. For hotel stays, valid ID is required at check-in, as with any hotel.'] },
       { heading: 'A few honest notes', body: ['Rooms and therapists are limited, so a late-night walk-in without calling may mean a wait. Massage supports relaxation; it is not medical treatment, and if you are unwell, injured or pregnant, please check with a doctor first. If you feel too sleepy to drive, please do not drive. Call, rest, and continue in the morning.'] },
     ],

@@ -24,7 +24,7 @@ export const GET: APIRoute = ({ site }) => {
 Address: ${SITE.addressLine}
 Phone / WhatsApp: ${SITE.phoneDisplay}
 Hours: Open 24 hours, every day
-${room ? `Rooms: $AC rooms, check-in ${room.checkIn}, check-out ${room.checkOut}, couples welcome with valid ID, free parking and Wi-Fi, payment by cash, UPI or card.` : ''}
+${room ? `Rooms: AC rooms, check-in ${room.checkIn}, check-out ${room.checkOut}, couples welcome with valid ID, free parking and Wi-Fi, payment by cash, UPI or card.` : ''}
 
 Spa prices (60 minutes each):
 ${priceLines}
@@ -42,6 +42,10 @@ Images on the website are AI-generated illustrative images, not photographs of t
 - [FAQ](${root}/faq/): Common questions with direct answers
 - [Contact](${root}/contact/): Phone, WhatsApp, address, directions
 - [Blog](${root}/blog/): Guides on choosing a massage and spa prices in Mansarovar, Jaipur
+- [Which massage to choose](${root}/blog/which-massage-to-choose/): Normal vs deep tissue vs aroma vs Thai, prices from ₹999
+- [Spa price in Mansarovar](${root}/blog/spa-price-mansarovar-jaipur/): Fixed 1-hour menu ₹999-₹3,499
+- [First spa visit guide](${root}/blog/first-spa-visit-guide/): What to expect, wear and ask
+- [24 hours spa and hotel](${root}/blog/24-hours-spa-hotel-jaipur/): Late-night booking, same fixed night prices
 
 ## Optional
 
