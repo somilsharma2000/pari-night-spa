@@ -1,34 +1,45 @@
 ---
-import { IMAGES } from '../config/site';
-import IllustrativeFigure from './IllustrativeFigure.astro';
-// GBP trust module: no hard-coded rating/count and no star visual
-// until owner verifies the live rating against the Google profile.
-// Five stars without a verified score is a soft fake claim (audit P0).
+// Google reviews module, human-eye redesign 1 Jan 2027.
+// Sach: live Google reviews site par dikhana Google Places/GBP API
+// bina possible nahi hai, aur fake review/rating kabhi nahi lagega.
+// Band Google listing card jaisa dikhta hai — naam, area,
+// "Google Reviews" — dono button seedha Google par le jate hain.
 const readReviewsUrl = 'https://share.google/vkpNVIpFayRIZVwRJ';
 const writeReviewUrl = 'https://g.page/r/CeIId-W6edmUEBM/review';
 ---
 
 <section class="review-band" aria-labelledby="review-heading">
   <div class="wrap review-band-inner">
-    <IllustrativeFigure class="review-photo" src={IMAGES.spaRoom} alt="Illustrative AI image of a calm spa treatment room with warm light" label="Treatment ambience" labelHi="ट्रीटमेंट का माहौल" sizes="(max-width: 760px) 100vw, 420px" />
     <div class="review-copy">
       <h2 id="review-heading" data-hi="मेहमान Google पर क्या कहते हैं, खुद पढ़िए">Read what guests say on Google</h2>
-      <p data-hi="रेटिंग और रिव्यू सीधे Google पर हैं — हम यहाँ कोई नंबर नहीं लिखते, खुद देखकर तय कीजिए। आ चुके हैं? अपना सच्चा अनुभव लिखिए।">
-        The rating and reviews live on Google itself — we print no number here, see it and decide. Visited us? Write your honest experience.
+      <p data-hi="रिव्यू सीधे Google पर live हैं — हम यहाँ कोई नंबर या रिव्यू नहीं लिखते। खुद पढ़कर तय कीजिए। आ चुके हैं? अपना सच्चा अनुभव लिखिए।">
+        Reviews are live on Google itself — we print no rating or review here. Read them and decide. Visited us? Write your honest experience.
       </p>
     </div>
-    <div class="review-actions">
-      <a class="btn btn-gold" href={readReviewsUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू पढ़ें">Read reviews on Google</a>
-      <a class="btn btn-outline" href={writeReviewUrl} target="_blank" rel="noopener" data-hi="अपना रिव्यू लिखें">Write a review</a>
+    <div class="google-card">
+      <div class="google-card-head">
+        <span class="google-g" aria-hidden="true"><span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span></span>
+        <span class="google-card-tag" data-hi="Google रिव्यू">Google Reviews</span>
+      </div>
+      <p class="google-card-name">Pari Hotel and Spa</p>
+      <p class="google-card-area" data-hi="मानसरोवर, जयपुर · 24 घंटे खुला">Mansarovar, Jaipur · Open 24 hours</p>
+      <div class="review-actions">
+        <a class="btn btn-gold" href={readReviewsUrl} target="_blank" rel="noopener" data-hi="Google पर रिव्यू पढ़ें">Read reviews on Google</a>
+        <a class="btn btn-outline btn-outline-ivory" href={writeReviewUrl} target="_blank" rel="noopener" data-hi="अपना रिव्यू लिखें">Write a review</a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .review-actions { display: flex; flex-direction: column; gap: 12px; }
-  .review-actions .btn { justify-content: center; text-align: center; }
-  @media (max-width: 860px) {
-    .review-actions { flex-direction: row; flex-wrap: wrap; }
-    .review-actions .btn { flex: 1 1 160px; }
-  }
+  .google-card { background:#fff; color:#1f1f1f; border-radius:16px; padding:22px; box-shadow:0 18px 44px rgba(0,0,0,.45); max-width:460px; width:100%; }
+  .google-card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  .google-g { font-family:Arial,sans-serif; font-size:22px; font-weight:600; letter-spacing:-.5px; }
+  .g-blue{color:#4285f4}.g-red{color:#ea4335}.g-yellow{color:#fbbc05}.g-green{color:#34a853}
+  .google-card-tag { font-size:12px; font-weight:600; color:#5f6368; border:1px solid #dadce0; border-radius:999px; padding:4px 10px; }
+  .google-card-name { font-size:20px; font-weight:600; margin:0 0 2px; color:#1f1f1f; }
+  .google-card-area { font-size:14px; color:#5f6368; margin:0 0 16px; }
+  .review-actions { display:flex; flex-direction:column; gap:10px; }
+  .review-actions .btn { justify-content:center; text-align:center; }
+  @media (max-width:860px){ .review-actions{flex-direction:row;flex-wrap:wrap} .review-actions .btn{flex:1 1 150px} }
 </style>
