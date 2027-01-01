@@ -1441,3 +1441,30 @@ html{scroll-padding-bottom:84px}
   .hero-slide.is-active{animation:kenburns-top 14s ease-out both}
   @keyframes kenburns-top{from{transform:scale(1.03)}to{transform:scale(1)}}
 }
+
+/* All-pages header/button audit 1 Jan 2027 (user screenshot hotel
+   page: header blur/overlap naam ke upar, buttons sirf hero fix
+   hue). Root causes: header scroll par shrink hota tha (logo
+   54->44 transition) jisse naam/content overlap jaisa lagta tha;
+   button heights 44-68px har page alag; Call button mein
+   gap+nbsp se "Call    7976942815" bada faasla. Fix har page
+   ek system: header solid, fixed height, no shrink; button
+   ek height 52px, header 46px. */
+.site-header{background:#100c08;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:100;box-shadow:0 1px 0 rgba(201,168,106,.35),0 10px 28px rgba(0,0,0,.45)}
+.header-shrunk .brand img{width:54px;height:54px}
+@media(max-width:1199px){.header-shrunk .brand img{width:44px;height:44px}}
+.brand img{transition:none}
+.brand-name,.brand-name-short,.brand-sub{overflow:hidden;text-overflow:ellipsis}
+.btn,.menu-book,.footer-chip,.enquiry-submit,.closing-actions .btn{min-height:52px;padding:12px 24px;gap:7px}
+.header-inner .btn{min-height:46px;padding:10px 20px}
+.header-actions .header-extra{padding:10px}
+@media(min-width:1200px){.header-actions .header-extra{padding:10px 20px}}
+.menu-book{min-height:48px}
+.footer-chip{min-height:48px}
+.phone-num{white-space:nowrap;letter-spacing:.01em}
+@media(max-width:760px){
+  .btn-row .btn{font-size:13.5px;padding:10px 8px;line-height:1.25}
+  .hero-actions .btn{min-height:54px}
+}
+.btn-outline,.btn-gold{gap:5px}
+@media(max-width:760px){.closing-actions .btn{font-size:13.5px;padding:10px 8px}}
