@@ -1344,3 +1344,12 @@ html{scroll-padding-bottom:84px}
   .hero-actions .btn{white-space:nowrap;font-size:15px;padding:14px 10px}
   .header-inner .btn{white-space:nowrap}
 }
+
+/* Taste-skill audit fixes 1 Jan 2027: one dominant hero headline,
+   rotating psychological lines demoted to subline; eyebrow labels
+   removed site-wide (headings carry the section); duplicate
+   Stay+Spa price banner removed, combo ask kept as one line. */
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35;color:#e6cf9e;margin:0 0 14px;min-height:1.35em}
+@media(min-width:861px){.hero-sub{font-size:26px}}
+.combo-line{margin:14px 0 0;color:var(--ivory-soft);font-size:15px;font-weight:600}
+.combo-line .text-link{white-space:nowrap}
