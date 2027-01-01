@@ -1509,3 +1509,7 @@ h2,.section-title{letter-spacing:-.012em;line-height:1.1}
 }
 .section-ivory .steps li{background:none;border:0;border-radius:0;border-top:1px solid rgba(124,90,26,.28);box-shadow:none}
 .section-ivory .steps li:last-child{border-bottom:1px solid rgba(124,90,26,.28)}
+
+/* Open-now live indicator 1 Jan 2027: 24x7 truth, green dot, no fake urgency */
+.open-now{display:inline-flex;align-items:center;gap:8px}
+.open-dot{width:9px;height:9px;border-radius:50%;background:#2e9e5b;flex:none;box-shadow:0 0 0 3px rgba(46,158,91,.18)}

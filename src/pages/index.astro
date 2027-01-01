@@ -38,6 +38,7 @@ const badgeFor = (name: string) =>
 
 <BaseLayout
   title="Spa and Hotel, Mansarovar Jaipur | 24 Hours | Pari Hotel and Spa"
+  titleHi="स्पा और होटल, मानसरोवर जयपुर | 24 घंटे खुला | परी होटल एंड स्पा"
   description={`${minSpaPrice ? `Spa from ${inr(minSpaPrice)} (1 hour) and ` : ''}AC rooms at ${inr(room.pricePerNight)}/night, ${room.taxNote.toLowerCase()}, in Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay}.`}
   path="/"
 >
@@ -132,7 +133,7 @@ const badgeFor = (name: string) =>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-          <span data-hi="24 घंटे खुला">Open 24 hours</span>
+          <span class="open-now"><i class="open-dot" aria-hidden="true"></i><span data-hi="अभी खुला है · 24 घंटे">Open now · 24 hours</span></span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20c-4 0-7-2.5-8-6 2.5.3 4.5 1.4 6 3-1-3-.5-6.5 2-9 2.5 2.5 3 6 2 9 1.5-1.6 3.5-2.7 6-3-1 3.5-4 6-8 6z"/></svg>
@@ -153,20 +154,6 @@ const badgeFor = (name: string) =>
       </ul>
     </div>
   </section>
-
-  <!-- Marquee trust band: verified facts, slow scroll, pause on hover -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      {[0, 1].map(() => (
-        <span class="marquee-chunk">
-          <span>Open 24 hours</span><i>✦</i><span>Spa from ₹999 · 60 min</span><i>✦</i>
-          <span>AC room ₹1,499/night · tax included</span><i>✦</i><span>Female therapists</span><i>✦</i>
-          <span>Mansarovar, Jaipur</span><i>✦</i><span>Free parking · Free Wi-Fi</span><i>✦</i>
-          <span>Fixed prices, day and night</span><i>✦</i><span>Direct booking, no middleman</span><i>✦</i>
-        </span>
-      ))}
-    </div>
-  </div>
 
   {
     activeOffers.length > 0 && (

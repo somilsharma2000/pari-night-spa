@@ -9,6 +9,7 @@ import { SITE, directionsUrl, generalWhatsappUrl, IMAGES } from '../config/site'
 
 <BaseLayout
   title="Contact & Directions | Pari Hotel and Spa, Mansarovar, Jaipur"
+  titleHi="संपर्क और रास्ता | परी होटल एंड स्पा, मानसरोवर, जयपुर"
   description={`${SITE.name}, Sector-4, Mansarovar, Jaipur. Open 24 hours. Call or WhatsApp ${SITE.phoneDisplay} for spa and room booking.`}
   path="/contact/"
 >
@@ -51,7 +52,7 @@ Call or WhatsApp to book. Booking is confirmed after our reply.
             </li>
             <li>
               <span class="label" data-hi="समय">Hours</span>
-              <span data-hi="24 घंटे खुला, हर दिन">Open 24 hours, every day</span>
+              <span class="open-now"><i class="open-dot" aria-hidden="true"></i><span data-hi="अभी खुला है · 24 घंटे, हर दिन">Open now · 24 hours, every day</span></span>
             </li>
             <li>
               <span class="label" data-hi="पार्किंग">Parking</span>

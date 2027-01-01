@@ -18,6 +18,7 @@ import { services, room, settings } from '../data/content';
 
 interface Props {
   title: string;
+  titleHi?: string;
   description: string;
   path: string;
   /**
@@ -30,7 +31,7 @@ interface Props {
   extraSchema?: object[];
   ogType?: string;
 }
-const { title, description, path, noindex = false, extraSchema = [], ogType = 'website' } = Astro.props;
+const { title, titleHi, description, path, noindex = false, extraSchema = [], ogType = 'website' } = Astro.props;
 // Preview deploys set SITE_NOINDEX=1 so the github.io preview can
 // never be indexed as the real site; domain deploy leaves it unset.
 const siteNoindex = process.env.SITE_NOINDEX === '1';
@@ -155,7 +156,7 @@ const schema = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0908" />
-    <title>{title}</title>
+    <title data-title-hi={titleHi}>{title}</title>
     {path === '/' && <link rel="preload" as="image" href={`${import.meta.env.BASE_URL}images/ai/ambience-spa-room-1200.webp`} imagesrcset={`${import.meta.env.BASE_URL}images/ai/ambience-spa-room-480.webp 480w, ${import.meta.env.BASE_URL}images/ai/ambience-spa-room-800.webp 800w, ${import.meta.env.BASE_URL}images/ai/ambience-spa-room-1200.webp 1200w, ${import.meta.env.BASE_URL}images/ai/ambience-spa-room.webp 1600w`} imagesizes="100vw" fetchpriority="high" />}
     <link rel="preload" as="font" type="font/woff2" href={cormorant500} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={inter400} crossorigin />
@@ -337,6 +338,8 @@ const schema = {
           document.querySelectorAll('[data-lang-toggle]').forEach(function (b) {
             b.setAttribute('aria-pressed', lang === 'hi' ? 'true' : 'false');
           });
+          var t = document.querySelector('title[data-title-hi]');
+          if (t) { if (t.dataset.en === undefined) t.dataset.en = t.textContent; t.textContent = lang === 'hi' && t.dataset.titleHi ? t.dataset.titleHi : t.dataset.en; }
           document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
         }
         var saved = null;

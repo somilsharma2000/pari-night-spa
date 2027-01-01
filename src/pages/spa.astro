@@ -9,6 +9,7 @@ import { services, faqs, minSpaPrice, room } from '../data/content';
 
 <BaseLayout
   title={`Spa in Mansarovar, Jaipur${minSpaPrice ? ` | From ${inr(minSpaPrice)}` : ''}, 24 Hours | Pari Hotel and Spa`}
+  titleHi={`मानसरोवर जयपुर में स्पा${minSpaPrice ? ` | ${inr(minSpaPrice)} से` : ''}, 24 घंटे खुला | परी होटल एंड स्पा`}
   description={`Spa price list in Mansarovar, Jaipur: ${services.length} treatments, each 1 hour${minSpaPrice ? `, from ${inr(minSpaPrice)}` : ''}. Open 24 hours. WhatsApp ${SITE.phoneDisplay} to book.`}
   path="/spa/"
 >
