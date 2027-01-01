@@ -9,10 +9,37 @@
   <body>
     <!-- Sveltia CMS, version PINNED (update deliberately, test login
          after updating). Reads public/admin/config.yml (Decap format).
-         Login: GitHub fine-grained token sign-in, no OAuth proxy needed.
-         Exact owner test steps: README.md, "Admin login".
+         Login: sirf token (auth_methods: [token] in config.yml) — ek
+         hi button, OAuth wala toota button hata diya. Aasan Hindi
+         steps: ../admin-guide/ (public/admin-guide/index.html).
+         Login zaroori hai: bina login koi bhi website badal dega.
          If unpkg is down, /admin will not load; the public website is
          unaffected. -->
+    <a id="pari-guide-link" href="../admin-guide/"
+       style="position:fixed;right:14px;bottom:14px;z-index:999999;
+              background:#171310;color:#c2a15c;border:1px solid rgba(194,161,92,.55);
+              border-radius:999px;padding:11px 16px;font:600 14px system-ui,sans-serif;
+              text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45)">
+      Login Samajh Nahi Aaya? Hindi Guide
+    </a>
     <script src="https://unpkg.com/@sveltia/cms@5.27.1/dist/sveltia-cms.js"></script>
+    <script>
+      // CMS apna UI body mein banata hai; guide link gayab ho jaye to
+      // wapas laga do, taaki login par atka aadmi Hindi steps pa sake.
+      setInterval(function () {
+        if (!document.getElementById('pari-guide-link')) {
+          var a = document.createElement('a');
+          a.id = 'pari-guide-link';
+          a.href = '../admin-guide/';
+          a.textContent = 'Login Samajh Nahi Aaya? Hindi Guide';
+          a.style.cssText =
+            'position:fixed;right:14px;bottom:14px;z-index:999999;' +
+            'background:#171310;color:#c2a15c;border:1px solid rgba(194,161,92,.55);' +
+            'border-radius:999px;padding:11px 16px;font:600 14px system-ui,sans-serif;' +
+            'text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+          document.body.appendChild(a);
+        }
+      }, 2000);
+    </script>
   </body>
 </html>

@@ -88,9 +88,14 @@ buttons are visible and tappable from the first second.
 `/admin` uses Sveltia CMS (pinned 5.27.1) reading
 `public/admin/config.yml`, repo `somilsharma2000/pari-night-spa`.
 Login is **GitHub fine-grained token sign-in** inside Sveltia — no
-OAuth proxy, no Netlify Identity. Login has NOT been verified yet;
-the owner test below is the gate. Never paste the token in chat,
-WhatsApp or email.
+OAuth proxy, no Netlify Identity. `auth_methods: [token]` in
+config.yml removes the non-working "Sign In with GitHub" button, so
+the login screen has ONE button. Owner-facing easy Hindi steps live
+at `/admin-guide/` (`public/admin-guide/index.html`, noindex) with a
+prefilled token-creation link; the admin page links to it. Login
+itself is NOT removed on purpose: without it anyone could change
+prices/photos. Login has NOT been verified yet; the owner test below
+is the gate. Never paste the token in chat, WhatsApp or email.
 
 **Exact owner test steps (5 minutes, laptop):**
 

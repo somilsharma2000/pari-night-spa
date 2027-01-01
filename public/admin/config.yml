@@ -7,6 +7,11 @@ backend:
   name: github
   repo: somilsharma2000/pari-night-spa
   branch: main
+  # Sirf token login. OAuth server nahi hai, isliye "Sign In with
+  # GitHub" button hata diya — wo button kaam hi nahi karta tha aur
+  # confuse karta tha. Ab login screen par EK hi button hai.
+  # Aasan Hindi steps: /admin-guide/ page.
+  auth_methods: [token]
 
 # Uploaded photos land in the repo and are served from the site.
 media_folder: public/images/uploads
