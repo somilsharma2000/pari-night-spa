@@ -1355,3 +1355,53 @@ html{scroll-padding-bottom:84px}
 @media(min-width:861px){.hero-sub{font-size:26px}}
 .combo-line{margin:14px 0 0;color:var(--ivory-soft);font-size:15px;font-weight:600}
 .combo-line .text-link{white-space:nowrap}
+
+/* 1 Jan 2027 header + hero fix (user correction): logo left, nav
+   center, Call/WhatsApp right corner. Root cause was a later
+   .header-call{margin-left:0} override that glued Call next to the
+   brand name on phone/tablet. Grid columns keep the three zones
+   apart at every width. */
+.header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+.brand{justify-self:start}
+.header-actions{display:flex;align-items:center;gap:10px;justify-self:end;margin-left:auto}
+.header-actions .btn{white-space:nowrap}
+.header-call{margin-left:0}
+/* Phone/tablet: WhatsApp icon button + Call pill, both right corner */
+.header-extra{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:12px}
+.header-wa-label{display:none}
+@media(max-width:640px){
+  .header-extra{min-width:44px;min-height:44px;padding:10px}
+  .header-call{min-height:44px;padding:10px 18px}
+  .header-actions{gap:8px}
+}
+@media(min-width:1200px){
+  .header-inner{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .main-nav{display:flex;margin:0;justify-self:center}
+  .header-call{display:inline-flex}
+  .header-extra{padding:12px 22px}
+  .header-wa-label{display:inline}
+  .header-actions .btn{min-height:48px}
+}
+
+/* Hero premium polish: calmer type, readable over photo, price
+   separated by a fine gold rule, buttons grounded with soft shadow */
+.hero-full h1{letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero-sub{text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.hero-full .hero-price{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.hero-full .hero-price::before{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+.hero-price-sep{color:var(--gold)}
+.hero-actions .btn{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+@media(min-width:861px){
+  .hero-full h1{font-size:64px;line-height:1.04}
+  .hero-full .hero-copy{max-width:600px}
+}
+/* header/hero fix refinement: icon-only WA width, brand never clips,
+   hero price stays one line on phone */
+.header-actions .header-extra{padding:12px}
+@media(max-width:640px){
+  .header-actions .header-extra{padding:10px}
+  .brand-name-short{font-size:15.5px}
+  .hero-full .hero-price{font-size:15.5px;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+  .hero-full .hero-price::before{width:22px}
+}
+@media(min-width:1200px){.header-actions .header-extra{padding:12px 22px}}
