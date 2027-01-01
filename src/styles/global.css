@@ -1354,6 +1354,9 @@ html{scroll-padding-bottom:84px}
 .hero-sub{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35;color:#e6cf9e;margin:0 0 14px;min-height:1.35em}
 @media(min-width:861px){.hero-sub{font-size:26px}}
 .combo-line{margin:14px 0 0;color:var(--ivory-soft);font-size:15px;font-weight:600}
+/* Launch QA 2 Jan 2027: hotel block is dark, ivory-soft brown text
+   failed contrast there (axe serious). Light text on dark block. */
+.hotel-block .combo-line{color:#e8dcc6}
 .combo-line .text-link{white-space:nowrap}
 
 /* 1 Jan 2027 header + hero fix (user correction): logo left, nav
