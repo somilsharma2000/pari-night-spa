@@ -19,15 +19,47 @@ interface Props {
 }
 const { service } = Astro.props;
 const related = services.filter((s) => s.name !== service.name).slice(0, 3);
+// SEO/AIO polish 1 Jan 2027: short title (was 71-86 chars, cut in
+// Google results) + Service/BreadcrumbList schema with verified
+// price only. No rating, no geo - proof pending, see SEO report.
+const origin = (Astro.site ?? new URL(SITE.domain)).origin;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = `${origin}${basePath}/therapies/${serviceSlug(service.name)}/`;
+const extraSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    provider: { '@type': 'DaySpa', name: SITE.name, telephone: SITE.phoneDisplay },
+    areaServed: 'Mansarovar, Jaipur',
+    offers: {
+      '@type': 'Offer',
+      price: service.price,
+      priceCurrency: 'INR',
+      url: pageUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}${basePath}/` },
+      { '@type': 'ListItem', position: 2, name: 'Spa', item: `${origin}${basePath}/spa/` },
+      { '@type': 'ListItem', position: 3, name: service.name, item: pageUrl },
+    ],
+  },
+];
 const bookWhatsapp = whatsappUrl(
   `Hello ${SITE.name}, I want to book ${service.name} (${service.durationMinutes} minutes, ${inr(service.price)}). Please confirm availability. My preferred time is: `,
 );
 ---
 
 <BaseLayout
-  title={`${service.name} in Mansarovar, Jaipur | ${inr(service.price)} / ${service.durationMinutes} min | Pari Hotel and Spa`}
+  title={`${service.name}, Mansarovar | ${inr(service.price)}/${service.durationMinutes} min | Pari Hotel and Spa`}
   description={`${service.name} at ${SITE.name}, Mansarovar, Jaipur: ${inr(service.price)} for ${service.durationMinutes} minutes, fixed price, open 24 hours. WhatsApp or call ${SITE.phoneDisplay} to book.`}
   path={`/therapies/${serviceSlug(service.name)}/`}
+  extraSchema={extraSchema}
 >
   <div class="wrap page-head">
     <p class="breadcrumb">

@@ -46,6 +46,8 @@ Images on the website are AI-generated illustrative images, not photographs of t
 - [Spa price in Mansarovar](${root}/blog/spa-price-mansarovar-jaipur/): Fixed 1-hour menu ₹999-₹3,499
 - [First spa visit guide](${root}/blog/first-spa-visit-guide/): What to expect, wear and ask
 - [24 hours spa and hotel](${root}/blog/24-hours-spa-hotel-jaipur/): Late-night booking, same fixed night prices
+- [Head, shoulder and foot massage](${root}/blog/head-shoulder-foot-massage/): Desk-work and tired-feet guide, ₹999 each
+- [Hotel room in Mansarovar](${root}/blog/hotel-room-mansarovar-jaipur/): AC room ₹1,499/night tax included, 11 AM check-in
 
 ## Optional
 

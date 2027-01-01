@@ -1468,3 +1468,12 @@ html{scroll-padding-bottom:84px}
 }
 .btn-outline,.btn-gold{gap:5px}
 @media(max-width:760px){.closing-actions .btn{font-size:13.5px;padding:10px 8px}}
+
+/* Final polish 1 Jan 2027: page-head WhatsApp/Call pair ek line
+   mein, barabar height. Label chhota kiya ("Book on WhatsApp"),
+   phir bhi icon+padding se text do line mein tut raha tha. */
+.page-head .btn-row .btn{white-space:nowrap}
+@media(max-width:480px){
+  .page-head .btn-row{gap:10px}
+  .page-head .btn-row .btn{font-size:13px;padding:10px 6px}
+}

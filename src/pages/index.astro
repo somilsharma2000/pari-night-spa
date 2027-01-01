@@ -78,9 +78,20 @@ const badgeFor = (name: string) =>
           // Premium restraint (user correction 1 Jan 2027): very slow
           // cinematic crossfade, no black dip, no dots, no rotating
           // text - the slideshow feel is what read as local.
-          slides[i].classList.remove('is-active');
-          i = (i + 1) % slides.length;
-          slides[i].classList.add('is-active');
+          // Final polish 1 Jan 2027: swap only after the next photo
+          // has actually loaded, so a slow network never shows a
+          // black hero between slides.
+          var n = (i + 1) % slides.length;
+          var img = slides[n];
+          function swap() {
+            slides[i].classList.remove('is-active');
+            i = n;
+            slides[i].classList.add('is-active');
+          }
+          if (img.complete && img.naturalWidth > 0) { swap(); return; }
+          img.loading = 'eager';
+          img.addEventListener('load', swap, { once: true });
+          img.addEventListener('error', swap, { once: true });
         }
         function start() { if (!timer) timer = setInterval(next, 12000); }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -94,7 +105,7 @@ const badgeFor = (name: string) =>
     <div class="hero-inner">
       <div class="hero-copy">
         <h1 id="hero-heading" data-hi="थके हुए आइए, हल्के होकर जाइए">Walk in tired. Walk out light.</h1>
-        <p class="hero-sub" aria-hidden="true">
+        <p class="hero-sub">
           <span class="hero-line is-active" data-hi="एक शांत घंटा, पूरे दिन की थकान दूर">One quiet hour can reset your whole day</span>
         </p>
         <p class="hero-price">
@@ -228,7 +239,7 @@ const badgeFor = (name: string) =>
           <li><span data-hi="जानकारी">Good to know</span><span data-hi={room.rulesHi?.join(' · ')}>{room.rules.join(' · ')}</span></li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="WhatsApp पर रूम बुक करें">Book a room on WhatsApp</span></a>
+          <a class="btn btn-wa" href={roomWhatsapp} target="_blank" rel="noopener"><span data-hi="WhatsApp पर बुक करें">Book on WhatsApp</span></a>
           <a class="btn btn-outline" href={`${import.meta.env.BASE_URL}hotel/`} data-hi="रूम की पूरी जानकारी">Full room details</a>
         </div>
       </div>
