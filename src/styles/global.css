@@ -1405,3 +1405,20 @@ html{scroll-padding-bottom:84px}
   .hero-full .hero-price::before{width:22px}
 }
 @media(min-width:1200px){.header-actions .header-extra{padding:12px 22px}}
+
+/* Hero premium feel 1 Jan 2027 (user correction): slideshow read as
+   local. Premium restraint - very slow 2.8s cinematic crossfade every
+   12s, no dots, one static subline, subtler Ken Burns, more air. */
+.hero-slide{transition:opacity 2.8s ease-in-out}
+.hero-dots{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .hero-slide.is-active{animation:kenburns-premium 14s ease-out both}
+  @keyframes kenburns-premium{from{transform:scale(1.045)}to{transform:scale(1)}}
+}
+.hero-full h1{font-size:40px}
+.hero-sub{font-size:19px}
+@media(min-width:861px){
+  .hero-full h1{font-size:58px;line-height:1.06}
+  .hero-sub{font-size:23px}
+  .hero-inner{padding:88px 40px 104px}
+}

@@ -67,36 +67,22 @@ const badgeFor = (name: string) =>
         </picture>
       ))}
     </div>
-    <div class="hero-dots" aria-hidden="true">
-      {HERO_SLIDES.map((_, i) => <span class={`hero-dot${i === 0 ? ' is-active' : ''}`}></span>)}
-    </div>
     <script is:inline>
       (function () {
         var slides = document.querySelectorAll('.hero-slide');
-        var dots = document.querySelectorAll('.hero-dot');
         if (slides.length < 2) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var i = 0, timer = null;
-        var busy = false;
+        
         function next() {
-          if (busy) return;
-          busy = true;
-          var lines = document.querySelectorAll('.hero-line');
-          // Fade OUT fully first, then fade the next slide in:
-          // no moment where two photos are half-visible together
-          // (the ghost double-image glitch from the team audit).
+          // Premium restraint (user correction 1 Jan 2027): very slow
+          // cinematic crossfade, no black dip, no dots, no rotating
+          // text - the slideshow feel is what read as local.
           slides[i].classList.remove('is-active');
-          if (dots[i]) dots[i].classList.remove('is-active');
-          if (lines[i]) lines[i].classList.remove('is-active');
-          setTimeout(function () {
-            i = (i + 1) % slides.length;
-            slides[i].classList.add('is-active');
-            if (dots[i]) dots[i].classList.add('is-active');
-            if (lines[i]) lines[i].classList.add('is-active');
-            busy = false;
-          }, 720);
+          i = (i + 1) % slides.length;
+          slides[i].classList.add('is-active');
         }
-        function start() { if (!timer) timer = setInterval(next, 7000); }
+        function start() { if (!timer) timer = setInterval(next, 12000); }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
         document.addEventListener('visibilitychange', function () {
           document.hidden ? stop() : start();
@@ -110,10 +96,6 @@ const badgeFor = (name: string) =>
         <h1 id="hero-heading" data-hi="थके हुए आइए, हल्के होकर जाइए">Walk in tired. Walk out light.</h1>
         <p class="hero-sub" aria-hidden="true">
           <span class="hero-line is-active" data-hi="एक शांत घंटा, पूरे दिन की थकान दूर">One quiet hour can reset your whole day</span>
-          <span class="hero-line" data-hi="प्रोफेशनल सेवा, पूरी प्राइवेसी">Professional care, complete privacy</span>
-          <span class="hero-line" data-hi="आज रात आराम, बिना प्लान किए">Rest tonight, without planning it</span>
-          <span class="hero-line" data-hi="मानसरोवर में पूरी रात खुला">Open all night in Mansarovar</span>
-          <span class="hero-line" data-hi="तय कीमत, दिन-रात एक जैसी">Fixed prices, day and night</span>
         </p>
         <p class="hero-price">
           <span data-hi={`स्पा ${minSpaPrice ? inr(minSpaPrice) : ''} से`}>Spa from <span class="price-num">{minSpaPrice ? inr(minSpaPrice) : ''}</span></span>
