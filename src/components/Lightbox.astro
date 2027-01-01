@@ -7,7 +7,7 @@
 
 <dialog class="lightbox" id="gallery-lightbox" aria-label="Gallery image viewer">
   <figure class="lightbox-figure">
-    <img class="lightbox-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+    <img class="lightbox-img" alt="" width="1200" height="900" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
     <figcaption class="lightbox-caption"></figcaption>
   </figure>
   <button type="button" class="lightbox-btn lightbox-close" aria-label="Close image viewer">&times;</button>
@@ -31,6 +31,8 @@
       var labelEl = figure.querySelector('.illus-label, figcaption');
       var item = {
         src: thumb.getAttribute('src'),
+        w: thumb.getAttribute('width') || '1200',
+        h: thumb.getAttribute('height') || '900',
         alt: thumb.getAttribute('alt') || '',
         label: labelEl ? labelEl.textContent.trim() : '',
       };
@@ -55,6 +57,7 @@
 
     function show() {
       var item = items[index];
+      img.width = item.w; img.height = item.h;
       img.src = item.src;
       img.alt = item.alt;
       caption.textContent = item.label || '';

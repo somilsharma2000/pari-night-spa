@@ -26,13 +26,15 @@ body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(212,175,9
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;transition:color 200ms ease}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Web guidelines 1 Jan 2027: tap delay/double-tap zoom hataya interactive par */
+a,button,.btn,input,select,textarea,[role="button"]{touch-action:manipulation}
 ::selection{background:var(--gold);color:#171310}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 section{padding:var(--s6) 0}
 .section-tight{padding-top:var(--s3)}
 .section-flush{padding-top:0}
 @media(min-width:761px){section{padding:80px 0}.section-tight{padding-top:var(--s4)}.section-flush{padding-top:0}}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 var(--s2);color:var(--ink)}
+h1,h2,h3{text-wrap:balance;font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 var(--s2);color:var(--ink)}
 h1{font-size:42px} h2{font-size:32px} h3{font-size:24px}
 @media(min-width:761px){h1{font-size:64px}h2{font-size:44px}h3{font-size:26px}}
 p{margin:0 0 var(--s2)}
@@ -1057,7 +1059,7 @@ html.js main>section:not(.hero-full),html.js main>div[data-reveal],html.js .clos
 
 /* Lightbox */
 .lightbox-thumb{cursor:zoom-in}
-.lightbox{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+.lightbox{overscroll-behavior:contain;border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
 .lightbox::backdrop{background:rgba(8,6,4,.92)}
 .lightbox-figure{margin:0}
 .lightbox-img{width:100%;max-height:82vh;object-fit:contain;border-radius:14px;background:#000}
