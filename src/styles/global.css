@@ -1422,3 +1422,22 @@ html{scroll-padding-bottom:84px}
   .hero-sub{font-size:23px}
   .hero-inner{padding:88px 40px 104px}
 }
+
+/* Hero header-cut fix 1 Jan 2027 (user correction): photo upar header
+   section se kat rahi thi. Wajah: focal y 10-18% crop ko neeche dhakel
+   raha tha aur Ken Burns zoom top kaat raha tha. Fix: focal top par,
+   zoom top-anchored, aur header ke neeche soft fade taaki hard cut
+   na dikhe - photo header mein ghulti hui lagegi. */
+.hero-slides .hero-slide-wrap .hero-bg{object-position:62% 0%}
+.hero-slides .hero-slide-wrap:nth-child(2) .hero-bg{object-position:68% 0%}
+.hero-slides .hero-slide-wrap:nth-child(3) .hero-bg{object-position:68% 0%}
+.hero-slides .hero-slide-wrap:nth-child(4) .hero-bg{object-position:50% 0%}
+@media(max-width:760px){
+  .hero-slides .hero-slide-wrap .hero-bg{object-position:center 0%}
+}
+.hero-slide{transform-origin:50% 0%}
+.hero-slides::after{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(180deg,rgba(16,12,8,.88),rgba(16,12,8,0));pointer-events:none;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+  .hero-slide.is-active{animation:kenburns-top 14s ease-out both}
+  @keyframes kenburns-top{from{transform:scale(1.03)}to{transform:scale(1)}}
+}
