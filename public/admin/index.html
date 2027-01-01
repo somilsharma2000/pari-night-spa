@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0d0b09" />
     <title>Pari Hotel and Spa — Website Admin</title>
   </head>
   <body>
@@ -16,11 +17,11 @@
          If unpkg is down, /admin will not load; the public website is
          unaffected. -->
     <a id="pari-guide-link" href="../admin-guide/"
-       style="position:fixed;right:14px;bottom:14px;z-index:999999;
-              background:#171310;color:#c2a15c;border:1px solid rgba(194,161,92,.55);
-              border-radius:999px;padding:11px 16px;font:600 14px system-ui,sans-serif;
-              text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45)">
-      Login Samajh Nahi Aaya? Hindi Guide
+       style="position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:999999;
+              background:#171310;color:#c2a15c;border:1px solid rgba(194,161,92,.45);
+              border-radius:999px;padding:12px 18px;font:600 14px system-ui,sans-serif;
+              text-decoration:none;touch-action:manipulation">
+      Login Guide — Hindi Mein
     </a>
     <script src="https://unpkg.com/@sveltia/cms@5.27.1/dist/sveltia-cms.js"></script>
     <script>
@@ -31,12 +32,12 @@
           var a = document.createElement('a');
           a.id = 'pari-guide-link';
           a.href = '../admin-guide/';
-          a.textContent = 'Login Samajh Nahi Aaya? Hindi Guide';
+          a.textContent = 'Login Guide — Hindi Mein';
           a.style.cssText =
-            'position:fixed;right:14px;bottom:14px;z-index:999999;' +
+            'position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:999999;' +
             'background:#171310;color:#c2a15c;border:1px solid rgba(194,161,92,.55);' +
-            'border-radius:999px;padding:11px 16px;font:600 14px system-ui,sans-serif;' +
-            'text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+            'border-radius:999px;padding:12px 18px;font:600 14px system-ui,sans-serif;' +
+            'text-decoration:none;touch-action:manipulation';
           document.body.appendChild(a);
         }
       }, 2000);

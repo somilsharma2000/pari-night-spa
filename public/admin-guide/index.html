@@ -2,17 +2,24 @@
 <html lang="hi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Pari Hotel and Spa — Admin Login Aasan Steps</title>
+    <meta name="theme-color" content="#0d0b09" />
+    <title>Pari Hotel and Spa — Admin Login</title>
+    <!-- Admin guide, professional minimized (1 Jan 2027).
+         Skills: design_taste_frontend (3-second clear, one dominant
+         action, no eyebrow/badge/glow), web_interface_guidelines_audit
+         (focus-visible, touch-action, safe-area, theme-color,
+         text-wrap balance). Login zaroori hai — bina login koi bhi
+         website badal dega; jhootha bina-login admin nahi banaya. -->
     <style>
       :root {
+        color-scheme: dark;
         --bg: #0d0b09;
-        --card: #171310;
-        --line: rgba(194, 161, 92, 0.28);
         --gold: #c2a15c;
         --cream: #f3ead9;
-        --muted: #b8ab93;
+        --muted: #a99c84;
+        --line: rgba(194, 161, 92, 0.22);
       }
       * { box-sizing: border-box; margin: 0; }
       body {
@@ -20,95 +27,109 @@
         color: var(--cream);
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         line-height: 1.55;
-        padding: 32px 18px 56px;
+        padding: max(40px, env(safe-area-inset-top)) 20px
+                 max(48px, env(safe-area-inset-bottom));
+        -webkit-font-smoothing: antialiased;
       }
-      main { max-width: 560px; margin: 0 auto; }
+      main { max-width: 480px; margin: 0 auto; }
       .logo {
-        width: 72px; height: 72px; object-fit: cover;
-        border-radius: 16px; border: 1px solid var(--line);
-        display: block; margin: 0 auto 18px;
+        width: 56px; height: 56px; object-fit: cover;
+        border-radius: 14px; border: 1px solid var(--line);
+        display: block; margin: 0 auto 20px;
       }
       h1 {
         font-family: Georgia, "Times New Roman", serif;
-        font-weight: 500; font-size: 28px; text-align: center;
-        letter-spacing: 0.01em;
+        font-weight: 500; font-size: 30px; line-height: 1.2;
+        text-align: center; text-wrap: balance;
       }
-      .sub { text-align: center; color: var(--muted); margin: 8px 0 28px; font-size: 15px; }
-      .why {
-        border: 1px solid var(--line); border-radius: 14px;
-        padding: 16px 18px; margin-bottom: 26px; font-size: 15px;
-        background: var(--card);
+      .sub {
+        text-align: center; color: var(--muted);
+        margin: 10px auto 36px; font-size: 15px; max-width: 38ch;
+        text-wrap: balance;
       }
-      .why strong { color: var(--gold); font-weight: 600; }
-      .step {
-        border: 1px solid var(--line); border-radius: 14px;
-        padding: 18px; margin-bottom: 14px; background: var(--card);
+      ol { list-style: none; padding: 0; }
+      li {
+        display: flex; gap: 16px;
+        padding: 20px 2px;
+        border-top: 1px solid var(--line);
       }
-      .step .n {
+      li:last-child { border-bottom: 1px solid var(--line); }
+      .n {
+        flex: none; width: 30px; height: 30px; margin-top: 1px;
         display: inline-flex; align-items: center; justify-content: center;
-        width: 28px; height: 28px; border-radius: 50%;
-        border: 1px solid var(--gold); color: var(--gold);
-        font-size: 14px; margin-bottom: 10px;
+        border: 1px solid var(--gold); border-radius: 50%;
+        color: var(--gold); font-size: 14px; font-variant-numeric: tabular-nums;
       }
-      .step h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
-      .step p { color: var(--muted); font-size: 15px; }
-      .step p b { color: var(--cream); font-weight: 600; }
+      h2 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+      li p { color: var(--muted); font-size: 15px; }
+      li p b { color: var(--cream); font-weight: 600; }
+      .actions { margin-top: 32px; display: grid; gap: 12px; }
       .btn {
-        display: block; text-align: center; text-decoration: none;
-        margin-top: 14px; padding: 15px 18px; border-radius: 999px;
-        font-size: 16px; font-weight: 600; min-height: 52px;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 54px; padding: 14px 20px; border-radius: 999px;
+        font-size: 16px; font-weight: 600; text-decoration: none;
+        touch-action: manipulation;
       }
       .btn-gold { background: var(--gold); color: #171310; }
       .btn-line { border: 1px solid var(--gold); color: var(--gold); }
-      .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 24px; }
-      .note b { color: var(--cream); }
+      .btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+      .note {
+        text-align: center; color: var(--muted);
+        font-size: 13.5px; margin-top: 28px; text-wrap: balance;
+      }
+      .note b { color: var(--cream); font-weight: 600; }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <img class="logo" src="../images/pari-hotel-and-spa-logo.jpg" alt="Pari Hotel and Spa logo" />
-      <h1>Admin Login — Aasan Steps</h1>
-      <p class="sub">Sirf pehli baar 2 minute lagega. Uske baad isi phone/laptop par login yaad rahega.</p>
+      <img class="logo" src="../images/pari-hotel-and-spa-logo.jpg"
+           alt="Pari Hotel and Spa logo" width="56" height="56" />
+      <h1>Website Admin Login</h1>
+      <p class="sub">Pehli baar sirf 2 minute. Uske baad isi phone ya laptop par login yaad rahega.</p>
 
-      <div class="why">
-        <strong>Login kyun hai?</strong>
-        Bina login ke koi bhi aadmi website ki price aur photo badal dega.
-        Login ek chaabi jaisa hai — chaabi sirf aapke paas, website surakshit.
-      </div>
+      <ol>
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <h2>Chaabi banao</h2>
+            <p>Neeche pehla button dabao. GitHub khulega, sab bhara hoga.
+               Sirf <b>Only select repositories</b> mein <b>pari-night-spa</b>
+               tick karo, <b>Generate token</b> dabao, token copy kar lo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <h2>Admin kholo, paste karo</h2>
+            <p>Doosra button dabao. Admin mein ek hi button hai —
+               <b>Sign In Using Access Token</b>. Token paste karo, bas andar ho.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <h2>Publish, ho gaya</h2>
+            <p>Price ya photo badlo, <b>Publish</b> dabao.
+               Website 1–2 minute mein khud update ho jayegi.</p>
+          </div>
+        </li>
+      </ol>
 
-      <section class="step">
-        <span class="n">1</span>
-        <h2>Token Banao (Chaabi)</h2>
-        <p>Neeche button dabao. GitHub khulega, sab kuch pehle se bhara hoga.
-           Sirf ek cheez khud chunni hai:
-           <b>Repository access</b> mein <b>Only select repositories</b> chuno,
-           phir <b>pari-night-spa</b> tick karo.
-           Phir neeche <b>Generate token</b> dabao aur token <b>Copy</b> kar lo.</p>
+      <div class="actions">
         <a class="btn btn-gold" target="_blank" rel="noopener"
            href="https://github.com/settings/personal-access-tokens/new?name=Pari+website+admin&amp;description=Pari+Hotel+and+Spa+website+admin+login&amp;target_name=somilsharma2000&amp;expires_in=90&amp;contents=write&amp;metadata=read">
-          1. Token Banao — GitHub Khulega
+          1. Chaabi Banao — GitHub Khulega
         </a>
-      </section>
-
-      <section class="step">
-        <span class="n">2</span>
-        <h2>Admin Kholo, Token Paste Karo</h2>
-        <p>Admin page par <b>ek hi button</b> hai —
-           <b>Sign In Using Access Token</b>. Use dabao, copy kiya token
-           paste karo, bas. Andar price, photo, offer sab badal sakte ho.</p>
         <a class="btn btn-line" href="../admin/">2. Admin Kholo</a>
-      </section>
-
-      <section class="step">
-        <span class="n">3</span>
-        <h2>Badlav Live Kab Hoga?</h2>
-        <p>Admin mein <b>Publish</b> dabane ke baad website
-           <b>1–2 minute</b> mein khud update ho jati hai. Kuch aur karna nahi hai.</p>
-      </section>
+      </div>
 
       <p class="note">
-        Token chaabi jaisa hai — <b>chat, WhatsApp ya kisi ko mat bhejo.</b>
-        Sirf admin page par paste karo. Token 90 din chalega, phir Step 1 se naya bana lena.
+        Login isliye hai taaki koi aur website na badal sake.
+        Chaabi <b>chat ya WhatsApp par kabhi mat bhejo</b> — sirf admin page par paste karo.
+        90 din baad Step 1 se nayi bana lena.
       </p>
     </main>
   </body>
