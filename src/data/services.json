@@ -7,11 +7,11 @@
       "name": "Normal Massage",
       "order": 1,
       "price": 999,
-      "image": "/images/ai/service-normal.webp",
-      "imageAlt": "Illustrative AI image of a professional back massage by a female therapist in a dark spa room",
+      "image": "/images/ai/ambience-spa-room.webp",
+      "imageAlt": "Illustrative AI image of a calm premium spa treatment room with massage bed, candles and orchids",
       "gallery": [
-        "/images/ai/hero-slide-therapy.webp",
-        "/images/ai/spa-room.webp"
+        "/images/ai/ambience-detail.webp",
+        "/images/ai/ambience-lounge.webp"
       ]
     },
     {
@@ -21,11 +21,11 @@
       "name": "Head & Shoulder Massage",
       "order": 2,
       "price": 999,
-      "image": "/images/ai/service-head-shoulder.webp",
-      "imageAlt": "Illustrative AI image of a head and shoulder massage in a dark spa room",
+      "image": "/images/ai/ambience-detail.webp",
+      "imageAlt": "Illustrative AI image of spa towels, oils, stones and candles",
       "gallery": [
-        "/images/ai/target-professional-spa.webp",
-        "/images/ai/therapist-portrait.webp"
+        "/images/ai/ambience-lounge.webp",
+        "/images/ai/spa-detail.webp"
       ]
     },
     {
@@ -35,11 +35,11 @@
       "name": "Foot Massage",
       "order": 3,
       "price": 999,
-      "image": "/images/ai/service-foot.webp",
-      "imageAlt": "Illustrative AI image of foot reflexology massage by a professional therapist",
+      "image": "/images/ai/spa-detail.webp",
+      "imageAlt": "Illustrative AI image of rolled spa towels, hot stones and frangipani flowers",
       "gallery": [
-        "/images/ai/spa-detail.webp",
-        "/images/ai/towels-oils.webp"
+        "/images/ai/towels-oils.webp",
+        "/images/ai/ambience-detail.webp"
       ]
     },
     {
@@ -49,11 +49,11 @@
       "name": "Scrub Massage",
       "order": 4,
       "price": 1299,
-      "image": "/images/ai/service-scrub.webp",
-      "imageAlt": "Illustrative AI image of a therapist preparing a body scrub in a brass bowl",
+      "image": "/images/ai/gallery-spa-detail.webp",
+      "imageAlt": "Illustrative AI image of spa towels, scrub bowl, oils and candles",
       "gallery": [
         "/images/ai/towels-oils.webp",
-        "/images/ai/gallery-spa-detail.webp"
+        "/images/ai/ambience-detail.webp"
       ]
     },
     {
@@ -63,11 +63,11 @@
       "name": "Deep Tissue Massage",
       "order": 5,
       "price": 1999,
-      "image": "/images/ai/service-deep-tissue.webp",
-      "imageAlt": "Illustrative AI image of firm pressure massage with cream towel draping",
+      "image": "/images/ai/ambience-lounge.webp",
+      "imageAlt": "Illustrative AI image of a dark premium spa relaxation lounge with candles",
       "gallery": [
-        "/images/ai/hero-cinematic.webp",
-        "/images/ai/spa-panel.webp"
+        "/images/ai/ambience-spa-room.webp",
+        "/images/ai/ambience-detail.webp"
       ]
     },
     {
@@ -77,11 +77,11 @@
       "name": "Aroma Therapy Massage",
       "order": 6,
       "price": 2499,
-      "image": "/images/ai/service-aroma.webp",
-      "imageAlt": "Illustrative AI image of aromatherapy massage with scented oils by a professional therapist",
+      "image": "/images/ai/towels-oils.webp",
+      "imageAlt": "Illustrative AI image of aromatherapy oils, folded towels, orchid and candle",
       "gallery": [
         "/images/ai/gallery-spa-detail.webp",
-        "/images/ai/lounge.webp"
+        "/images/ai/ambience-lounge.webp"
       ]
     },
     {
@@ -91,10 +91,10 @@
       "name": "Thai Massage",
       "order": 7,
       "price": 3499,
-      "image": "/images/ai/service-thai.webp",
-      "imageAlt": "Illustrative AI image of Thai stretching massage on a floor mat",
+      "image": "/images/ai/ambience-spa-room.webp",
+      "imageAlt": "Illustrative AI image of a quiet premium spa treatment room at night",
       "gallery": [
-        "/images/ai/spa-room.webp",
+        "/images/ai/ambience-lounge.webp",
         "/images/ai/spa-detail.webp"
       ]
     }

@@ -65,50 +65,48 @@ export const ILLUSTRATIVE_CAPTION =
 export const ILLUSTRATIVE_CAPTION_HI =
   'केवल उदाहरण तस्वीर है। यह हमारी असली जगह की फ़ोटो नहीं है।';
 export const IMAGES = {
-  spaRoom: `${import.meta.env.BASE_URL}images/ai/spa-room.webp`,
+  spaRoom: `${import.meta.env.BASE_URL}images/ai/ambience-spa-room.webp`,
   hotelRoom: `${import.meta.env.BASE_URL}images/ai/hotel-room.webp`,
-  reception: `${import.meta.env.BASE_URL}images/ai/reception.webp`,
+  reception: `${import.meta.env.BASE_URL}images/ai/ambience-reception.webp`,
   spaDetail: `${import.meta.env.BASE_URL}images/ai/spa-detail.webp`,
-  serviceHeadShoulder: `${import.meta.env.BASE_URL}images/ai/service-head-shoulder.webp`,
-  serviceFoot: `${import.meta.env.BASE_URL}images/ai/service-foot.webp`,
-  serviceScrub: `${import.meta.env.BASE_URL}images/ai/service-scrub.webp`,
-  serviceDeepTissue: `${import.meta.env.BASE_URL}images/ai/service-deep-tissue.webp`,
-  serviceThai: `${import.meta.env.BASE_URL}images/ai/service-thai.webp`,
-  targetTraveller: `${import.meta.env.BASE_URL}images/ai/target-traveller-room.webp`,
-  targetProfessional: `${import.meta.env.BASE_URL}images/ai/target-professional-spa.webp`,
-  targetCouple: `${import.meta.env.BASE_URL}images/ai/target-couple-checkin.webp`,
+  serviceHeadShoulder: `${import.meta.env.BASE_URL}images/ai/ambience-detail.webp`,
+  serviceFoot: `${import.meta.env.BASE_URL}images/ai/spa-detail.webp`,
+  serviceScrub: `${import.meta.env.BASE_URL}images/ai/gallery-spa-detail.webp`,
+  serviceDeepTissue: `${import.meta.env.BASE_URL}images/ai/ambience-spa-room.webp`,
+  serviceThai: `${import.meta.env.BASE_URL}images/ai/ambience-lounge.webp`,
+  targetTraveller: `${import.meta.env.BASE_URL}images/ai/hotel-room-night.webp`,
+  targetProfessional: `${import.meta.env.BASE_URL}images/ai/ambience-lounge.webp`,
+  targetCouple: `${import.meta.env.BASE_URL}images/ai/ambience-reception.webp`,
   // HERO IMAGE (easily swappable): change this one filename to replace
   // the homepage hero. Current: hero-cinematic.webp (1920x1080, subject
   // right, dark copy space left, focal point x=68% y=45% per photo
   // manifest 1 Jan 2027). Responsive -480/-800/-1200 variants sit
   // beside it in public/images/ai/.
-  heroNight: `${import.meta.env.BASE_URL}images/ai/hero-cinematic.webp`,
+  heroNight: `${import.meta.env.BASE_URL}images/ai/ambience-spa-room.webp`,
   // New editorial scenes, 1 Jan 2027 handoff (illustrative, captioned).
-  therapistPortrait: `${import.meta.env.BASE_URL}images/ai/therapist-portrait.webp`,
-  spaPanel: `${import.meta.env.BASE_URL}images/ai/spa-panel.webp`,
+  therapistPortrait: `${import.meta.env.BASE_URL}images/ai/ambience-detail.webp`,
+  spaPanel: `${import.meta.env.BASE_URL}images/ai/ambience-spa-room.webp`,
   roomEditorial: `${import.meta.env.BASE_URL}images/ai/room-editorial.webp`,
   towelsOils: `${import.meta.env.BASE_URL}images/ai/towels-oils.webp`,
-  whyFemaleGuest: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,
+  whyFemaleGuest: `${import.meta.env.BASE_URL}images/ai/ambience-reception.webp`,
   hotelRoomNight: `${import.meta.env.BASE_URL}images/ai/hotel-room-night.webp`,
-  receptionWelcome: `${import.meta.env.BASE_URL}images/ai/welcome-target.webp`,
+  receptionWelcome: `${import.meta.env.BASE_URL}images/ai/ambience-reception.webp`,
   gallerySpaDetail: `${import.meta.env.BASE_URL}images/ai/gallery-spa-detail.webp`,
   galleryRoomNight: `${import.meta.env.BASE_URL}images/ai/gallery-room-night.webp`,
-  lounge: `${import.meta.env.BASE_URL}images/ai/lounge.webp`,
+  lounge: `${import.meta.env.BASE_URL}images/ai/ambience-lounge.webp`,
   roomDetail: `${import.meta.env.BASE_URL}images/ai/room-detail.webp`,
-  serviceAroma: `${import.meta.env.BASE_URL}images/ai/service-aroma.webp`,
+  serviceAroma: `${import.meta.env.BASE_URL}images/ai/ambience-detail.webp`,
 } as const;
 
-/** Hero slideshow (1 Jan 2027, therapy angles): therapy in action from
- * three angles first (back, head, seated shoulder), then welcome and
- * room. Modern open-hair therapist, short-sleeve fitted uniform,
- * policy-safe. Faces sit well below the top edge so the header never
- * cuts them. First slide preloads, rest lazy. */
+/** Hero slideshow (1 Jan 2027, no people): premium spa ambience only —
+ * treatment room, reception, lounge, towels/oils detail, hotel room.
+ * User order: no girl/person in any photo. First slide preloads. */
 export const HERO_SLIDES = [
-  `${import.meta.env.BASE_URL}images/ai/hero-therapy-back.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-therapy-head.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-therapy-shoulder.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-slide-welcome.webp`,
-  `${import.meta.env.BASE_URL}images/ai/hero-slide-room.webp`,
+  `${import.meta.env.BASE_URL}images/ai/ambience-spa-room.webp`,
+  `${import.meta.env.BASE_URL}images/ai/ambience-reception.webp`,
+  `${import.meta.env.BASE_URL}images/ai/ambience-lounge.webp`,
+  `${import.meta.env.BASE_URL}images/ai/ambience-detail.webp`,
+  `${import.meta.env.BASE_URL}images/ai/gallery-room-night.webp`,
 ] as const;
 
 /** Responsive srcset for the AI illustrative images (480/800/1200/1600w). */

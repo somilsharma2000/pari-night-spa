@@ -39,7 +39,7 @@ export const articles: BlogArticle[] = [
       'Normal, deep tissue, aroma or Thai massage. A simple guide to pressure, oil and price at Pari Hotel and Spa, Mansarovar, Jaipur. From ₹999 for 1 hour.',
     date: '2026-12-31',
     image: IMAGES.serviceThai,
-    imageAlt: 'Illustrative AI image of Thai stretching massage on a floor mat',
+    imageAlt: 'Illustrative AI image of a quiet premium spa lounge',
     summary: 'Pressure, oil and price compared simply, so you book the right hour without confusion.',
     summaryHi: 'दबाव, तेल और कीमत की आसान तुलना।',
     intro:
@@ -121,7 +121,7 @@ export const articles: BlogArticle[] = [
       'First spa visit guide for Mansarovar, Jaipur: booking, clothes, pressure, hygiene and payment, explained simply by Pari Hotel and Spa.',
     date: '2026-12-31',
     image: IMAGES.whyFemaleGuest,
-    imageAlt: 'Illustrative AI image of a guest being welcomed by the team on a first spa visit',
+    imageAlt: 'Illustrative AI image of a premium hotel spa reception',
     summary: 'Booking, clothes, pressure and hygiene explained simply, so your first visit feels easy.',
     summaryHi: 'बुकिंग, कपड़े, दबाव और सफ़ाई आसान भाषा में।',
     intro:
@@ -153,7 +153,7 @@ export const articles: BlogArticle[] = [
       'Head and shoulder or foot massage in Mansarovar, Jaipur, for desk work, driving and standing all day. Fixed ₹999 for 1 hour at Pari Hotel and Spa.',
     date: '2026-12-31',
     image: IMAGES.lounge,
-    imageAlt: 'Illustrative AI image of guests relaxing with herbal tea in a spa lounge',
+    imageAlt: 'Illustrative AI image of a premium spa relaxation lounge with candles',
     summary: 'Neck and shoulders heavy, or feet tired? Pick the small session that fits your day.',
     summaryHi: 'गर्दन-कंधा भारी है या पैर थके हैं, सही छोटा सत्र चुनिए।',
     intro:
@@ -183,7 +183,7 @@ export const articles: BlogArticle[] = [
       'AC hotel room in Mansarovar, Jaipur at ₹1,499 per night, tax included. 11 AM check-in, free parking and Wi-Fi at Pari Hotel and Spa.',
     date: '2026-12-31',
     image: IMAGES.targetCouple,
-    imageAlt: 'Illustrative AI image of a couple checking in with ID at a hotel reception',
+    imageAlt: 'Illustrative AI image of a premium hotel reception lounge',
     summary: 'Room price, check-in time, ID and parking, written clearly before you book.',
     summaryHi: 'रूम कीमत, चेक-इन, ID और पार्किंग साफ़ लिखा है।',
     intro:
@@ -213,7 +213,7 @@ export const articles: BlogArticle[] = [
       '24 hours spa and hotel in Mansarovar, Jaipur. Late-night massage from ₹999 and AC room ₹1,499 at Pari Hotel and Spa. Call before you come.',
     date: '2026-12-31',
     image: IMAGES.targetTraveller,
-    imageAlt: 'Illustrative AI image of a traveller arriving in a warm AC hotel room at night',
+    imageAlt: 'Illustrative AI image of a warm AC hotel room at night',
     summary: 'Late train, long drive, night shift: fixed night prices, no surcharge games.',
     summaryHi: 'रात को भी वही तय कीमत, कोई extra चार्ज नहीं।',
     intro:
