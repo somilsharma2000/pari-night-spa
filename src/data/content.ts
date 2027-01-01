@@ -189,8 +189,8 @@ const coreFaqs: Faq[] = [
   {
     question: 'What does a room cost?',
     questionHi: 'रूम की कीमत क्या है?',
-    answerHi: `AC रूम ${inr(room.pricePerNight)} प्रति रात है, ${room.taxNoteHi}। कुल ${room.roomCount} AC रूम हैं।`,
-    answer: `An ${room.name} is ${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}. There are ${room.roomCount} AC rooms.`,
+    answerHi: `AC रूम ${inr(room.pricePerNight)} प्रति रात है, ${room.taxNoteHi}।`,
+    answer: `An ${room.name} is ${inr(room.pricePerNight)} per night, ${room.taxNote.toLowerCase()}.`,
     active: true,
     order: 3,
   },
